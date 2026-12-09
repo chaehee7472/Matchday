@@ -1,0 +1,93 @@
+export const SCREENS = {
+  home: {
+    id: 'SCR-01',
+    title: '홈',
+    path: '/',
+    headerTitle: '',
+  },
+  matches: {
+    id: 'SCR-02',
+    title: '경기 선택',
+    path: '/matches',
+    headerTitle: '경기 선택',
+  },
+  manualMatch: {
+    id: 'SCR-03',
+    title: '경기 직접 입력',
+    path: '/matches/manual',
+    headerTitle: '경기 직접 입력',
+  },
+  newRecord: {
+    id: 'SCR-04',
+    title: '기록 작성',
+    path: '/records/new',
+    headerTitle: '기록 작성',
+  },
+  editRecord: {
+    id: 'SCR-04',
+    title: '기록 수정',
+    path: '/records/:id/edit',
+    headerTitle: '기록 수정',
+  },
+  recordDetail: {
+    id: 'SCR-05',
+    title: '기록 상세',
+    path: '/records/:id',
+    headerTitle: '기록 상세',
+  },
+  venues: {
+    id: 'SCR-06',
+    title: '단관·펍',
+    path: '/venues',
+    headerTitle: '단관·펍',
+  },
+  calendar: {
+    id: 'SCR-07',
+    title: '캘린더',
+    path: '/records',
+    headerTitle: '캘린더',
+  },
+  teamSettings: {
+    id: 'SCR-08',
+    title: '응원팀 설정',
+    path: '/settings/team',
+    headerTitle: '응원팀 설정',
+  },
+  settings: {
+    id: 'SCR-09',
+    title: '설정·백업',
+    path: '/settings',
+    headerTitle: '설정·백업',
+  },
+  notFound: {
+    id: 'SCR-10',
+    title: '페이지를 찾을 수 없어요',
+    path: '*',
+    headerTitle: '페이지를 찾을 수 없어요',
+  },
+  myPage: {
+    id: 'SCR-11',
+    title: '마이페이지',
+    path: '/my',
+    headerTitle: '마이페이지',
+  },
+} as const
+
+export type ScreenInfo = (typeof SCREENS)[keyof typeof SCREENS]
+
+export const SCREEN_LIST: readonly ScreenInfo[] = Object.values(SCREENS)
+
+export const ROUTES = {
+  home: SCREENS.home.path,
+  matches: SCREENS.matches.path,
+  manualMatch: SCREENS.manualMatch.path,
+  newRecord: SCREENS.newRecord.path,
+  recordEdit: SCREENS.editRecord.path,
+  recordDetail: SCREENS.recordDetail.path,
+  venues: SCREENS.venues.path,
+  records: SCREENS.calendar.path,
+  my: SCREENS.myPage.path,
+  teamSettings: SCREENS.teamSettings.path,
+  settings: SCREENS.settings.path,
+  notFound: SCREENS.notFound.path,
+} as const

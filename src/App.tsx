@@ -6,11 +6,12 @@ import {
   ManualMatchPage,
   NewRecordPage,
   RecordDetailPage,
-  RecordListPage,
+  RecordsPage,
   SettingsPage,
   TeamSettingsPage,
   VenueListPage,
   NotFoundPage,
+  MyPage,
 } from './pages'
 import { ROUTES } from './constants/routes'
 
@@ -26,9 +27,10 @@ function App() {
           <Route path={ROUTES.recordEdit} element={<NewRecordPage />} />
           <Route path={ROUTES.recordDetail} element={<RecordDetailPage />} />
           <Route path={ROUTES.venues} element={<VenueListPage />} />
-          <Route path={ROUTES.records} element={<RecordListPage />} />
+          <Route path={ROUTES.records} element={<RecordsPage />} />
           <Route path={ROUTES.teamSettings} element={<TeamSettingsPage />} />
           <Route path={ROUTES.settings} element={<SettingsPage />} />
+          <Route path={ROUTES.my} element={<MyPage />} />
           <Route path={ROUTES.notFound} element={<NotFoundPage />} />
         </Route>
       </Routes>
