@@ -1,5 +1,5 @@
 // 매치데이 서비스 워커: 한 번 열었던 화면은 인터넷이 없어도 다시 열려요.
-const CACHE = 'matchday-v1'
+const CACHE = 'matchday-v2'
 const PRECACHE = [
   '/',
   '/index.html',
