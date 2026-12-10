@@ -2,7 +2,6 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import FarmChicken from '../components/FarmChicken'
 import FarmIcon from '../components/FarmIcons'
-import PixelTrophies from '../components/PixelTrophies'
 import TicketCard from '../components/TicketCard'
 import { useAwards } from '../utils/awards'
 import {
@@ -194,27 +193,31 @@ function HomePage() {
         </li>
       </ul>
 
-      <section className="home-awards" aria-labelledby="home-awards-title">
-        <div className="home-section-head">
-          <h2 id="home-awards-title">🏅 내가 뽑은 선수</h2>
-          <Link to={ROUTES.awards}>수첩 열기 →</Link>
-        </div>
-        <div className="home-awards-grid">
-          <Link className="home-award" to={ROUTES.awards}>
+      <section className="home-awards" aria-label="내가 뽑은 선수">
+        <Link className="home-award" to={ROUTES.awards}>
+          <span className="home-award-icon home-award-icon--week" aria-hidden="true">
+            🏅
+          </span>
+          <span className="home-award-text">
             <small>
               이주의 선수{latestWeekly ? ` · R${latestWeekly[0]}` : ''}
             </small>
-            <b>{latestWeekly?.[1].player ?? '뽑으러 가기'}</b>
-            {latestWeekly?.[1].manager && (
-              <span>감독 {latestWeekly[1].manager}</span>
+            {latestWeekly?.[1].player ? (
+              <b>{latestWeekly[1].player}</b>
+            ) : (
+              <em>+ 뽑기</em>
             )}
-          </Link>
-          <Link className="home-award home-award--month" to={ROUTES.awards}>
+          </span>
+        </Link>
+        <Link className="home-award" to={ROUTES.awards}>
+          <span className="home-award-icon home-award-icon--month" aria-hidden="true">
+            🏆
+          </span>
+          <span className="home-award-text">
             <small>{now.getMonth() + 1}월 이달의 선수</small>
-            <b>{monthlyPick ?? '뽑으러 가기'}</b>
-          </Link>
-        </div>
-        <PixelTrophies />
+            {monthlyPick ? <b>{monthlyPick}</b> : <em>+ 뽑기</em>}
+          </span>
+        </Link>
       </section>
 
       <Link className="home-cta" to={ROUTES.matches}>

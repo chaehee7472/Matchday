@@ -1,53 +1,16 @@
 .awards-page {
   width: 100%;
-  max-width: 560px;
+  max-width: 520px;
   margin: 0 auto;
 }
 
-/* 픽셀 수첩 */
+/* 무지 노트 */
 .notebook {
   --ink: #2b4cb0;
-  --paper: #fffdf4;
-  --line: #cfe0f5;
-  --px: 4px;
+  --paper: #fffefa;
 
   position: relative;
-  padding: 26px var(--px) var(--px);
-  background: #8a5a2b;
-  /* 픽셀 계단 모서리 */
-  clip-path: polygon(
-    0 calc(var(--px) * 2), var(--px) calc(var(--px) * 2), var(--px) var(--px),
-    calc(var(--px) * 2) var(--px), calc(var(--px) * 2) 0,
-    calc(100% - var(--px) * 2) 0, calc(100% - var(--px) * 2) var(--px),
-    calc(100% - var(--px)) var(--px), calc(100% - var(--px)) calc(var(--px) * 2),
-    100% calc(var(--px) * 2), 100% calc(100% - var(--px) * 2),
-    calc(100% - var(--px)) calc(100% - var(--px) * 2), calc(100% - var(--px)) calc(100% - var(--px)),
-    calc(100% - var(--px) * 2) calc(100% - var(--px)), calc(100% - var(--px) * 2) 100%,
-    calc(var(--px) * 2) 100%, calc(var(--px) * 2) calc(100% - var(--px)),
-    var(--px) calc(100% - var(--px)), var(--px) calc(100% - var(--px) * 2),
-    0 calc(100% - var(--px) * 2)
-  );
-}
-
-/* 스프링 고리 */
-.notebook-rings {
-  position: absolute;
-  z-index: 2;
-  top: 6px;
-  right: 18px;
-  left: 18px;
-  height: 30px;
-  background:
-    linear-gradient(#5b5f6b 0 0) 0 0 / 8px 6px repeat-x,
-    repeating-linear-gradient(
-      90deg,
-      transparent 0 6px,
-      #c9ccd6 6px 10px,
-      #8d919c 10px 12px,
-      transparent 12px 28px
-    );
-  background-position: 0 0, 0 0;
-  -webkit-mask: linear-gradient(#000 0 0) top / 100% 30px no-repeat;
+  padding-top: 4px;
 }
 
 .notebook-tabs {
@@ -56,25 +19,24 @@
   display: flex;
   justify-content: flex-end;
   gap: 4px;
-  margin: 6px 10px -2px;
+  margin-right: 18px;
 }
 
 .notebook-tab {
   min-height: 34px;
   padding: 0 14px;
   border: 0;
-  border-radius: 0;
-  box-shadow:
-    inset 0 4px 0 rgb(255 255 255 / 45%),
-    inset -4px 0 0 rgb(0 0 0 / 10%);
+  border-radius: 10px 10px 0 0;
   color: #3b2a1a;
   cursor: pointer;
   font: inherit;
   font-size: 13px;
   font-weight: 800;
-  opacity: 0.7;
-  transform: translateY(4px);
-  transition: transform 0.15s ease;
+  opacity: 0.55;
+  transform: translateY(5px);
+  transition:
+    transform 0.15s ease,
+    opacity 0.15s ease;
 }
 
 .notebook-tab--weekly {
@@ -91,101 +53,106 @@
 }
 
 .notebook-tab:focus-visible {
-  outline: 2px solid #fff;
+  outline: 2px solid var(--color-text);
   outline-offset: -4px;
 }
 
 .notebook-paper {
   position: relative;
-  padding: 18px 16px 18px 46px;
-  background:
-    linear-gradient(90deg, transparent 34px, #f2a0a0 34px 36px, transparent 36px),
-    repeating-linear-gradient(
-      var(--paper) 0 31px,
-      var(--line) 31px 32px
-    );
-  background-color: var(--paper);
-  box-shadow: inset 0 0 0 var(--px) #e9dfc7;
+  display: grid;
+  gap: var(--space-4);
+  padding: 24px 20px 20px;
+  border-radius: 6px 6px 18px 18px;
+  background: var(--paper);
+  box-shadow:
+    0 1px 0 #ece4d2,
+    0 6px 0 -2px #f6f0e2,
+    0 6px 0 -1px #e7dcc4,
+    0 12px 0 -5px #efe7d6,
+    0 12px 0 -4px #e2d6bb,
+    0 18px 30px -12px rgb(59 42 26 / 25%);
 }
 
 .notebook-title {
-  margin: 0 0 14px;
+  margin: 0;
   color: #3b2a1a;
-  font-size: 19px;
-  line-height: 32px;
+  font-size: 18px;
 }
 
 .notebook-subtitle {
-  margin: 20px 0 0;
-  color: #8a5a2b;
-  font-size: 14px;
-  line-height: 32px;
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 13px;
+  font-weight: 700;
 }
 
 .notebook-form {
   display: grid;
-  gap: 0;
+  gap: var(--space-3);
 }
 
 .notebook-round {
   display: grid;
-  grid-template-columns: 32px minmax(0, 1fr) 32px;
+  grid-template-columns: 36px minmax(0, 1fr) 36px;
+  align-items: center;
   gap: 6px;
-  margin-bottom: 4px;
 }
 
 .notebook-round button {
+  height: 36px;
   border: 0;
-  background: #3b2a1a;
-  box-shadow: inset 0 -3px 0 rgb(0 0 0 / 30%);
-  color: #fff;
+  border-radius: 50%;
+  background: #f1eadb;
+  color: #3b2a1a;
   cursor: pointer;
   font-size: 11px;
 }
 
 .notebook-round button:disabled {
-  opacity: 0.3;
+  opacity: 0.35;
   cursor: default;
 }
 
 .notebook-round select {
-  min-height: 32px;
-  border: 2px solid #3b2a1a;
-  border-radius: 0;
-  background: #fff6d6;
+  min-width: 0;
+  height: 36px;
+  border: 0;
+  background: transparent;
   color: #3b2a1a;
   font: inherit;
+  font-size: 17px;
   font-weight: 800;
   text-align: center;
+  text-align-last: center;
 }
 
 .notebook-line {
   display: grid;
-  min-height: 32px;
-  grid-template-columns: 72px minmax(0, 1fr);
-  align-items: end;
-  color: #8a5a2b;
-  font-size: 14px;
+  gap: 2px;
+  color: var(--color-text-muted);
+  font-size: 12px;
   font-weight: 700;
-  line-height: 32px;
 }
 
 .notebook-line input,
 .notebook-line select {
-  height: 30px;
-  padding: 0 4px;
+  width: 100%;
+  min-width: 0;
+  height: 40px;
+  padding: 0 2px;
   border: 0;
-  border-bottom: 2px dashed transparent;
+  border-bottom: 2px solid #ece4d2;
+  border-radius: 0;
   background: transparent;
   color: var(--ink);
   font: inherit;
-  font-size: 17px;
+  font-size: 18px;
   font-weight: 800;
   outline: none;
 }
 
 .notebook-line input::placeholder {
-  color: #b9c4dc;
+  color: #cfc6b2;
   font-weight: 500;
 }
 
@@ -196,67 +163,66 @@
 
 .notebook-suggest {
   display: flex;
-  min-height: 32px;
   flex-wrap: wrap;
   align-items: center;
   gap: 6px;
+  margin-top: -4px;
 }
 
 .notebook-suggest small {
-  color: #8a5a2b;
+  color: var(--color-text-muted);
   font-size: 12px;
 }
 
 .notebook-suggest button {
-  padding: 1px 8px;
-  border: 2px solid var(--ink);
-  border-radius: 0;
-  background: #e8eefc;
+  padding: 2px 10px;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  background: #eef2fd;
   color: var(--ink);
   cursor: pointer;
   font: inherit;
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 700;
 }
 
 .notebook-save {
-  justify-self: end;
-  min-height: 36px;
-  margin-top: 8px;
-  padding: 0 18px;
+  min-height: 46px;
   border: 0;
-  background: #3e8424;
-  box-shadow:
-    inset 0 -4px 0 #2b5f18,
-    4px 4px 0 #3b2a1a;
+  border-radius: 999px;
+  background: #3b2a1a;
   color: #fff;
   cursor: pointer;
   font: inherit;
   font-weight: 800;
 }
 
-.notebook-save:active {
-  box-shadow: inset 0 -2px 0 #2b5f18, 2px 2px 0 #3b2a1a;
-  transform: translate(2px, 2px);
+.notebook-save:focus-visible,
+.notebook-entries button:focus-visible,
+.notebook-months button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
 }
 
 .awards-page .notebook-saved {
   margin: 0;
   color: var(--ink);
-  font-weight: 800;
-  line-height: 32px;
-  text-align: right;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
 }
 
 .awards-page .notebook-empty {
   margin: 0;
   color: #b3a68f;
-  line-height: 32px;
+  font-size: 14px;
 }
 
 .notebook-entries,
 .notebook-months {
-  margin: 0;
+  display: grid;
+  gap: 2px;
+  margin: -8px 0 0;
   padding: 0;
   list-style: none;
 }
@@ -265,9 +231,12 @@
 .notebook-months button {
   display: grid;
   width: 100%;
-  min-height: 32px;
+  min-height: 40px;
   align-items: center;
+  gap: 8px;
+  padding: 0 8px;
   border: 0;
+  border-radius: 10px;
   background: transparent;
   color: var(--ink);
   cursor: pointer;
@@ -277,38 +246,49 @@
 }
 
 .notebook-entries button {
-  grid-template-columns: 48px 1fr 1fr;
+  grid-template-columns: 44px minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.notebook-entries span,
+.notebook-month-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .notebook-entries b,
 .notebook-months b {
-  color: #e5484d;
+  color: #8a5a2b;
+  font-size: 13px;
 }
 
 .notebook-months button {
-  grid-template-columns: 40px 1fr auto;
-  gap: 6px;
+  grid-template-columns: 36px minmax(12px, 1fr) auto;
 }
 
 .notebook-dots {
   height: 2px;
-  background: repeating-linear-gradient(90deg, #c9b993 0 3px, transparent 3px 7px);
+  background: repeating-linear-gradient(90deg, #e2d8c3 0 3px, transparent 3px 7px);
 }
 
 .notebook-month-name {
+  max-width: 60vw;
   font-weight: 800;
 }
 
 .notebook-month-name--empty {
-  color: #c9c3b4;
+  color: #d3cbb9;
   font-weight: 500;
 }
 
 .notebook-entries button:hover,
 .notebook-months button:hover {
-  background: rgb(255 214 107 / 25%);
+  background: #faf5ea;
 }
 
 .notebook-trophies {
-  margin: 20px -6px 0 -30px;
+  display: flex;
+  justify-content: center;
+  padding-top: var(--space-2);
+  border-top: 1px dashed #ece4d2;
 }

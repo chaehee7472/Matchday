@@ -74,7 +74,6 @@ function PixelTrophies({ caption = 'PL 이주의 선수 확인하기' }: PixelTr
                 rows={TROPHY}
               />
             </svg>
-            <small>{trophy.label}</small>
           </span>
         ))}
       </span>

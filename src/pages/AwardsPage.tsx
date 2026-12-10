@@ -73,7 +73,6 @@ function AwardsPage() {
   return (
     <section className="page awards-page">
       <div className="notebook">
-        <div className="notebook-rings" aria-hidden="true" />
         <div className="notebook-tabs" role="tablist">
           <button
             aria-selected={tab === 'weekly'}

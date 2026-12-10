@@ -126,6 +126,7 @@ a {
 }
 
 .site-header-end {
+  grid-column: 3;
   display: flex;
   min-width: 0;
   justify-content: flex-end;

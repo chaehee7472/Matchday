@@ -473,54 +473,80 @@
 /* 내가 뽑은 선수 */
 .home-awards {
   display: grid;
-  gap: var(--space-3);
-}
-
-.home-awards .home-section-head {
-  margin-bottom: 0;
-}
-
-.home-awards-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-2);
 }
 
 .home-award {
-  display: grid;
-  gap: 2px;
-  padding: 12px 14px;
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
   border: 2px solid #e7dcc4;
   border-radius: 18px;
-  background:
-    repeating-linear-gradient(#fffdf4 0 23px, #dbe6f5 23px 24px);
-  color: #2b4cb0;
+  background: #fffaf0;
+  color: var(--color-text);
   text-decoration: none;
+  transition: transform 0.15s ease;
 }
 
-.home-award small {
-  color: #8a5a2b;
-  font-size: 12px;
-  font-weight: 700;
-}
-
-.home-award b {
-  overflow: hidden;
-  font-size: 17px;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.home-award span {
-  color: var(--color-text-muted);
-  font-size: 12px;
-}
-
-.home-award--month {
-  border-color: #f5c518;
+.home-award:hover {
+  transform: translateY(-2px);
 }
 
 .home-award:focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 2px;
+}
+
+.home-award-icon {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 20px;
+}
+
+.home-award-icon--week {
+  background: #dff3fc;
+}
+
+.home-award-icon--month {
+  background: #fff3c4;
+}
+
+.home-award-text {
+  display: grid;
+  min-width: 0;
+}
+
+.home-award-text small {
+  overflow: hidden;
+  color: var(--color-text-muted);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.home-award-text b {
+  overflow: hidden;
+  font-size: 16px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.home-award-text em {
+  color: #3e8424;
+  font-size: 15px;
+  font-style: normal;
+  font-weight: 800;
+}
+
+@media (max-width: 400px) {
+  .home-awards {
+    grid-template-columns: 1fr;
+  }
 }

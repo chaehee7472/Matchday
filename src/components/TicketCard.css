@@ -260,3 +260,24 @@
   margin: 0 3px;
   font-size: 11px;
 }
+
+.ticket-list > li {
+  min-width: 0;
+}
+
+@media (max-width: 400px) {
+  .ticket-stub {
+    width: 54px;
+    flex-basis: 54px;
+  }
+
+  .ticket-body {
+    padding: 9px 10px 9px 12px;
+  }
+
+  .ticket-matchup {
+    gap: 6px;
+    padding: 6px 8px;
+    font-size: 12px;
+  }
+}

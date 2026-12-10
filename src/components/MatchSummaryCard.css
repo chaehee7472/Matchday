@@ -121,3 +121,14 @@
   text-align: center;
   white-space: nowrap;
 }
+
+@media (max-width: 400px) {
+  .match-summary-side-indicator {
+    display: none;
+  }
+
+  .match-summary-scoreboard {
+    grid-template-columns: minmax(0, 1fr) minmax(44px, auto) minmax(0, 1fr);
+    padding: 8px;
+  }
+}
