@@ -24,7 +24,13 @@ function Layout() {
   const currentScreen = SCREEN_LIST.find(({ path }) =>
     path !== SCREENS.notFound.path && matchPath(path, pathname),
   )
-  const currentScreenInfo = currentScreen ?? SCREENS.notFound
+  const currentScreenInfo =
+    import.meta.env.DEV && pathname === '/dev/ui'
+      ? {
+          title: '공통 UI 상태 미리보기',
+          headerTitle: '공통 UI 상태 미리보기',
+        }
+      : (currentScreen ?? SCREENS.notFound)
   const showBrand = logoRoutes.some((path) =>
     matchPath({ path, end: true }, pathname),
   )
