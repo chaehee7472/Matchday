@@ -92,6 +92,9 @@ a {
 }
 
 .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   color: var(--color-primary);
   font-weight: 700;
   text-decoration: none;
@@ -890,4 +893,8 @@ a {
 
 .my-page .install-card--done {
   font-size: 13px;
+}
+
+.brand-icon {
+  flex: none;
 }

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { ChickBallIcon } from './icons/ChickBallIcon'
 import {
   Link,
   matchPath,
@@ -86,7 +87,8 @@ function Layout() {
           <div className="site-header-start">
             {showBrand ? (
               <Link className="brand" to={ROUTES.home}>
-                ⚽ 매치데이
+                <ChickBallIcon className="brand-icon" size={22} />
+                매치데이
               </Link>
             ) : (
               <button
