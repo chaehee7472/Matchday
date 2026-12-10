@@ -1,18 +1,70 @@
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import Calendar from '../components/Calendar'
 import TicketCard from '../components/TicketCard'
 import { EmptyState } from '../components/common'
 import { ROUTES } from '../constants/routes'
 import { useRecords } from '../hooks/useRecords'
-import type { CompetitionId, WatchType } from '../types'
+import type { CompetitionId, MatchRecord, WatchType } from '../types'
+import { toKoreanTeamName } from '../constants/teams'
+import { VENUES } from '../data'
+import { isFavoriteTeam, useSettings } from '../utils/settings'
 import {
   getCompetitionName,
   groupRecordsByMonth,
+  sortRecordsLatestFirst,
 } from '../utils/recordList'
 import './RecordsPage.css'
 
 type View = 'calendar' | 'list'
+type SortKey = 'latest' | 'oldest' | 'rating' | 'written'
+
+const SORT_OPTIONS: Array<{ value: SortKey; label: string }> = [
+  { value: 'latest', label: '최신 경기순' },
+  { value: 'oldest', label: '오래된 경기순' },
+  { value: 'rating', label: '별점 높은순' },
+  { value: 'written', label: '최근 작성순' },
+]
+
+function matchesQuery(record: MatchRecord, query: string): boolean {
+  if (!query) return true
+  const venue = VENUES.find((item) => item.id === record.venueId)
+  const haystack = [
+    record.title,
+    record.content ?? '',
+    ...record.keywords,
+    record.homeTeam,
+    record.awayTeam,
+    toKoreanTeamName(record.homeTeam),
+    toKoreanTeamName(record.awayTeam),
+    getCompetitionName(record.competition),
+    record.round !== undefined ? `R${record.round}` : '',
+    record.template?.oneLiner ?? '',
+    record.template?.bestPlayer ?? '',
+    record.template?.worstPlayer ?? '',
+    venue?.name ?? '',
+  ]
+    .join(' ')
+    .toLowerCase()
+  return query
+    .toLowerCase()
+    .split(/\s+/)
+    .filter(Boolean)
+    .every((word) => haystack.includes(word))
+}
+
+function sortRecords(records: MatchRecord[], sort: SortKey): MatchRecord[] {
+  const latest = sortRecordsLatestFirst(records)
+  if (sort === 'oldest') return latest.reverse()
+  if (sort === 'rating')
+    return [...latest].sort((first, second) => second.rating - first.rating)
+  if (sort === 'written')
+    return [...records].sort(
+      (first, second) =>
+        Date.parse(second.createdAt) - Date.parse(first.createdAt),
+    )
+  return latest
+}
 type WatchFilter = 'all' | WatchType
 
 const WATCH_FILTERS: Array<{ value: WatchFilter; label: string }> = [
@@ -27,6 +79,13 @@ function RecordsPage() {
   const view: View = searchParams.get('view') === 'list' ? 'list' : 'calendar'
   const competitionFilter = searchParams.get('competition') ?? 'all'
   const watchFilter = (searchParams.get('watch') ?? 'all') as WatchFilter
+  const sortParam = searchParams.get('sort')
+  const sort: SortKey = SORT_OPTIONS.some((option) => option.value === sortParam)
+    ? (sortParam as SortKey)
+    : 'latest'
+  const favoriteOnly = searchParams.get('fav') === '1'
+  const [query, setQuery] = useState('')
+  const { settings } = useSettings()
 
   const competitions = useMemo(
     () =>
@@ -38,13 +97,31 @@ function RecordsPage() {
     (record) =>
       (competitionFilter === 'all' ||
         record.competition === competitionFilter) &&
-      (watchFilter === 'all' || record.watchType === watchFilter),
+      (watchFilter === 'all' || record.watchType === watchFilter) &&
+      (!favoriteOnly ||
+        isFavoriteTeam(record.homeTeam, settings.favoriteTeam) ||
+        isFavoriteTeam(record.awayTeam, settings.favoriteTeam)) &&
+      matchesQuery(record, query.trim()),
   )
-  const monthGroups = groupRecordsByMonth(filteredRecords)
+  const groupByMonth = sort === 'latest' || sort === 'oldest'
+  const monthGroups = groupByMonth
+    ? sort === 'latest'
+      ? groupRecordsByMonth(filteredRecords)
+      : groupRecordsByMonth(filteredRecords).reverse().map((group) => ({
+          ...group,
+          records: [...group.records].reverse(),
+        }))
+    : []
+  const sortedRecords = groupByMonth ? [] : sortRecords(filteredRecords, sort)
 
   function updateParam(key: string, value: string) {
     const next = new URLSearchParams(searchParams)
-    if (value === 'all' || (key === 'view' && value === 'calendar')) {
+    if (
+      value === 'all' ||
+      (key === 'view' && value === 'calendar') ||
+      (key === 'sort' && value === 'latest') ||
+      (key === 'fav' && value === '0')
+    ) {
       next.delete(key)
     } else {
       next.set(key, value)
@@ -87,6 +164,30 @@ function RecordsPage() {
         />
       ) : (
         <>
+          <div className="records-search-row">
+            <label className="records-search">
+              <span aria-hidden="true">🔍</span>
+              <input
+                aria-label="기록 검색"
+                onChange={(event) => setQuery(event.currentTarget.value)}
+                placeholder="제목, 팀, 키워드, 선수로 찾기"
+                type="search"
+                value={query}
+              />
+            </label>
+            <select
+              aria-label="정렬"
+              className="records-sort"
+              onChange={(event) => updateParam('sort', event.currentTarget.value)}
+              value={sort}
+            >
+              {SORT_OPTIONS.map((option) => (
+                <option key={option.value} value={option.value}>
+                  {option.label}
+                </option>
+              ))}
+            </select>
+          </div>
           <div className="records-filters">
             <div className="records-chips" aria-label="대회 필터">
               <button
@@ -121,13 +222,33 @@ function RecordsPage() {
                   {label}
                 </button>
               ))}
+              {settings.favoriteTeam && (
+                <button
+                  aria-pressed={favoriteOnly}
+                  className="records-chip records-chip--small"
+                  onClick={() => updateParam('fav', favoriteOnly ? '0' : '1')}
+                  type="button"
+                >
+                  ⭐ {settings.favoriteTeam}
+                </button>
+              )}
             </div>
           </div>
 
-          {monthGroups.length === 0 ? (
+          {filteredRecords.length === 0 ? (
             <p className="records-no-result">
-              조건에 맞는 기록이 없어요. 필터를 바꿔 보세요.
+              {query.trim()
+                ? `'${query.trim()}'에 맞는 기록이 없어요.`
+                : '조건에 맞는 기록이 없어요. 필터를 바꿔 보세요.'}
             </p>
+          ) : !groupByMonth ? (
+            <ul className="ticket-list">
+              {sortedRecords.map((record) => (
+                <li key={record.id}>
+                  <TicketCard record={record} />
+                </li>
+              ))}
+            </ul>
           ) : (
             monthGroups.map(({ month, records: monthRecords }) => (
               <section className="records-month" key={month}>
