@@ -1,0 +1,17 @@
+const { chromium } = require('playwright');
+const now=new Date().toISOString();
+const mk=i=>({id:'r'+i,createdAt:now,updatedAt:now,competition:'EPL',source:'api',season:'2026-2027',matchDate:'2026-12-0'+i,round:i,homeTeam:'Arsenal',awayTeam:'Fulham',watchType:'home',title:'t'+i,rating:4,keywords:[],photoIds:[]});
+(async()=>{ const b=await chromium.launch(); const ctx=await b.newContext({viewport:{width:360,height:800},deviceScaleFactor:2,serviceWorkers:'block',acceptDownloads:true}); const p=await ctx.newPage();
+ await ctx.route(/jsdelivr|thesportsdb/,r=>r.abort()); const errs=[]; p.on('pageerror',e=>errs.push(e.message));
+ await p.goto('http://localhost:4173/'); await p.evaluate(r=>{localStorage.clear();localStorage.setItem('matchday:data',JSON.stringify({schemaVersion:1,records:r}))},[mk(1),mk(2),mk(3),mk(4)]);
+ await p.goto('http://localhost:4173/'); await p.waitForTimeout(500);
+ console.log('home banner:', await p.locator('.home-backup').count() ? await p.innerText('.home-backup-link') : 'none');
+ await p.locator('.home-backup').screenshot({path:'/tmp/m/backup-banner.png'});
+ await p.click('.home-backup-later'); await p.reload(); await p.waitForTimeout(300); console.log('after snooze', await p.locator('.home-backup').count());
+ await p.goto('http://localhost:4173/settings'); await p.waitForTimeout(500);
+ console.log('persist:', await p.innerText('.settings-persist'), '| last:', await p.innerText('.settings-last-backup'));
+ const [dl]=await Promise.all([p.waitForEvent('download'),p.click('text=백업 파일 내보내기')]); await p.waitForTimeout(300);
+ console.log('after export:', await p.innerText('.settings-last-backup'));
+ await p.screenshot({path:'/tmp/m/safe-settings.png',fullPage:true});
+ await p.evaluate(()=>localStorage.removeItem('matchday:backupSnooze')); await p.goto('http://localhost:4173/'); await p.waitForTimeout(300); console.log('home after backup', await p.locator('.home-backup').count());
+ console.log(errs); await b.close();})();

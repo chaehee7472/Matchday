@@ -116,3 +116,23 @@
   color: #3b2a1a;
   box-shadow: 0 1px 4px rgb(59 42 26 / 15%);
 }
+
+.settings-page .settings-persist,
+.settings-page .settings-last-backup {
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: #f3ecdc;
+  color: #3b2a1a;
+  font-size: 13px;
+}
+
+.settings-page .settings-persist--granted {
+  background: #e3f1d8;
+  color: #1f4a12;
+}
+
+.settings-page .settings-last-backup--due {
+  background: #fff1b8;
+  color: #5a4200;
+}

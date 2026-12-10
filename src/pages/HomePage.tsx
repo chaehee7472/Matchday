@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import NextMatchCard from '../components/NextMatchCard'
+import { getBackupReminder, snoozeBackupReminder } from '../utils/safekeeping'
 import { Link } from 'react-router-dom'
 import FarmChicken from '../components/FarmChicken'
 import FarmIcon from '../components/FarmIcons'
@@ -34,6 +35,8 @@ function HomePage() {
   })
   const monthlyPick = awards.monthly[monthKey]
   const [storageWarning, setStorageWarning] = useState(false)
+  const backupReminder = getBackupReminder(records)
+  const [backupHidden, setBackupHidden] = useState(false)
   useEffect(() => {
     let active = true
     void getStorageUsage().then((usage) => {
@@ -63,6 +66,26 @@ function HomePage() {
 
   return (
     <section className="page home-page">
+      {backupReminder.due && !backupHidden && (
+        <div className="home-backup" role="status">
+          <Link className="home-backup-link" to={ROUTES.settings}>
+            💾 {backupReminder.daysSince === null
+              ? `기록 ${backupReminder.newRecords}개가 아직 백업 전이에요.`
+              : `마지막 백업 뒤 새 기록이 ${backupReminder.newRecords}개 쌓였어요.`}{' '}
+            백업해 두세요 →
+          </Link>
+          <button
+            className="home-backup-later"
+            onClick={() => {
+              snoozeBackupReminder()
+              setBackupHidden(true)
+            }}
+            type="button"
+          >
+            나중에
+          </button>
+        </div>
+      )}
       {storageWarning && (
         <Link className="home-storage-warning" role="alert" to={ROUTES.settings}>
           ⚠️ 저장 공간이 거의 찼어요. 백업하고 정리해 주세요 →

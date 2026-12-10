@@ -9,6 +9,7 @@ import {
 } from '../utils/backup'
 import { addDemoData, DEMO_COUNT, isDemoRecord, removeDemoData } from '../utils/demoData'
 import { type ThemeSetting, useThemeSetting } from '../utils/theme'
+import { getBackupReminder, markBackedUp, usePersistState } from '../utils/safekeeping'
 import './SettingsPage.css'
 
 const THEME_OPTIONS: Array<{ value: ThemeSetting; label: string }> = [
@@ -20,6 +21,9 @@ const THEME_OPTIONS: Array<{ value: ThemeSetting; label: string }> = [
 function SettingsPage() {
   const { records } = useRecords()
   const [theme, setTheme] = useThemeSetting()
+  const [persist, requestPersist] = usePersistState()
+  // 화면이 다시 그려질 때마다(백업 직후 포함) 새로 계산해요.
+  const reminder = getBackupReminder(records)
   const demoCount = records.filter(isDemoRecord).length
   const [usage, setUsage] = useState<StorageUsage | null>(null)
   const [message, setMessage] = useState<{ tone: 'ok' | 'error'; text: string } | null>(null)
@@ -43,6 +47,7 @@ function SettingsPage() {
     link.download = `matchday-backup-${new Date().toISOString().slice(0, 10)}.json`
     link.click()
     URL.revokeObjectURL(url)
+    markBackedUp(records)
     setMessage({ tone: 'ok', text: `기록 ${records.length}개를 파일로 저장했어요.` })
   }
 
@@ -111,6 +116,37 @@ function SettingsPage() {
       </section>
 
       <section className="settings-card">
+        <h2>🔒 영구 저장</h2>
+        <p className={`settings-persist settings-persist--${persist}`} role="status">
+          {persist === 'granted' && '✅ 브라우저가 “지우지 않기”를 허락했어요'}
+          {persist === 'not-granted' && '⏳ 아직 허락받지 못했어요'}
+          {persist === 'unsupported' && '이 브라우저는 영구 저장 요청을 지원하지 않아요'}
+          {persist === 'checking' && '확인 중…'}
+        </p>
+        {persist === 'not-granted' && (
+          <button
+            className="settings-button"
+            onClick={async () => {
+              const result = await requestPersist()
+              setMessage(
+                result === 'granted'
+                  ? { tone: 'ok', text: '영구 저장을 허락받았어요. 브라우저가 공간 정리할 때 매치데이 기록은 지우지 않아요.' }
+                  : { tone: 'error', text: '브라우저가 아직 허락하지 않았어요. 앱으로 설치하거나 자주 쓰면 허락받기 쉬워요.' },
+              )
+            }}
+            type="button"
+          >
+            “지우지 마세요” 요청하기
+          </button>
+        )}
+        <p className="settings-help">
+          저장 공간이 모자랄 때 브라우저가 매치데이 기록을 자동으로 지우지 않도록 부탁하는 기능이에요.
+          크롬·엣지는 홈 화면에 설치했거나 자주 쓰는 사이트면 바로 허락해요. 다만 직접 사이트 데이터를
+          지우거나 앱을 삭제하면 사라지니 백업 파일도 꼭 남겨 두세요.
+        </p>
+      </section>
+
+      <section className="settings-card">
         <h2>🌙 화면 모드</h2>
         <div className="settings-theme" role="radiogroup" aria-label="화면 모드">
           {THEME_OPTIONS.map((option) => (
@@ -174,6 +210,13 @@ function SettingsPage() {
 
       <section className="settings-card">
         <h2>📦 백업</h2>
+        <p className={reminder.due ? 'settings-last-backup settings-last-backup--due' : 'settings-last-backup'}>
+          {reminder.daysSince === null
+            ? `아직 백업한 적이 없어요${reminder.myRecords > 0 ? ` (내 기록 ${reminder.myRecords}개)` : ''}.`
+            : `마지막 백업: ${reminder.daysSince === 0 ? '오늘' : `${reminder.daysSince}일 전`}${
+                reminder.newRecords > 0 ? ` · 그 뒤로 새 기록 ${reminder.newRecords}개` : ''
+              }`}
+        </p>
         <button className="settings-button" onClick={exportBackup} type="button">
           백업 파일 내보내기 (기록 {records.length}개)
         </button>

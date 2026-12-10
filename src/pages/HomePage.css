@@ -481,6 +481,38 @@
   text-decoration: none;
 }
 
+/* 백업 알림 */
+.home-backup {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px 10px 14px;
+  border-radius: 14px;
+  background: #fff1b8;
+  color: #5a4200;
+}
+
+.home-backup-link {
+  flex: 1;
+  min-width: 0;
+  color: #5a4200;
+  font-size: 13px;
+  line-height: 1.45;
+  text-decoration: none;
+}
+
+.home-backup-later {
+  flex: 0 0 auto;
+  min-height: 32px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 999px;
+  background: #fde58a;
+  color: #5a4200;
+  cursor: pointer;
+  font-size: 12px;
+}
+
 /* 내가 뽑은 선수 */
 .home-awards {
   display: grid;
