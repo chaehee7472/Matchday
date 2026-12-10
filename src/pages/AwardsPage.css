@@ -23,34 +23,47 @@
 }
 
 .notebook-tab {
-  min-height: 34px;
-  padding: 0 14px;
+  min-height: 38px;
+  padding: 0 16px;
   border: 0;
   border-radius: 10px 10px 0 0;
   color: #3b2a1a;
   cursor: pointer;
   font: inherit;
-  font-size: 13px;
-  font-weight: 800;
-  opacity: 0.55;
-  transform: translateY(5px);
+  font-size: 14px;
+  font-weight: 900;
+  transform: translateY(6px);
   transition:
     transform 0.15s ease,
     opacity 0.15s ease;
 }
 
 .notebook-tab--weekly {
-  background: #ffd66b;
+  background: #fff1b8;
+  color: #7a5a00;
 }
 
 .notebook-tab--monthly {
-  background: #8fe3c0;
+  background: #d4f5e7;
+  color: #1d6b4a;
+}
+
+.notebook-tab--weekly[aria-selected='true'] {
+  background: #ffd23f;
+  color: #3b2a1a;
+}
+
+.notebook-tab--monthly[aria-selected='true'] {
+  background: #5fd6a4;
+  color: #10392a;
 }
 
 .notebook-tab[aria-selected='true'] {
-  opacity: 1;
+  box-shadow: 0 -2px 6px rgb(59 42 26 / 12%);
   transform: translateY(0);
 }
+
+
 
 .notebook-tab:focus-visible {
   outline: 2px solid var(--color-text);
@@ -129,8 +142,8 @@
 .notebook-line {
   display: grid;
   gap: 2px;
-  color: var(--color-text-muted);
-  font-size: 12px;
+  color: #6b5640;
+  font-size: 13px;
   font-weight: 700;
 }
 

@@ -524,11 +524,23 @@
 }
 
 .home-award-text small {
+  justify-self: start;
+  max-width: 100%;
   overflow: hidden;
-  color: var(--color-text-muted);
+  margin-bottom: 3px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: #dff3fc;
+  color: #0f5a7a;
   font-size: 12px;
+  font-weight: 800;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.home-award:nth-child(2) .home-award-text small {
+  background: #fff1b8;
+  color: #7a5a00;
 }
 
 .home-award-text b {

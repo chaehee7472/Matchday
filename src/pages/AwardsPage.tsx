@@ -84,7 +84,7 @@ function AwardsPage() {
             role="tab"
             type="button"
           >
-            이주의 선수
+            🏅 이주의 선수
           </button>
           <button
             aria-selected={tab === 'monthly'}
@@ -96,7 +96,7 @@ function AwardsPage() {
             role="tab"
             type="button"
           >
-            이달의 선수
+            🏆 이달의 선수
           </button>
         </div>
 
