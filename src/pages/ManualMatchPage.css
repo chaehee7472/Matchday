@@ -1,0 +1,186 @@
+.manual-match-page {
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.manual-match-heading {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.manual-match-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.manual-match-section {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.manual-match-section legend,
+.manual-match-field > span:first-child {
+  display: block;
+  margin-bottom: var(--space-2);
+  color: var(--color-text);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.manual-match-section legend small,
+.manual-match-field > span small {
+  color: var(--color-text-muted);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.manual-match-section legend strong,
+.manual-match-field > span strong {
+  color: #b42318;
+}
+
+.manual-competition-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.manual-competition-chip {
+  min-height: 38px;
+  padding: 0 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-card);
+  color: var(--color-text-muted);
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.manual-competition-chip--selected {
+  border-color: var(--color-primary-strong);
+  background: var(--color-primary-strong);
+  color: #fff;
+}
+
+.manual-match-date-row,
+.manual-match-score-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.manual-match-field {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.manual-match-field input,
+.manual-match-field select {
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: 0 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-card);
+  color: var(--color-text);
+  font: inherit;
+}
+
+.manual-match-field input::placeholder {
+  color: var(--color-text-muted);
+  opacity: 0.7;
+}
+
+.manual-match-field input[aria-invalid='true'] {
+  border-color: #b42318;
+}
+
+.manual-match-field input:focus-visible,
+.manual-match-field select:focus-visible,
+.manual-competition-chip:focus-visible,
+.manual-match-submit:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.manual-field-error {
+  margin: var(--space-1) 0 0;
+  color: #b42318;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.manual-match-team-fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.manual-match-score-fields {
+  grid-template-columns: minmax(0, 1fr) 24px minmax(0, 1fr);
+  align-items: end;
+}
+
+.manual-score-divider {
+  padding-bottom: 12px;
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+.manual-score-hint {
+  margin: var(--space-2) 0 0;
+  color: var(--color-text-muted);
+  font-size: 12px;
+}
+
+.manual-future-warning {
+  margin: 0;
+  padding: 12px;
+  border: 1px solid #e6bd4a;
+  border-radius: 12px;
+  background: #fff3c4;
+  color: #694f0b;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.manual-match-submit {
+  width: 100%;
+  min-height: 50px;
+  padding: 0 var(--space-4);
+  border: 0;
+  border-radius: 14px;
+  background: var(--color-primary-strong);
+  color: #fff;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+@media (max-width: 380px) {
+  .manual-match-date-row {
+    gap: var(--space-2);
+  }
+
+  .manual-competition-chips {
+    gap: 6px;
+  }
+
+  .manual-competition-chip {
+    padding: 0 10px;
+    font-size: 12px;
+  }
+}

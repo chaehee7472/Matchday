@@ -3,6 +3,7 @@ import { toKoreanTeamName } from '../constants/teams'
 import { LIMITS } from '../constants/limits'
 import type { MatchRecord } from '../types'
 import { loadData, saveData } from './storage'
+import { clearDraftMatch } from './draftMatch'
 
 const EPL_TOTAL_ROUNDS = 38
 
@@ -54,6 +55,9 @@ export function addRecord(
   }
 
   saveRecords([...getRecords(), newRecord])
+  if (!clearDraftMatch()) {
+    console.error('The saved record left a Matchday draft in sessionStorage.')
+  }
   return newRecord
 }
 
@@ -77,6 +81,9 @@ export function updateRecord(
   const updatedRecords = [...records]
   updatedRecords[index] = updatedRecord
   saveRecords(updatedRecords)
+  if (!clearDraftMatch()) {
+    console.error('The saved record left a Matchday draft in sessionStorage.')
+  }
   return updatedRecord
 }
 

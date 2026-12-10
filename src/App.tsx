@@ -16,6 +16,7 @@ import {
 } from './pages'
 import { ROUTES } from './constants/routes'
 import DevUiPage from './pages/DevUiPage'
+import DevApiPage from './pages/DevApiPage'
 
 function App() {
   return (
@@ -36,6 +37,9 @@ function App() {
             <Route path={ROUTES.my} element={<MyPage />} />
             {import.meta.env.DEV && (
               <Route path="/dev/ui" element={<DevUiPage />} />
+            )}
+            {import.meta.env.DEV && (
+              <Route path="/dev/api" element={<DevApiPage />} />
             )}
             <Route path={ROUTES.notFound} element={<NotFoundPage />} />
           </Route>

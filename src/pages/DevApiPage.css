@@ -1,0 +1,116 @@
+.dev-api-page {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  color: var(--color-text);
+}
+
+.dev-api-page h1 {
+  margin: 0;
+  font-size: var(--font-size-title);
+}
+
+.dev-api-season {
+  margin: var(--space-2) 0 var(--space-4);
+  color: var(--color-text-muted);
+  font-size: 14px;
+}
+
+.dev-api-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 120px auto;
+  align-items: end;
+  gap: var(--space-3);
+}
+
+.dev-api-field {
+  display: grid;
+  min-width: 0;
+  gap: var(--space-1);
+  color: var(--color-text-muted);
+  font-size: 14px;
+}
+
+.dev-api-field select,
+.dev-api-field input {
+  width: 100%;
+  min-width: 0;
+  height: 46px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-card);
+  color: var(--color-text);
+  font: inherit;
+}
+
+.dev-api-button,
+.dev-api-clear-button {
+  min-height: 46px;
+  padding: 0 var(--space-4);
+  border: 0;
+  border-radius: 12px;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+}
+
+.dev-api-button {
+  background: var(--color-primary-strong);
+  color: #fff;
+}
+
+.dev-api-button:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.dev-api-clear-button {
+  min-height: 40px;
+  margin-top: var(--space-3);
+  background: transparent;
+  color: var(--color-primary-strong);
+}
+
+.dev-api-notice,
+.dev-api-hint {
+  margin: var(--space-3) 0 0;
+  color: var(--color-text-muted);
+  font-size: 14px;
+}
+
+.dev-api-results {
+  margin-top: var(--space-4);
+}
+
+.dev-api-result-summary {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 14px;
+}
+
+.dev-api-fixture-list {
+  display: grid;
+  gap: var(--space-2);
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dev-api-fixture-list li {
+  padding: var(--space-3);
+  border-radius: 12px;
+  background: var(--color-card);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 560px) {
+  .dev-api-controls {
+    grid-template-columns: minmax(0, 1fr) minmax(100px, 0.55fr);
+  }
+
+  .dev-api-button {
+    grid-column: 1 / -1;
+  }
+}

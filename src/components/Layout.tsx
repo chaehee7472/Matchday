@@ -25,10 +25,17 @@ function Layout() {
     path !== SCREENS.notFound.path && matchPath(path, pathname),
   )
   const currentScreenInfo =
-    import.meta.env.DEV && pathname === '/dev/ui'
+    import.meta.env.DEV &&
+    (pathname === '/dev/ui' || pathname === '/dev/api')
       ? {
-          title: '공통 UI 상태 미리보기',
-          headerTitle: '공통 UI 상태 미리보기',
+          title:
+            pathname === '/dev/api'
+              ? '경기 데이터 확인'
+              : '공통 UI 상태 미리보기',
+          headerTitle:
+            pathname === '/dev/api'
+              ? '경기 데이터 확인'
+              : '공통 UI 상태 미리보기',
         }
       : (currentScreen ?? SCREENS.notFound)
   const showBrand = logoRoutes.some((path) =>

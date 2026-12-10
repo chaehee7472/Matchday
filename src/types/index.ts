@@ -63,3 +63,42 @@ export interface League {
   apiLeagueId?: number
   countsForProgress: boolean
 }
+
+export interface Fixture {
+  eventId: string
+  competition: CompetitionId
+  season: string
+  round: number
+  homeTeam: string
+  awayTeam: string
+  homeBadge?: string
+  awayBadge?: string
+  homeScore: number | null
+  awayScore: number | null
+  kickoffUtc?: string
+  matchDateKst: string
+  kickoffTimeKst?: string
+  status: 'scheduled' | 'finished' | 'postponed' | 'unknown'
+  venue?: string
+}
+
+export interface ApiMatchDraft {
+  source: 'api'
+  fixture: Fixture
+}
+
+export interface ManualMatchDraft {
+  source: 'manual'
+  competition: CompetitionId
+  season: string
+  round?: number
+  roundStage?: string
+  matchDateKst: string
+  kickoffTimeKst?: string
+  homeTeam: string
+  awayTeam: string
+  homeScore?: number
+  awayScore?: number
+}
+
+export type DraftMatch = ApiMatchDraft | ManualMatchDraft
