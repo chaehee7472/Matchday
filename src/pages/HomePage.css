@@ -459,3 +459,13 @@
   outline: 2px solid var(--color-accent);
   outline-offset: 3px;
 }
+
+.home-storage-warning {
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: #fdecea;
+  color: #b42318;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}

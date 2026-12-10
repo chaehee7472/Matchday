@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import FarmChicken from '../components/FarmChicken'
 import FarmIcon from '../components/FarmIcons'
@@ -14,6 +14,7 @@ import { useRecords } from '../hooks/useRecords'
 import { sortRecordsLatestFirst } from '../utils/recordList'
 import { calculateEplProgress } from '../utils/records'
 import { isFavoriteTeam, useSettings } from '../utils/settings'
+import { getStorageUsage } from '../utils/backup'
 import './HomePage.css'
 
 const EPL_ROUNDS = Array.from({ length: 38 }, (_, index) => index + 1)
@@ -21,6 +22,16 @@ const EPL_ROUNDS = Array.from({ length: 38 }, (_, index) => index + 1)
 function HomePage() {
   const { records } = useRecords()
   const { settings } = useSettings()
+  const [storageWarning, setStorageWarning] = useState(false)
+  useEffect(() => {
+    let active = true
+    void getStorageUsage().then((usage) => {
+      if (active) setStorageWarning(usage.warning)
+    })
+    return () => {
+      active = false
+    }
+  }, [records.length])
   const favoriteTeam = settings.favoriteTeam
   const favoriteCount = records.filter(
     (record) =>
@@ -41,6 +52,11 @@ function HomePage() {
 
   return (
     <section className="page home-page">
+      {storageWarning && (
+        <Link className="home-storage-warning" role="alert" to={ROUTES.settings}>
+          ⚠️ 저장 공간이 거의 찼어요. 백업하고 정리해 주세요 →
+        </Link>
+      )}
       {/* 농장 카드 */}
       <section className="farm-card" aria-labelledby="farm-card-title">
         <header className="farm-card-head">
