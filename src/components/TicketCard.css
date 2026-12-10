@@ -286,3 +286,13 @@
     font-size: 12px;
   }
 }
+
+.ticket-demo-label {
+  flex: 0 0 auto;
+  margin-left: auto;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: #e6e0f5;
+  color: #4b3a8a;
+  font-size: 11px;
+}

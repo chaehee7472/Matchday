@@ -11,6 +11,7 @@ import {
   getCompetitionShortName,
 } from '../utils/recordList'
 import { isDawnRecord } from '../utils/records'
+import { isDemoRecord } from '../utils/demoData'
 import { isFavoriteTeam, useSettings } from '../utils/settings'
 import './TicketCard.css'
 
@@ -66,6 +67,7 @@ function TicketCard({ record }: TicketCardProps) {
             {getCompetitionName(record.competition)} ·{' '}
             {formatRecordDateTime(record)}
           </span>
+          {isDemoRecord(record) && <span className="ticket-demo-label">예시</span>}
           <span className="ticket-watch-label">
             {dawn && '새벽 '}
             {record.watchType === 'home' ? '집관' : '단관'}

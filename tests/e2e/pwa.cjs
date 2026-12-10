@@ -1,0 +1,15 @@
+const { chromium } = require('playwright');
+(async()=>{ const b=await chromium.launch(); const ctx=await b.newContext({viewport:{width:390,height:844}}); const p=await ctx.newPage();
+ await ctx.route(/jsdelivr|thesportsdb/,r=>r.abort());
+ await p.goto('http://localhost:4173/'); await p.waitForTimeout(1500);
+ const sw=await p.evaluate(async()=>{const r=await navigator.serviceWorker.ready; return !!r.active});
+ const cdp=await ctx.newCDPSession(p); const inst=await cdp.send('Page.getInstallabilityErrors'); const man=await cdp.send('Page.getAppManifest');
+ console.log('sw active',sw,'installErrors',JSON.stringify(inst.installabilityErrors),'manifestErrors',JSON.stringify(man.errors));
+ await p.goto('http://localhost:4173/records'); await p.waitForTimeout(800);
+ await ctx.setOffline(true);
+ await p.goto('http://localhost:4173/venues').catch(e=>console.log('nav err',e.message)); await p.waitForTimeout(800);
+ console.log('offline venues cards', await p.locator('.venue-card').count());
+ await p.goto('http://localhost:4173/my').catch(e=>console.log('nav err',e.message)); await p.waitForTimeout(500);
+ console.log('offline my', (await p.innerText('main')).slice(0,60).replace(/\s+/g,' '));
+ await p.screenshot({path:'/tmp/m/my-install.png',fullPage:true});
+ await b.close();})();

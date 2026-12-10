@@ -573,3 +573,127 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* ── 응원팀 다음 경기 카운트다운 ── */
+.next-match {
+  display: grid;
+  gap: 10px;
+  margin-top: calc(var(--space-2) * -1);
+  padding: 14px 16px;
+  border: 2px solid #d8def0;
+  border-radius: 18px;
+  background: #f2f4fb;
+  color: #1b2a5e;
+}
+
+.home-page .next-match p {
+  margin: 0;
+}
+
+.next-match--quiet {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.next-match-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 8px;
+  font-size: 12px;
+}
+
+.next-match-label {
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #1b2a5e;
+  color: #fff;
+}
+
+.next-match-when {
+  color: #4a5680;
+}
+
+.home-page .next-match-teams {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  color: #1b2a5e;
+  font-size: 16px;
+}
+
+.next-match-vs {
+  color: #6b7499;
+  font-size: 13px;
+}
+
+.next-match-side {
+  margin-left: auto;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: #dfe4f5;
+  color: #2c3a6e;
+  font-size: 11px;
+}
+
+.next-match-countdown {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.next-match-countdown li {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 2px;
+  padding: 8px 4px;
+  border-radius: 12px;
+  background: #1b2a5e;
+  color: #fff;
+}
+
+.next-match-countdown span {
+  font-size: 22px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.next-match-countdown small {
+  color: #c9d1ef;
+  font-size: 11px;
+}
+
+.next-match-alert,
+.next-match-link {
+  justify-self: start;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid #c3cbe6;
+  border-radius: 999px;
+  background: #fff;
+  color: #1b2a5e;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.next-match-alert[aria-pressed='true'] {
+  border-color: #f5c518;
+  background: #fff4c2;
+  color: #5a4200;
+}
+
+.home-page .next-match-note,
+.home-page .next-match-live {
+  color: #4a5680;
+  font-size: 12px;
+}

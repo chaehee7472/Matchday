@@ -7,10 +7,12 @@ import {
   importBackupJson,
   type StorageUsage,
 } from '../utils/backup'
+import { addDemoData, DEMO_COUNT, isDemoRecord, removeDemoData } from '../utils/demoData'
 import './SettingsPage.css'
 
 function SettingsPage() {
   const { records } = useRecords()
+  const demoCount = records.filter(isDemoRecord).length
   const [usage, setUsage] = useState<StorageUsage | null>(null)
   const [message, setMessage] = useState<{ tone: 'ok' | 'error'; text: string } | null>(null)
   const fileRef = useRef<HTMLInputElement>(null)
@@ -98,6 +100,46 @@ function SettingsPage() {
           기록은 이 브라우저에만 저장돼요. 브라우저 데이터를 지우거나 시크릿
           모드를 닫으면 사라질 수 있어요.
         </p>
+      </section>
+
+      <section className="settings-card settings-card--demo">
+        <h2>🎬 시연용 예시 기록</h2>
+        <p className="settings-help">
+          발표·시연 때 쓰는 기능이에요. 26/27 시즌 예시 기록 {DEMO_COUNT}개와
+          예시 선수 투표가 들어가서 캘린더·통계·농장이 채워진 모습을 볼 수 있어요.
+          예시 티켓에는 “예시” 표시가 붙고, 내 기록은 그대로 남아요.
+        </p>
+        {demoCount > 0 ? (
+          <button
+            className="settings-button settings-button--ghost"
+            onClick={() => {
+              try {
+                const removed = removeDemoData()
+                setMessage({ tone: 'ok', text: `예시 기록 ${removed}개를 지웠어요. 내 기록은 그대로예요.` })
+              } catch (error) {
+                setMessage({ tone: 'error', text: error instanceof Error ? error.message : '지우지 못했어요.' })
+              }
+            }}
+            type="button"
+          >
+            예시 기록만 지우기 ({demoCount}개)
+          </button>
+        ) : (
+          <button
+            className="settings-button"
+            onClick={() => {
+              try {
+                const added = addDemoData()
+                setMessage({ tone: 'ok', text: `예시 기록 ${added}개를 넣었어요. 홈과 캘린더에서 확인해 보세요.` })
+              } catch (error) {
+                setMessage({ tone: 'error', text: error instanceof Error ? error.message : '넣지 못했어요.' })
+              }
+            }}
+            type="button"
+          >
+            예시 기록 채우기
+          </button>
+        )}
       </section>
 
       <section className="settings-card">

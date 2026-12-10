@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import NextMatchCard from '../components/NextMatchCard'
 import { Link } from 'react-router-dom'
 import FarmChicken from '../components/FarmChicken'
 import FarmIcon from '../components/FarmIcons'
@@ -176,6 +177,8 @@ function HomePage() {
           <span className="home-team-edit">설정하기 →</span>
         </Link>
       )}
+
+      {favoriteTeam && <NextMatchCard team={favoriteTeam} />}
 
       <ul className="home-stats" aria-label="기록 요약">
         <li>

@@ -853,3 +853,41 @@ a {
   line-height: 1.6;
   text-align: center;
 }
+
+.install-card {
+  display: grid;
+  gap: 8px;
+  margin: var(--space-4) 0 0;
+  padding: 14px 16px;
+  border-radius: var(--radius);
+  background: #e3f1d8;
+  color: #1f4a12;
+}
+
+.my-page .install-card-title,
+.my-page .install-card-text {
+  margin: 0;
+  color: #1f4a12;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.my-page .install-card-title {
+  font-size: 15px;
+}
+
+.install-card-button {
+  justify-self: start;
+  min-height: 40px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: #3a7d22;
+  color: #fff;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.my-page .install-card--done {
+  font-size: 13px;
+}

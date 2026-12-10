@@ -1,0 +1,17 @@
+const { chromium } = require('playwright');
+const calls=[];
+(async()=>{ const b=await chromium.launch(); const ctx=await b.newContext({viewport:{width:360,height:800},deviceScaleFactor:2,permissions:['notifications'],serviceWorkers:'block'});
+ await ctx.route(/jsdelivr/,r=>r.abort());
+ await ctx.route(/thesportsdb\.com/,async route=>{ const u=new URL(route.request().url()); const r=+u.searchParams.get('r'); calls.push(r);
+   const d=new Date(Date.UTC(2026,7,22,14,0)+ (r-1)*7*864e5); const done=d.getTime()<Date.now();
+   route.fulfill({json:{events:[{idEvent:'e'+r,strHomeTeam: r%2?'Tottenham Hotspur':'Liverpool',strAwayTeam: r%2?'Liverpool':'Tottenham Hotspur',intRound:String(r),strSeason:'2026-2027',strTimestamp:d.toISOString().slice(0,19),dateEvent:d.toISOString().slice(0,10),intHomeScore:done?'1':null,intAwayScore:done?'0':null,strStatus:done?'FT':'NS'}]}}); });
+ const p=await ctx.newPage(); const errs=[]; p.on('pageerror',e=>errs.push(e.message));
+ await p.goto('http://localhost:4173/'); await p.evaluate(()=>{localStorage.clear();localStorage.setItem('matchday:settings',JSON.stringify({favoriteTeam:'토트넘'}))});
+ await p.goto('http://localhost:4173/'); await p.waitForTimeout(1500);
+ console.log('calls',calls.join(','));
+ console.log((await p.innerText('.next-match')).replace(/\n/g,' | '));
+ await p.click('.next-match-alert'); await p.waitForTimeout(300);
+ console.log((await p.innerText('.next-match-alert')), '|', await p.innerText('.next-match-note'));
+ await p.evaluate(()=>window.__n=[]); await p.locator('.next-match').screenshot({path:'/tmp/m/next.png'});
+ await p.screenshot({path:'/tmp/m/next-home.png',fullPage:true});
+ console.log('sw',await p.evaluate(()=>document.documentElement.scrollWidth), errs); await b.close();})();

@@ -3,6 +3,7 @@ import { EmptyState } from '../components/common'
 import { ROUTES } from '../constants/routes'
 import { useRecords } from '../hooks/useRecords'
 import TicketCard from '../components/TicketCard'
+import InstallAppCard from '../components/InstallAppCard'
 import { sortRecordsLatestFirst } from '../utils/recordList'
 import { calculateEplProgress } from '../utils/records'
 import { getFarmStageInfo } from '../constants/farm'
@@ -48,6 +49,7 @@ function MyPage() {
           집관러 · {stageInfo.stage} 단계
         </p>
       </div>
+      <InstallAppCard />
       <nav className="my-page-menu" aria-label="마이페이지 메뉴">
         <Link className="my-page-menu-item" to={ROUTES.stats}>
           <span>📊 기록 통계 · 시즌 진행도</span>
