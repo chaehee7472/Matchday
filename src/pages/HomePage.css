@@ -144,13 +144,13 @@
   font-size: 26px;
 }
 
-.home-farm-message,
-.home-farm-next {
+.home-page .home-farm-message,
+.home-page .home-farm-next {
   margin: 0;
   font-size: 14px;
 }
 
-.home-farm-next {
+.home-page .home-farm-next {
   margin-top: 6px;
   color: var(--color-primary-strong);
   font-weight: 700;
