@@ -47,9 +47,15 @@ export interface MatchRecord {
   template?: RecordTemplate
 }
 
-export type VenueRegion = '마포·홍대' | '이태원·용산' | '강남' | '부산'
+export type VenueRegion = '마포·홍대' | '이태원·용산' | '강남' | '부산' | '대전'
 
-export type VenueSport = '해외축구' | 'K리그' | '미식축구' | '종합 스포츠'
+export type VenueSport =
+  | '해외축구'
+  | '축구 중계'
+  | 'K리그'
+  | '야구'
+  | '미식축구'
+  | '종합 스포츠'
 
 export interface Venue {
   id: string
@@ -64,6 +70,9 @@ export interface Venue {
   address?: string
   instagramUrl?: string
   naverMapUrl?: string
+  /** 가게 정보 출처(소개 글) */
+  sourceName?: string
+  sourceUrl?: string
 }
 
 export interface League {

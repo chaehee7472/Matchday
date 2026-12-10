@@ -9,6 +9,13 @@ export const VENUE_REGIONS: VenueRegion[] = [
   '이태원·용산',
   '강남',
   '부산',
+  '대전',
 ]
 
-export const VENUE_SPORTS: VenueSport[] = ['해외축구', '미식축구', '종합 스포츠']
+export const VENUE_SPORTS: VenueSport[] = [
+  '해외축구',
+  '축구 중계',
+  '야구',
+  '미식축구',
+  '종합 스포츠',
+]

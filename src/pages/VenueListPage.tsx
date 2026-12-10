@@ -36,6 +36,17 @@ function VenueCard({ venue, visits }: { venue: Venue; visits: number }) {
           </li>
         ))}
       </ul>
+      {(venue.address || venue.sourceUrl) && (
+        <p className="venue-card-meta">
+          {venue.address && <span>{venue.address}</span>}
+          {venue.sourceUrl && (
+            <a href={venue.sourceUrl} rel="noopener noreferrer" target="_blank">
+              출처: {venue.sourceName ?? '소개 글'}
+              <span className="sr-only"> (새 탭)</span>
+            </a>
+          )}
+        </p>
+      )}
       {(venue.instagramUrl || venue.naverMapUrl) && (
         <div className="venue-card-links">
           {venue.instagramUrl && (

@@ -4,8 +4,14 @@
     "name": "봉황당",
     "region": "마포·홍대",
     "area": "연남동",
-    "sports": ["해외축구"],
-    "tags": ["리버풀 팬 성지", "대형 스크린", "응원 열기 최고"],
+    "sports": [
+      "해외축구"
+    ],
+    "tags": [
+      "리버풀 팬 성지",
+      "대형 스크린",
+      "응원 열기 최고"
+    ],
     "description": "2016년 문을 연 지하 축구 펍. 리버풀 네온사인과 영국 펍 같은 빨간 인테리어로 유명해요.",
     "naverMapUrl": "https://map.naver.com/p/search/%EB%B4%89%ED%99%A9%EB%8B%B9%20%EC%97%B0%EB%82%A8%EB%8F%99"
   },
@@ -14,8 +20,12 @@
     "name": "코키펍",
     "region": "마포·홍대",
     "area": "홍대 놀이터 옆",
-    "sports": ["해외축구"],
-    "tags": ["홍대 놀이터 바로 옆"],
+    "sports": [
+      "해외축구"
+    ],
+    "tags": [
+      "홍대 놀이터 바로 옆"
+    ],
     "description": "홍대 놀이터 근처에서 해외축구를 함께 보기 좋은 펍이에요.",
     "naverMapUrl": "https://map.naver.com/p/search/%EC%BD%94%ED%82%A4%ED%8E%8D%20%ED%99%8D%EB%8C%80"
   },
@@ -24,8 +34,16 @@
     "name": "샘라이언스",
     "region": "이태원·용산",
     "area": "이태원",
-    "sports": ["해외축구", "미식축구", "종합 스포츠"],
-    "tags": ["All sports all the time", "TV 여러 대", "칵테일·핑거푸드"],
+    "sports": [
+      "해외축구",
+      "미식축구",
+      "종합 스포츠"
+    ],
+    "tags": [
+      "All sports all the time",
+      "TV 여러 대",
+      "칵테일·핑거푸드"
+    ],
     "description": "국내외 스포츠를 두루 틀어 주는 이태원의 대표 스포츠 바예요.",
     "naverMapUrl": "https://map.naver.com/p/search/%EC%83%98%EB%9D%BC%EC%9D%B4%EC%96%B8%EC%8A%A4%20%EC%9D%B4%ED%83%9C%EC%9B%90"
   },
@@ -34,8 +52,13 @@
     "name": "로즈앤크라운",
     "region": "이태원·용산",
     "area": "이태원",
-    "sports": ["해외축구"],
-    "tags": ["영국식 펍", "영국 음식·맥주"],
+    "sports": [
+      "해외축구"
+    ],
+    "tags": [
+      "영국식 펍",
+      "영국 음식·맥주"
+    ],
     "description": "오래 영업해 온 영국식 맥주 펍. 피시앤칩스와 함께 프리미어리그 보기 좋아요.",
     "naverMapUrl": "https://map.naver.com/p/search/%EB%A1%9C%EC%A6%88%EC%95%A4%ED%81%AC%EB%9D%BC%EC%9A%B4%20%EC%9D%B4%ED%83%9C%EC%9B%90"
   },
@@ -44,8 +67,14 @@
     "name": "더 어퍼덱",
     "region": "이태원·용산",
     "area": "경리단길",
-    "sports": ["해외축구", "미식축구"],
-    "tags": ["프리미어리그 중계", "이른 경기 오픈"],
+    "sports": [
+      "해외축구",
+      "미식축구"
+    ],
+    "tags": [
+      "프리미어리그 중계",
+      "이른 경기 오픈"
+    ],
     "description": "NFL과 프리미어리그를 중계하고, 큰 경기가 있으면 일찍 문을 열기도 해요.",
     "naverMapUrl": "https://map.naver.com/p/search/%EC%96%B4%ED%8D%BC%EB%8D%B1%20%EA%B2%BD%EB%A6%AC%EB%8B%A8"
   },
@@ -54,8 +83,13 @@
     "name": "루트66",
     "region": "이태원·용산",
     "area": "이태원",
-    "sports": ["종합 스포츠"],
-    "tags": ["여섯 종목 동시 중계", "미국식 바"],
+    "sports": [
+      "종합 스포츠"
+    ],
+    "tags": [
+      "여섯 종목 동시 중계",
+      "미국식 바"
+    ],
     "description": "여러 TV에서 여러 종목을 동시에 틀어 주는 스포츠 바예요.",
     "naverMapUrl": "https://map.naver.com/p/search/%EB%A3%A8%ED%8A%B866%20%EC%9D%B4%ED%83%9C%EC%9B%90"
   },
@@ -64,8 +98,14 @@
     "name": "비기스 스포츠바",
     "region": "이태원·용산",
     "area": "해방촌",
-    "sports": ["해외축구", "종합 스포츠"],
-    "tags": ["요청하면 중계", "동네 펍 분위기"],
+    "sports": [
+      "해외축구",
+      "종합 스포츠"
+    ],
+    "tags": [
+      "요청하면 중계",
+      "동네 펍 분위기"
+    ],
     "description": "해방촌의 스포츠 바. 영업시간에 하는 경기라면 손님 요청으로 틀어 줘요.",
     "instagramUrl": "https://www.instagram.com/biggies.sportsbar/",
     "naverMapUrl": "https://map.naver.com/p/search/%EB%B9%84%EA%B8%B0%EC%8A%A4%20%ED%95%B4%EB%B0%A9%EC%B4%8C"
@@ -75,8 +115,14 @@
     "name": "더피자스탠드",
     "region": "강남",
     "area": "선릉·삼성",
-    "sports": ["해외축구", "종합 스포츠"],
-    "tags": ["미국식 피자", "선릉역~삼성역 사이"],
+    "sports": [
+      "해외축구",
+      "종합 스포츠"
+    ],
+    "tags": [
+      "미국식 피자",
+      "선릉역~삼성역 사이"
+    ],
     "description": "토핑을 골라 먹는 미국식 피자와 함께 축구 등 여러 스포츠를 볼 수 있어요.",
     "naverMapUrl": "https://map.naver.com/p/search/%EB%8D%94%ED%94%BC%EC%9E%90%EC%8A%A4%ED%83%A0%EB%93%9C"
   },
@@ -85,9 +131,177 @@
     "name": "켈틱타이거",
     "region": "부산",
     "area": "광안리",
-    "sports": ["해외축구"],
-    "tags": ["아이리시 펍", "바다 근처"],
+    "sports": [
+      "해외축구"
+    ],
+    "tags": [
+      "아이리시 펍",
+      "바다 근처"
+    ],
     "description": "부산에서 해외축구 보기 좋은 아이리시 펍이에요.",
     "naverMapUrl": "https://map.naver.com/p/search/%EC%BC%88%ED%8B%B1%ED%83%80%EC%9D%B4%EA%B1%B0%20%EA%B4%91%EC%95%88%EB%A6%AC"
+  },
+  {
+    "id": "dj-buljangnan",
+    "name": "불장난",
+    "region": "대전",
+    "area": "서구 둔산동",
+    "sports": [
+      "축구 중계"
+    ],
+    "tags": [
+      "대형 스크린",
+      "고추장 삼겹살"
+    ],
+    "description": "큰 스크린으로 축구를 보며 고추장 삼겹살에 한잔하기 좋은 곳이에요.",
+    "address": "대전 서구 대덕대로185번길 22 1층",
+    "naverMapUrl": "https://map.naver.com/p/search/%EB%8C%80%EC%A0%84%20%EC%84%9C%EA%B5%AC%20%EB%8C%80%EB%8D%95%EB%8C%80%EB%A1%9C185%EB%B2%88%EA%B8%B8%2022%201%EC%B8%B5",
+    "sourceName": "@daejeon_holic 소개 글",
+    "sourceUrl": "https://www.instagram.com/p/DZwsS7_j6Yk/"
+  },
+  {
+    "id": "dj-daldal-kitchen",
+    "name": "달달한밤부엌",
+    "region": "대전",
+    "area": "중구",
+    "sports": [
+      "축구 중계",
+      "야구"
+    ],
+    "tags": [
+      "야구부터 축구까지"
+    ],
+    "description": "야구부터 축구까지 경기를 틀어 주는 술집이에요.",
+    "address": "대전 중구 보문로268번길 39 1층",
+    "naverMapUrl": "https://map.naver.com/p/search/%EB%8C%80%EC%A0%84%20%EC%A4%91%EA%B5%AC%20%EB%B3%B4%EB%AC%B8%EB%A1%9C268%EB%B2%88%EA%B8%B8%2039%201%EC%B8%B5",
+    "sourceName": "@daejeon_holic 소개 글",
+    "sourceUrl": "https://www.instagram.com/p/DZwsS7_j6Yk/"
+  },
+  {
+    "id": "dj-yucheon-chicken",
+    "name": "유천통닭",
+    "region": "대전",
+    "area": "중구 유천동",
+    "sports": [
+      "축구 중계"
+    ],
+    "tags": [
+      "옛날 통닭",
+      "치맥"
+    ],
+    "description": "옛날 통닭에 맥주 마시며 축구 보기 좋은 곳이에요.",
+    "address": "대전 중구 계백로1571번길 14",
+    "naverMapUrl": "https://map.naver.com/p/search/%EB%8C%80%EC%A0%84%20%EC%A4%91%EA%B5%AC%20%EA%B3%84%EB%B0%B1%EB%A1%9C1571%EB%B2%88%EA%B8%B8%2014",
+    "sourceName": "@daejeon_holic 소개 글",
+    "sourceUrl": "https://www.instagram.com/p/DZwsS7_j6Yk/"
+  },
+  {
+    "id": "dj-yunbali-pocha",
+    "name": "윤발이네실내포차",
+    "region": "대전",
+    "area": "유성구 봉명동",
+    "sports": [
+      "축구 중계"
+    ],
+    "tags": [
+      "해산물 안주",
+      "야장"
+    ],
+    "description": "해산물 안주와 함께 축구를 볼 수 있는 실내포차예요.",
+    "address": "대전 유성구 온천북로13번길 26 1층 103호",
+    "naverMapUrl": "https://map.naver.com/p/search/%EB%8C%80%EC%A0%84%20%EC%9C%A0%EC%84%B1%EA%B5%AC%20%EC%98%A8%EC%B2%9C%EB%B6%81%EB%A1%9C13%EB%B2%88%EA%B8%B8%2026%201%EC%B8%B5%20103%ED%98%B8",
+    "sourceName": "@daejeon_holic 소개 글",
+    "sourceUrl": "https://www.instagram.com/p/DZwsS7_j6Yk/"
+  },
+  {
+    "id": "dj-2f-maktae",
+    "name": "2층막태집",
+    "region": "대전",
+    "area": "중구 은행동",
+    "sports": [
+      "축구 중계"
+    ],
+    "tags": [
+      "막태 안주",
+      "맥주"
+    ],
+    "description": "안주와 맥주를 곁들여 축구 보기 좋은 2층 술집이에요.",
+    "address": "대전 중구 중앙로122번길 42 2층",
+    "naverMapUrl": "https://map.naver.com/p/search/%EB%8C%80%EC%A0%84%20%EC%A4%91%EA%B5%AC%20%EC%A4%91%EC%95%99%EB%A1%9C122%EB%B2%88%EA%B8%B8%2042%202%EC%B8%B5",
+    "sourceName": "@daejeon_holic 소개 글",
+    "sourceUrl": "https://www.instagram.com/p/DZwsS7_j6Yk/"
+  },
+  {
+    "id": "dj-charing-cross",
+    "name": "채링크로스",
+    "region": "대전",
+    "area": "유성구 봉명동",
+    "sports": [
+      "축구 중계"
+    ],
+    "tags": [
+      "영국풍 펍",
+      "생맥주"
+    ],
+    "description": "영국 펍 분위기에서 생맥주와 함께 축구를 볼 수 있어요.",
+    "address": "대전 유성구 온천북로33번길 21-4 2층 203호",
+    "naverMapUrl": "https://map.naver.com/p/search/%EB%8C%80%EC%A0%84%20%EC%9C%A0%EC%84%B1%EA%B5%AC%20%EC%98%A8%EC%B2%9C%EB%B6%81%EB%A1%9C33%EB%B2%88%EA%B8%B8%2021-4%202%EC%B8%B5%20203%ED%98%B8",
+    "sourceName": "@daejeon_holic 소개 글",
+    "sourceUrl": "https://www.instagram.com/p/DZwsS7_j6Yk/"
+  },
+  {
+    "id": "dj-mukkin-hof",
+    "name": "먹킨호프",
+    "region": "대전",
+    "area": "서구 괴정동",
+    "sports": [
+      "축구 중계",
+      "야구"
+    ],
+    "tags": [
+      "야장",
+      "축구·야구"
+    ],
+    "description": "괴정동 야장 호프에서 축구와 야구를 함께 봐요.",
+    "address": "대전 서구 용문로 39 1층",
+    "naverMapUrl": "https://map.naver.com/p/search/%EB%8C%80%EC%A0%84%20%EC%84%9C%EA%B5%AC%20%EC%9A%A9%EB%AC%B8%EB%A1%9C%2039%201%EC%B8%B5",
+    "sourceName": "@daejeon_holic 소개 글",
+    "sourceUrl": "https://www.instagram.com/p/DZwsS7_j6Yk/"
+  },
+  {
+    "id": "dj-sole",
+    "name": "쏠레",
+    "region": "대전",
+    "area": "서구 둔산동",
+    "sports": [
+      "축구 중계"
+    ],
+    "tags": [
+      "스크린",
+      "곱도리탕"
+    ],
+    "description": "곱도리탕을 먹으며 스크린으로 축구를 볼 수 있어요.",
+    "address": "대전 서구 둔산남로 104 3층",
+    "naverMapUrl": "https://map.naver.com/p/search/%EB%8C%80%EC%A0%84%20%EC%84%9C%EA%B5%AC%20%EB%91%94%EC%82%B0%EB%82%A8%EB%A1%9C%20104%203%EC%B8%B5",
+    "sourceName": "@daejeon_holic 소개 글",
+    "sourceUrl": "https://www.instagram.com/p/DZwsS7_j6Yk/"
+  },
+  {
+    "id": "dj-lux-lounge",
+    "name": "럭스라운지",
+    "region": "대전",
+    "area": "유성구",
+    "sports": [
+      "축구 중계"
+    ],
+    "tags": [
+      "대전 축구펍",
+      "라이브 공연"
+    ],
+    "description": "대전 축구펍으로 유명한 라운지예요.",
+    "address": "대전 유성구 문화원로146번길 8-1 1층",
+    "naverMapUrl": "https://map.naver.com/p/search/%EB%8C%80%EC%A0%84%20%EC%9C%A0%EC%84%B1%EA%B5%AC%20%EB%AC%B8%ED%99%94%EC%9B%90%EB%A1%9C146%EB%B2%88%EA%B8%B8%208-1%201%EC%B8%B5",
+    "sourceName": "@daejeon_holic 소개 글",
+    "sourceUrl": "https://www.instagram.com/p/DZwsS7_j6Yk/"
   }
 ]
