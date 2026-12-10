@@ -44,3 +44,480 @@
   outline: 2px solid var(--color-accent);
   outline-offset: 2px;
 }
+
+.record-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding-bottom: 8px;
+}
+
+.record-form-section,
+.record-form-field {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.record-photo-section {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.record-photo-section .record-form-label {
+  margin: 0;
+}
+
+.record-photo-strip {
+  display: flex;
+  min-width: 0;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 2px 2px 8px;
+  scrollbar-width: thin;
+}
+
+.record-photo-thumb,
+.record-photo-add {
+  position: relative;
+  width: 76px;
+  height: 76px;
+  flex: 0 0 76px;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.record-photo-thumb {
+  background: #e8e4dc;
+}
+
+.record-photo-select {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.record-photo-select img,
+.record-photo-thumb--pending img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.record-photo-select:focus-visible,
+.record-photo-remove:focus-visible,
+.record-photo-add:focus-visible {
+  outline: 2px solid var(--color-primary-strong);
+  outline-offset: -2px;
+}
+
+.record-photo-cover-badge {
+  position: absolute;
+  bottom: 4px;
+  left: 4px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: var(--color-primary-strong);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.record-photo-remove {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  display: grid;
+  width: 22px;
+  height: 22px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(15 17 21 / 75%);
+  color: #fff;
+  cursor: pointer;
+  font-size: 17px;
+  line-height: 1;
+}
+
+.record-photo-add {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  border: 1px dashed var(--color-border);
+  background: var(--color-card);
+  color: var(--color-primary-strong);
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.record-photo-add small {
+  color: var(--color-text-muted);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.record-photo-add:disabled {
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+}
+
+.record-photo-thumb--pending::after {
+  position: absolute;
+  inset: 0;
+  background: rgb(15 17 21 / 24%);
+  content: '';
+}
+
+.record-photo-loading {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 50%;
+  width: 20px;
+  height: 20px;
+  border: 2px solid rgb(255 255 255 / 55%);
+  border-top-color: var(--color-primary-strong);
+  border-radius: 50%;
+  animation: record-photo-spin 0.8s linear infinite;
+  transform: translate(-50%, -50%);
+}
+
+.record-photo-unavailable {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  padding: 6px;
+  color: var(--color-text-muted);
+  font-size: 10px;
+  text-align: center;
+}
+
+.record-photo-message {
+  margin: 0;
+  color: #a12c20;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.record-photo-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+@keyframes record-photo-spin {
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+.record-form-section legend,
+.record-form-label {
+  display: block;
+  margin-bottom: var(--space-1);
+  color: var(--color-text);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.record-form-section legend strong,
+.record-form-label strong {
+  color: #c2462e;
+}
+
+.record-form-field input,
+.record-form-field textarea,
+.record-keyword-list + input,
+.record-template-fields input {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-card);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 15px;
+}
+
+.record-form-field textarea {
+  min-height: 120px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.record-form-field input:focus,
+.record-form-field textarea:focus,
+.record-keyword-list + input:focus,
+.record-template-fields input:focus {
+  border-color: var(--color-primary);
+  outline: 2px solid rgb(76 154 42 / 18%);
+}
+
+.record-form-field input[aria-invalid='true'] {
+  border-color: #b42318;
+}
+
+.record-watch-toggle[aria-invalid='true'] .record-watch-option {
+  border-color: #b42318;
+}
+
+.record-rating[aria-invalid='true'] {
+  width: max-content;
+  padding: 3px;
+  border: 1px solid #b42318;
+  border-radius: 12px;
+}
+
+.record-watch-toggle {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.record-watch-option {
+  min-height: 48px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-card);
+  color: var(--color-text);
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.record-watch-option--selected {
+  border-color: var(--color-primary-strong);
+  background: var(--color-primary-strong);
+  color: #fff;
+}
+
+.record-watch-option:focus-visible,
+.record-rating-star:focus-visible,
+.record-template-toggle:focus-visible,
+.record-keyword-chip button:focus-visible,
+.record-draft-notice button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.record-form-counter {
+  align-self: flex-end;
+  color: var(--color-text-muted);
+  font-size: 12px;
+}
+
+.record-form-error {
+  margin: 0;
+  color: #b42318;
+  font-size: 13px;
+}
+
+.record-rating {
+  display: flex;
+  width: max-content;
+  gap: 6px;
+}
+
+.record-rating-star {
+  width: 42px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #c8c0b4;
+  cursor: pointer;
+  font-size: 32px;
+  line-height: 1;
+}
+
+.record-rating-star--selected {
+  color: #e5a900;
+}
+
+.record-keyword-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.record-keyword-chip {
+  display: inline-flex;
+  min-height: 32px;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px 4px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-card);
+  color: var(--color-text);
+  font-size: 13px;
+}
+
+.record-keyword-chip--auto {
+  padding-right: 12px;
+  background: #eee9df;
+  color: var(--color-text-muted);
+}
+
+.record-keyword-chip button {
+  display: grid;
+  width: 22px;
+  height: 22px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.record-form-hint {
+  color: var(--color-text-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.record-template-toggle {
+  min-height: 44px;
+  align-self: flex-start;
+  padding: 0 var(--space-2);
+  border: 0;
+  background: transparent;
+  color: var(--color-primary-strong);
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.record-template-fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding-top: var(--space-2);
+}
+
+.record-draft-notice,
+.record-form-save-error,
+.record-form-draft-error {
+  margin: 0;
+  padding: 12px;
+  border-radius: 12px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.record-draft-notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  background: #edf4e8;
+  color: var(--color-primary-strong);
+}
+
+.record-draft-notice button {
+  flex: 0 0 auto;
+  padding: 6px;
+  border: 0;
+  background: transparent;
+  color: var(--color-primary-strong);
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.record-form-save-error,
+.record-form-draft-error,
+.record-form-validation-summary {
+  background: #fff0ec;
+  color: #a12c20;
+}
+
+.record-form-validation-summary {
+  margin: 0;
+  padding: 12px;
+  border: 1px solid #e8b3a9;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.record-form-bottom-spacer {
+  height: 76px;
+}
+
+.record-form-submit-bar {
+  position: fixed;
+  z-index: 2;
+  bottom: env(safe-area-inset-bottom);
+  left: 50%;
+  width: min(100%, 960px);
+  padding: 12px 16px;
+  background: linear-gradient(
+    to bottom,
+    rgb(255 248 231 / 0%),
+    var(--color-background) 24%
+  );
+  transform: translateX(-50%);
+}
+
+.record-form-submit {
+  display: block;
+  width: 100%;
+  max-width: 640px;
+  min-height: 52px;
+  margin: 0 auto;
+  border: 0;
+  border-radius: 14px;
+  background: var(--color-primary-strong);
+  color: #fff;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.record-form-submit:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 380px) {
+  .record-form {
+    gap: var(--space-4);
+  }
+
+  .record-form-submit-bar {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+}

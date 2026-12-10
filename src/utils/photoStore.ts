@@ -1,8 +1,9 @@
-import { del, get, set } from 'idb-keyval'
+import { del, get, keys, set } from 'idb-keyval'
 import { LIMITS } from '../constants/limits'
 
 const JPEG_QUALITY = 0.8
 const photoUrls = new Map<string, string>()
+const photoUrlGenerations = new Map<string, number>()
 
 export async function resizeImage(file: File): Promise<Blob> {
   const image = await createImageBitmap(file)
@@ -35,9 +36,9 @@ export async function resizeImage(file: File): Promise<Blob> {
   }
 }
 
-export async function savePhoto(file: File): Promise<string> {
+export async function savePhoto(file: File | Blob): Promise<string> {
   const photoId = crypto.randomUUID()
-  const resizedImage = await resizeImage(file)
+  const resizedImage = file instanceof File ? await resizeImage(file) : file
   await set(photoId, resizedImage)
   return photoId
 }
@@ -48,10 +49,21 @@ export async function getPhotoUrl(
   const cachedUrl = photoUrls.get(photoId)
   if (cachedUrl) return cachedUrl
 
+  const generation = photoUrlGenerations.get(photoId) ?? 0
   const photo = await get<Blob>(photoId)
   if (!photo) return undefined
 
+  if ((photoUrlGenerations.get(photoId) ?? 0) !== generation) {
+    return undefined
+  }
+  const loadedUrl = photoUrls.get(photoId)
+  if (loadedUrl) return loadedUrl
+
   const url = URL.createObjectURL(photo)
+  if ((photoUrlGenerations.get(photoId) ?? 0) !== generation) {
+    URL.revokeObjectURL(url)
+    return undefined
+  }
   photoUrls.set(photoId, url)
   return url
 }
@@ -60,11 +72,32 @@ export async function deletePhotos(photoIds: string[]): Promise<void> {
   await Promise.all(
     photoIds.map(async (photoId) => {
       await del(photoId)
-      const url = photoUrls.get(photoId)
-      if (url) {
-        URL.revokeObjectURL(url)
-        photoUrls.delete(photoId)
-      }
     }),
   )
+  revokePhotoUrls(photoIds)
+}
+
+export function revokePhotoUrls(photoIds: string[]): void {
+  for (const photoId of photoIds) {
+    photoUrlGenerations.set(
+      photoId,
+      (photoUrlGenerations.get(photoId) ?? 0) + 1,
+    )
+    const url = photoUrls.get(photoId)
+    if (!url) continue
+    URL.revokeObjectURL(url)
+    photoUrls.delete(photoId)
+  }
+}
+
+export async function cleanupOrphanPhotos(
+  referencedPhotoIds: string[],
+): Promise<number> {
+  const referenced = new Set(referencedPhotoIds)
+  const photoIds = (await keys()).filter(
+    (key): key is string => typeof key === 'string',
+  )
+  const orphanPhotoIds = photoIds.filter((photoId) => !referenced.has(photoId))
+  await deletePhotos(orphanPhotoIds)
+  return orphanPhotoIds.length
 }

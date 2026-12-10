@@ -90,6 +90,8 @@ function isMatchRecord(value: unknown): value is MatchRecord {
       (isString(record.kickoff) && hasValidTimestamp(record.kickoff))) &&
     isString(record.homeTeam) &&
     isString(record.awayTeam) &&
+    isOptionalString(record.homeBadge) &&
+    isOptionalString(record.awayBadge) &&
     isOptionalNumber(record.homeScore) &&
     isOptionalNumber(record.awayScore) &&
     isWatchType(record.watchType) &&

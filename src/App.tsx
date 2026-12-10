@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react'
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import Layout from './components/Layout'
 import { ErrorBoundary } from './components/common'
@@ -6,6 +7,7 @@ import {
   MatchSelectionPage,
   ManualMatchPage,
   NewRecordPage,
+  RecordEditPage,
   RecordDetailPage,
   RecordsPage,
   SettingsPage,
@@ -17,8 +19,31 @@ import {
 import { ROUTES } from './constants/routes'
 import DevUiPage from './pages/DevUiPage'
 import DevApiPage from './pages/DevApiPage'
+import { cleanupOrphanPhotos } from './utils/photoStore'
+import { getRecords } from './utils/records'
+import { getRecordFormDraftPhotoIds } from './utils/recordFormDraft'
+import { isStorageAvailable } from './utils/storage'
 
 function App() {
+  const photoCleanupStarted = useRef(false)
+
+  useEffect(() => {
+    if (photoCleanupStarted.current) return
+    photoCleanupStarted.current = true
+    if (!isStorageAvailable()) {
+      console.error('Skipping orphan photo cleanup because localStorage is unavailable.')
+      return
+    }
+
+    const referencedPhotoIds = [
+      ...getRecords().flatMap((record) => record.photoIds),
+      ...getRecordFormDraftPhotoIds(),
+    ]
+    void cleanupOrphanPhotos(referencedPhotoIds).catch((error: unknown) => {
+      console.error('Failed to clean up orphan Matchday photos.', error)
+    })
+  }, [])
+
   return (
     <BrowserRouter>
       <ErrorBoundary>
@@ -28,7 +53,7 @@ function App() {
             <Route path={ROUTES.matches} element={<MatchSelectionPage />} />
             <Route path={ROUTES.manualMatch} element={<ManualMatchPage />} />
             <Route path={ROUTES.newRecord} element={<NewRecordPage />} />
-            <Route path={ROUTES.recordEdit} element={<NewRecordPage />} />
+            <Route path={ROUTES.recordEdit} element={<RecordEditPage />} />
             <Route path={ROUTES.recordDetail} element={<RecordDetailPage />} />
             <Route path={ROUTES.venues} element={<VenueListPage />} />
             <Route path={ROUTES.records} element={<RecordsPage />} />

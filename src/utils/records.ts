@@ -81,9 +81,6 @@ export function updateRecord(
   const updatedRecords = [...records]
   updatedRecords[index] = updatedRecord
   saveRecords(updatedRecords)
-  if (!clearDraftMatch()) {
-    console.error('The saved record left a Matchday draft in sessionStorage.')
-  }
   return updatedRecord
 }
 
@@ -93,7 +90,14 @@ export async function deleteRecord(id: string): Promise<boolean> {
   if (!record) return false
 
   saveRecords(records.filter((item) => item.id !== id))
-  await deletePhotos(record.photoIds)
+  try {
+    await deletePhotos(record.photoIds)
+  } catch (error) {
+    console.error(
+      'Record deleted, but its photos could not be removed. They will be cleaned up on the next app start.',
+      error,
+    )
+  }
   return true
 }
 
@@ -117,7 +121,9 @@ export function getEplProgress(): EplProgress {
   }
 }
 
-export function getAutoTags(record: MatchRecord): string[] {
+export function getAutoTags(
+  record: Pick<MatchRecord, 'round' | 'homeTeam' | 'awayTeam'>,
+): string[] {
   const tags: string[] = []
   if (record.round !== undefined) tags.push(`R${record.round}`)
   tags.push(

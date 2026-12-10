@@ -1,7 +1,236 @@
-import PagePlaceholder from '../components/PagePlaceholder'
+import { useEffect, useRef, useState } from 'react'
+import { useLocation, useNavigate, useParams } from 'react-router-dom'
+import MatchSummaryCard from '../components/MatchSummaryCard'
+import { ConfirmDialog, ErrorState } from '../components/common'
+import { ROUTES } from '../constants/routes'
+import type { Fixture } from '../types'
+import { toKstDayjs } from '../utils/date'
+import { usePhotoUrls } from '../hooks/usePhotoUrls'
+import { useRecords } from '../hooks/useRecords'
+import './RecordDetailPage.css'
 
 function RecordDetailPage() {
-  return <PagePlaceholder />
+  const { id = '' } = useParams()
+  const location = useLocation()
+  const navigate = useNavigate()
+  const { getRecordById, deleteRecord } = useRecords()
+  const record = getRecordById(id)
+  const photoIds = record?.photoIds ?? []
+  const photoUrls = usePhotoUrls(photoIds)
+  const galleryRef = useRef<HTMLDivElement>(null)
+  const [activePhoto, setActivePhoto] = useState({ recordId: id, index: 0 })
+  const activePhotoIndex = activePhoto.recordId === id ? activePhoto.index : 0
+  const toastFromLocation = (location.state as { toast?: string } | null)
+    ?.toast
+  const [dismissedToastKey, setDismissedToastKey] = useState('')
+  const toastMessage =
+    (toastFromLocation === '기록했어요' ||
+      toastFromLocation === '수정했어요') &&
+    dismissedToastKey !== location.key
+      ? toastFromLocation
+      : null
+  const [deleteDialogOpen, setDeleteDialogOpen] = useState(false)
+  const [deleteError, setDeleteError] = useState(false)
+
+  useEffect(() => {
+    if (!toastMessage) return
+    const timer = window.setTimeout(
+      () => {
+        setDismissedToastKey(location.key)
+        navigate(location.pathname, { replace: true, state: null })
+      },
+      2500,
+    )
+    return () => window.clearTimeout(timer)
+  }, [location.key, location.pathname, navigate, toastMessage])
+
+  useEffect(() => {
+    function handleDeleteRequest() {
+      setDeleteError(false)
+      setDeleteDialogOpen(true)
+    }
+    window.addEventListener('matchday:delete-record', handleDeleteRequest)
+    return () =>
+      window.removeEventListener('matchday:delete-record', handleDeleteRequest)
+  }, [])
+
+  if (!record) {
+    return (
+      <ErrorState
+        description="기록이 삭제되었거나 찾을 수 없어요."
+        secondaryAction={{
+          label: '내 기록으로',
+          onClick: () => navigate(ROUTES.my),
+        }}
+        title="기록을 찾을 수 없어요"
+      />
+    )
+  }
+
+  async function handleDeleteRecord() {
+    if (!record) return
+    const deleted = await deleteRecord(record.id)
+    if (!deleted) {
+      setDeleteDialogOpen(false)
+      setDeleteError(true)
+      return
+    }
+    setDeleteDialogOpen(false)
+    const historyIndex = (window.history.state as { idx?: number } | null)?.idx
+    window.dispatchEvent(
+      new CustomEvent('matchday:toast', {
+        detail: '기록을 삭제했어요',
+      }),
+    )
+    if (historyIndex && historyIndex > 0) navigate(-1)
+    else navigate(ROUTES.home)
+  }
+
+  const editPath = ROUTES.recordEdit.replace(':id', record.id)
+
+  const fixture: Fixture = {
+    eventId: record.externalEventId ?? `record-${record.id}`,
+    competition: record.competition,
+    season: record.season,
+    round: record.round ?? 0,
+    homeTeam: record.homeTeam,
+    awayTeam: record.awayTeam,
+    ...(record.homeBadge ? { homeBadge: record.homeBadge } : {}),
+    ...(record.awayBadge ? { awayBadge: record.awayBadge } : {}),
+    homeScore: record.homeScore ?? null,
+    awayScore: record.awayScore ?? null,
+    matchDateKst: record.matchDate,
+    ...(record.kickoff ? { kickoffUtc: record.kickoff } : {}),
+    ...(record.kickoff
+      ? { kickoffTimeKst: toKstDayjs(record.kickoff).format('HH:mm') }
+      : {}),
+    status:
+      record.homeScore !== undefined && record.awayScore !== undefined
+        ? 'finished'
+        : 'unknown',
+  }
+
+  return (
+    <section className="record-detail-page">
+      {toastMessage && (
+        <div className="record-detail-toast" role="status">
+          <svg aria-hidden="true" fill="none" viewBox="0 0 24 24">
+            <path d="m5 12 4.5 4.5L19 7" />
+          </svg>
+          <strong>
+            {toastMessage === '기록했어요'
+              ? '기록했어요!'
+              : toastMessage}
+          </strong>
+        </div>
+      )}
+      {deleteError && (
+        <p className="record-detail-delete-error" role="alert">
+          기록을 삭제하지 못했어요. 잠시 후 다시 시도해 주세요.
+        </p>
+      )}
+      {photoIds.length > 0 && (
+        <section aria-label="기록 사진" className="record-detail-gallery">
+          <div
+            className="record-detail-gallery-track"
+            onScroll={(event) => {
+              const track = event.currentTarget
+              setActivePhoto({
+                recordId: id,
+                index: Math.min(
+                  photoIds.length - 1,
+                  Math.round(track.scrollLeft / track.clientWidth),
+                ),
+              })
+            }}
+            ref={galleryRef}
+          >
+            {photoIds.map((photoId, index) => (
+              <div className="record-detail-gallery-slide" key={photoId}>
+                {photoUrls[photoId] ? (
+                  <img
+                    alt={`기록 사진 ${index + 1}`}
+                    src={photoUrls[photoId]}
+                  />
+                ) : photoUrls[photoId] === null ? (
+                  <p className="record-detail-gallery-error">
+                    사진을 불러오지 못했어요.
+                  </p>
+                ) : (
+                  <span
+                    aria-label="사진 불러오는 중"
+                    className="record-detail-gallery-loading"
+                  />
+                )}
+              </div>
+            ))}
+          </div>
+          {photoIds.length > 1 && (
+            <div aria-label="사진 선택" className="record-detail-gallery-dots">
+              {photoIds.map((photoId, index) => (
+                <button
+                  aria-current={activePhotoIndex === index ? 'true' : undefined}
+                  aria-label={`${index + 1}번째 사진 보기`}
+                  className={
+                    activePhotoIndex === index
+                      ? 'record-detail-gallery-dot record-detail-gallery-dot--active'
+                      : 'record-detail-gallery-dot'
+                  }
+                  key={photoId}
+                  onClick={() =>
+                    galleryRef.current?.scrollTo({
+                      left: index * (galleryRef.current?.clientWidth ?? 0),
+                      behavior: 'smooth',
+                    })
+                  }
+                  type="button"
+                />
+              ))}
+            </div>
+          )}
+        </section>
+      )}
+      <h1 className="record-detail-title">{record.title}</h1>
+      <div
+        aria-label={`별점 ${record.rating}점`}
+        className="record-detail-rating"
+      >
+        {'★'.repeat(record.rating)}
+        <span>{'★'.repeat(5 - record.rating)}</span>
+      </div>
+      <MatchSummaryCard fixture={fixture} />
+      <div className="record-detail-actions">
+        <button
+          onClick={() => navigate(editPath, { replace: true })}
+          type="button"
+        >
+          수정
+        </button>
+        <button
+          className="record-detail-delete-button"
+          onClick={() => setDeleteDialogOpen(true)}
+          type="button"
+        >
+          삭제
+        </button>
+      </div>
+      <ConfirmDialog
+        cancelLabel="취소"
+        confirmLabel="삭제"
+        description={
+          record.photoIds.length > 0
+            ? `'${record.title}' 기록과 사진 ${record.photoIds.length}장이 함께 지워지고 되돌릴 수 없어요.`
+            : `'${record.title}' 기록이 지워지고 되돌릴 수 없어요.`
+        }
+        onCancel={() => setDeleteDialogOpen(false)}
+        onClose={() => setDeleteDialogOpen(false)}
+        onConfirm={() => void handleDeleteRecord()}
+        open={deleteDialogOpen}
+        title="이 기록을 삭제할까요?"
+        tone="danger"
+      />
+    </section>
+  )
 }
 
 export default RecordDetailPage

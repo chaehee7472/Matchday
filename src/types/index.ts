@@ -33,6 +33,8 @@ export interface MatchRecord {
   kickoff?: string
   homeTeam: string
   awayTeam: string
+  homeBadge?: string
+  awayBadge?: string
   homeScore?: number
   awayScore?: number
   watchType: WatchType

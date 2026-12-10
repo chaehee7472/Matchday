@@ -91,6 +91,13 @@ function MatchSummaryCard({
             badge={fixture.homeBadge}
             name={homeTeamKo}
           />
+          <span
+            aria-label="홈"
+            className="match-summary-side-indicator"
+            role="img"
+          >
+            🏟️
+          </span>
           <span className="match-summary-team-name">{homeTeamKo}</span>
         </span>
         <strong className="match-summary-center">
@@ -98,6 +105,13 @@ function MatchSummaryCard({
         </strong>
         <span className="match-summary-team match-summary-team--away">
           <span className="match-summary-team-name">{awayTeamKo}</span>
+          <span
+            aria-label="원정"
+            className="match-summary-side-indicator"
+            role="img"
+          >
+            ✈️
+          </span>
           <TeamBadge
             badge={fixture.awayBadge}
             name={awayTeamKo}
