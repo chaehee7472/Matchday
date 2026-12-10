@@ -9,6 +9,7 @@ import {
 } from '../utils/backup'
 import { addDemoData, DEMO_COUNT, isDemoRecord, removeDemoData } from '../utils/demoData'
 import { type ThemeSetting, useThemeSetting } from '../utils/theme'
+import { previewSplash, SPLASH_OPTIONS, useSplashVariant } from '../utils/intro'
 import { getBackupReminder, markBackedUp, usePersistState } from '../utils/safekeeping'
 import './SettingsPage.css'
 
@@ -21,6 +22,7 @@ const THEME_OPTIONS: Array<{ value: ThemeSetting; label: string }> = [
 function SettingsPage() {
   const { records } = useRecords()
   const [theme, setTheme] = useThemeSetting()
+  const [splashVariant, setSplashVariant] = useSplashVariant()
   const [persist, requestPersist] = usePersistState()
   // 화면이 다시 그려질 때마다(백업 직후 포함) 새로 계산해요.
   const reminder = getBackupReminder(records)
@@ -165,6 +167,31 @@ function SettingsPage() {
         <p className="settings-help">
           새벽 모드는 밤에 집관할 때 눈이 덜 부시도록 배경을 새벽 하늘색으로 바꿔요.
           “기기 설정”을 고르면 휴대폰의 다크 모드를 따라가요.
+        </p>
+      </section>
+
+      <section className="settings-card">
+        <h2>🏟️ 시작 화면</h2>
+        <div className="settings-theme" role="radiogroup" aria-label="시작 화면">
+          {SPLASH_OPTIONS.map((option) => (
+            <button
+              aria-checked={splashVariant === option.value}
+              className="settings-theme-option"
+              key={option.value}
+              onClick={() => {
+                setSplashVariant(option.value)
+                if (option.value !== 'off') previewSplash(option.value)
+              }}
+              role="radio"
+              type="button"
+            >
+              {option.label}
+            </button>
+          ))}
+        </div>
+        <p className="settings-help">
+          앱을 열 때마다 3초쯤 나오는 첫 화면이에요. 고르면 바로 미리 보여 줘요.
+          화면을 누르면 언제든 건너뛸 수 있어요.
         </p>
       </section>
 

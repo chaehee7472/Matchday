@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import Layout from './components/Layout'
 import { ErrorBoundary } from './components/common'
@@ -27,9 +27,26 @@ import { cleanupOrphanPhotos } from './utils/photoStore'
 import { getRecords } from './utils/records'
 import { getRecordFormDraftPhotoIds } from './utils/recordFormDraft'
 import { isStorageAvailable } from './utils/storage'
+import SplashScreen from './components/intro/SplashScreen'
+import { getLaunchSplash, SHOW_SPLASH_EVENT, type SplashVariant } from './utils/intro'
 
 function App() {
   const photoCleanupStarted = useRef(false)
+  // 앱을 열 때마다 시작 화면을 한 번 보여 줘요.
+  const [splash, setSplash] = useState<SplashVariant>(getLaunchSplash)
+  const [splashKey, setSplashKey] = useState(0)
+
+  useEffect(() => {
+    const onShow = (event: Event) => {
+      const variant = (event as CustomEvent<SplashVariant>).detail
+      if (variant === 'kickoff' || variant === 'goal') {
+        setSplash(variant)
+        setSplashKey((key) => key + 1)
+      }
+    }
+    window.addEventListener(SHOW_SPLASH_EVENT, onShow)
+    return () => window.removeEventListener(SHOW_SPLASH_EVENT, onShow)
+  }, [])
 
   useEffect(() => {
     if (photoCleanupStarted.current) return
@@ -50,6 +67,9 @@ function App() {
 
   return (
     <BrowserRouter>
+      {splash !== 'off' && (
+        <SplashScreen key={splashKey} onDone={() => setSplash('off')} variant={splash} />
+      )}
       <ErrorBoundary>
         <Routes>
           <Route element={<Layout />}>
