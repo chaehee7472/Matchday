@@ -50,7 +50,7 @@
   display: block;
   height: 100%;
   border-radius: 999px;
-  background: #3e8424;
+  background: #3a7d22;
 }
 
 .settings-page .settings-help {
@@ -62,7 +62,7 @@
   min-height: 48px;
   border: 0;
   border-radius: 14px;
-  background: #3e8424;
+  background: #3a7d22;
   color: #fff;
   cursor: pointer;
   font: inherit;
@@ -70,7 +70,7 @@
 }
 
 .settings-button--ghost {
-  border: 2px solid #3e8424;
+  border: 2px solid #3a7d22;
   background: transparent;
   color: #2f6a1a;
 }

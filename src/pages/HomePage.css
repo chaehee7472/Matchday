@@ -244,7 +244,7 @@
 }
 
 .farm-step--current .farm-step-dot {
-  border-color: #3e8424;
+  border-color: #3a7d22;
   background: #fff6d6;
   box-shadow: 0 0 0 4px rgb(143 209 106 / 35%);
   transform: scale(1.12);
@@ -295,7 +295,7 @@
 }
 
 .feed-card-percent {
-  color: #3e8424;
+  color: #3a7d22;
   font-size: 28px;
   line-height: 1;
 }
@@ -374,7 +374,7 @@
 .home-stats-more {
   align-self: flex-end;
   margin-top: calc(var(--space-2) * -1);
-  color: #3e8424;
+  color: #3a7d22;
   font-size: 13px;
   text-decoration: none;
 }
@@ -391,7 +391,7 @@
   justify-content: center;
   gap: 6px;
   border-radius: 999px;
-  background: #3e8424;
+  background: #3a7d22;
   color: #fff;
   font-size: 17px;
   font-weight: 800;
@@ -464,7 +464,6 @@
   margin-left: auto;
   font-size: 13px;
   font-weight: 700;
-  opacity: 0.85;
 }
 
 .home-team:focus-visible {
@@ -563,7 +562,7 @@
 }
 
 .home-award-text em {
-  color: #3e8424;
+  color: #3a7d22;
   font-size: 15px;
   font-style: normal;
   font-weight: 800;

@@ -60,7 +60,7 @@ function Calendar({ records }: CalendarProps) {
           ◀
         </button>
         <button
-          aria-label="이번 달로 이동"
+          aria-label={`${displayedMonth.format('YYYY.MM.')} 이번 달로 이동`}
           className="calendar-month-title"
           onClick={() =>
             setDisplayedMonth(getCurrentKstDate().startOf('month'))

@@ -44,7 +44,7 @@
   min-width: 22px;
   padding: 0 6px;
   border-radius: 999px;
-  background: #3e8424;
+  background: #3a7d22;
   color: #fff;
   font-size: 12px;
 }
@@ -82,8 +82,8 @@
 }
 
 .records-chip[aria-pressed='true'] {
-  border-color: #3e8424;
-  background: #3e8424;
+  border-color: #3a7d22;
+  background: #3a7d22;
   color: #fff;
 }
 

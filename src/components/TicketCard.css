@@ -1,6 +1,6 @@
 /* 경기 티켓 모양 카드: 왼쪽 팀 컬러 띠(그루터기) + 점선 절취선 + 본문 */
 .ticket-card {
-  --ticket-color: #3e8424;
+  --ticket-color: #3a7d22;
   --ticket-color-text: #fff;
   --ticket-notch: 9px;
 

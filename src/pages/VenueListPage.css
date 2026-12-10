@@ -69,8 +69,8 @@
 }
 
 .venue-chip[aria-pressed='true'] {
-  border-color: #3e8424;
-  background: #3e8424;
+  border-color: #3a7d22;
+  background: #3a7d22;
   color: #fff;
 }
 
@@ -190,12 +190,12 @@
 }
 
 .venue-link--instagram {
-  background: linear-gradient(45deg, #f58529, #dd2a7b, #8134af);
+  background: linear-gradient(45deg, #c8501a, #c1206a, #8134af);
   color: #fff;
 }
 
 .venue-link--map {
-  background: #03c75a;
+  background: #027a37;
   color: #fff;
 }
 
@@ -212,7 +212,7 @@
   padding: 0 var(--space-4);
   border: 0;
   border-radius: 12px;
-  background: #3e8424;
+  background: #3a7d22;
   color: #fff;
   cursor: pointer;
   font-weight: 700;
