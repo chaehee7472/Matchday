@@ -9,7 +9,7 @@ interface SplashScreenProps {
 }
 
 /** 장면이 끝나고 저절로 넘어가기까지 걸리는 시간(ms) */
-const SCENE_MS = { kickoff: 4800, goal: 3300 } as const
+const SCENE_MS = { kickoff: 4300, goal: 3300 } as const
 const FADE_MS = 900
 
 const STARS = Array.from({ length: 22 }, (_, i) => ({
@@ -48,6 +48,8 @@ function SplashScreen({ variant, onDone }: SplashScreenProps) {
   }
 
   useEffect(() => {
+    // 시작 화면이 떴으니 index.html의 임시 덮개는 걷어요.
+    delete document.documentElement.dataset.splash
     const timer = window.setTimeout(finish, reduced ? 1200 : SCENE_MS[variant])
     const onKey = (event: KeyboardEvent) => {
       if (event.key === 'Enter' || event.key === ' ' || event.key === 'Escape') finish()

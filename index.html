@@ -20,7 +20,22 @@
         var d = t === 'dark' || (t !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)
         document.documentElement.dataset.theme = d ? 'dark' : 'light'
       } catch (e) {}
+      // 시작 화면이 켜져 있으면 앱이 뜨기 전부터 밤하늘 배경으로 덮어서 홈이 먼저 비치지 않게 해요.
+      try {
+        var q = new URLSearchParams(location.search).get('splash')
+        var v = q || (navigator.webdriver ? 'off' : localStorage.getItem('matchday:splash') || 'kickoff')
+        if (v === 'kickoff' || v === 'goal') document.documentElement.dataset.splash = 'cover'
+      } catch (e) {}
     </script>
+    <style>
+      html[data-splash='cover']::after {
+        content: '';
+        position: fixed;
+        inset: 0;
+        z-index: 999;
+        background: linear-gradient(#0d1530, #1b2a5e 52%, #2c3e8f 64%);
+      }
+    </style>
   </head>
   <body>
     <div id="root"></div>
