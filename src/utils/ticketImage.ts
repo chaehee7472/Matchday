@@ -12,11 +12,11 @@ const WIDTH = 1080
 const FONT =
   "Pretendard, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif"
 
-function font(size: number, weight = 500): string {
+export function font(size: number, weight = 500): string {
   return `${weight} ${size}px ${FONT}`
 }
 
-function roundRect(
+export function roundRect(
   ctx: CanvasRenderingContext2D,
   x: number,
   y: number,
@@ -29,7 +29,7 @@ function roundRect(
 }
 
 /** 한 줄에 넘치면 말줄임(…) */
-function fitText(ctx: CanvasRenderingContext2D, text: string, maxWidth: number) {
+export function fitText(ctx: CanvasRenderingContext2D, text: string, maxWidth: number) {
   if (ctx.measureText(text).width <= maxWidth) return text
   const chars = Array.from(text)
   while (chars.length > 0 && ctx.measureText(`${chars.join('')}…`).width > maxWidth) {

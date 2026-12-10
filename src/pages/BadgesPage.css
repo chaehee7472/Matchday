@@ -1,0 +1,160 @@
+.badges-page {
+  display: flex;
+  width: 100%;
+  max-width: 640px;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin: 0 auto;
+}
+
+.badges-summary {
+  display: grid;
+  gap: 8px;
+  padding: var(--space-4);
+  border-radius: 22px;
+  background: #fff1b8;
+  color: #5a4200;
+}
+
+.badges-page .badges-summary p {
+  margin: 0;
+  color: #5a4200;
+}
+
+.badges-page .badges-summary-count {
+  font-size: 16px;
+}
+
+.badges-summary-count span {
+  font-size: 22px;
+}
+
+.badges-summary-bar {
+  height: 10px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #fde58a;
+}
+
+.badges-summary-bar span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: #f5a623;
+}
+
+.badges-page .badges-summary-help {
+  font-size: 12px;
+}
+
+.badges-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.badge-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 12px 8px;
+  border: 2px solid #ece4d3;
+  border-radius: 18px;
+  background: #faf6ee;
+  text-align: center;
+}
+
+.badge-card.is-earned {
+  border-color: #e7dcc4;
+  background: #fffaf0;
+}
+
+.badges-page .badge-card p {
+  margin: 0;
+}
+
+.badges-page .badge-card-name {
+  color: #3b2a1a;
+  font-size: 13px;
+}
+
+.badges-page .badge-card:not(.is-earned) .badge-card-name {
+  color: #7a6d5d;
+}
+
+.badges-page .badge-card-desc {
+  color: var(--color-text-muted);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.badges-page .badge-card-state {
+  margin-top: auto;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: #e3f1d8;
+  color: #1f4a12;
+  font-size: 11px;
+}
+
+.badge-card-progress {
+  display: flex;
+  width: 100%;
+  margin-top: auto;
+  align-items: center;
+  gap: 6px;
+}
+
+.badge-card-track {
+  height: 6px;
+  flex: 1;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #e6dfd2;
+}
+
+.badge-card-track span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: #b5a993;
+}
+
+.badge-card-progress small {
+  color: var(--color-text-muted);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.pixel-badge {
+  position: relative;
+  display: inline-block;
+  flex: 0 0 auto;
+}
+
+.pixel-badge svg {
+  display: block;
+}
+
+.pixel-badge-emoji {
+  position: absolute;
+  top: 66%;
+  left: 50%;
+  line-height: 1;
+  transform: translate(-50%, -50%);
+}
+
+.pixel-badge-emoji--locked {
+  opacity: 0.7;
+}
+
+@media (max-width: 400px) {
+  .badges-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

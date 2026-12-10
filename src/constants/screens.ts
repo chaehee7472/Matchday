@@ -77,6 +77,18 @@ export const SCREENS = {
     path: '/stats',
     headerTitle: '기록 통계',
   },
+  badges: {
+    id: 'SCR-14',
+    title: '배지 모음',
+    path: '/badges',
+    headerTitle: '배지 모음',
+  },
+  recap: {
+    id: 'SCR-15',
+    title: '시즌 결산',
+    path: '/recap',
+    headerTitle: '시즌 결산',
+  },
   myPage: {
     id: 'SCR-11',
     title: '마이페이지',
@@ -101,6 +113,8 @@ export const ROUTES = {
   my: SCREENS.myPage.path,
   awards: SCREENS.awards.path,
   stats: SCREENS.stats.path,
+  badges: SCREENS.badges.path,
+  recap: SCREENS.recap.path,
   teamSettings: SCREENS.teamSettings.path,
   settings: SCREENS.settings.path,
   notFound: SCREENS.notFound.path,

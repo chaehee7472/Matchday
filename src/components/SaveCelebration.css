@@ -1,0 +1,122 @@
+.save-celebration {
+  position: fixed;
+  z-index: 5;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.save-confetti span {
+  position: absolute;
+  top: -12px;
+  border-radius: 2px;
+  opacity: 0;
+  animation: save-confetti-fall 1.6s ease-in forwards;
+}
+
+@keyframes save-confetti-fall {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--drift), 70vh) rotate(320deg);
+  }
+}
+
+.save-chick {
+  position: absolute;
+  bottom: calc(var(--bottom-nav-height) + env(safe-area-inset-bottom) + 84px);
+  left: 50%;
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  transform: translateX(-50%);
+  animation: save-chick-in 2.4s ease forwards;
+}
+
+.save-chick-body {
+  display: block;
+  transform-origin: 60% 90%;
+  animation: save-chick-peck 0.35s ease-in-out 0.4s 4 alternate;
+}
+
+.save-chick-corn {
+  display: block;
+  margin-bottom: 4px;
+  animation: save-corn-eaten 1.6s steps(1) 0.4s forwards;
+}
+
+.save-chick-bubble {
+  position: absolute;
+  bottom: 60px;
+  left: 50%;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #fff4c2;
+  color: #5a4200;
+  font-size: 12px;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+@keyframes save-chick-in {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 16px);
+  }
+  12%,
+  85% {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, 0);
+  }
+}
+
+@keyframes save-chick-peck {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(18deg) translateY(3px);
+  }
+}
+
+@keyframes save-corn-eaten {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* 움직임 줄이기 설정이면 움직임 없이 잠깐 보였다가 사라져요. */
+@media (prefers-reduced-motion: reduce) {
+  .save-confetti {
+    display: none;
+  }
+
+  .save-chick,
+  .save-chick-body,
+  .save-chick-corn {
+    animation: none;
+  }
+
+  .save-chick {
+    animation: save-fade 2.4s steps(1) forwards;
+  }
+
+  @keyframes save-fade {
+    0% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+}

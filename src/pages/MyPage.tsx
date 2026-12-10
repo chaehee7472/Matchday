@@ -8,11 +8,18 @@ import { sortRecordsLatestFirst } from '../utils/recordList'
 import { calculateEplProgress } from '../utils/records'
 import { getFarmStageInfo } from '../constants/farm'
 import { MATCH_DATA_ATTRIBUTION } from '../constants/api'
+import { useAwards } from '../utils/awards'
+import { calculateBadges } from '../utils/badges'
+import { useSettings } from '../utils/settings'
 
 function MyPage() {
   const { records } = useRecords()
   const recentRecords = sortRecordsLatestFirst(records)
   const stageInfo = getFarmStageInfo(calculateEplProgress(records).rounds)
+  const { awards } = useAwards()
+  const { settings } = useSettings()
+  const badges = calculateBadges({ records, awards, favoriteTeam: settings.favoriteTeam })
+  const earnedBadges = badges.filter((badge) => badge.earned).length
 
   return (
     <section className="page my-page">
@@ -51,6 +58,14 @@ function MyPage() {
       </div>
       <InstallAppCard />
       <nav className="my-page-menu" aria-label="마이페이지 메뉴">
+        <Link className="my-page-menu-item" to={ROUTES.badges}>
+          <span>🎖️ 배지 모음 · {earnedBadges}/{badges.length}</span>
+          <span aria-hidden="true">&gt;</span>
+        </Link>
+        <Link className="my-page-menu-item" to={ROUTES.recap}>
+          <span>📜 시즌 결산 카드</span>
+          <span aria-hidden="true">&gt;</span>
+        </Link>
         <Link className="my-page-menu-item" to={ROUTES.stats}>
           <span>📊 기록 통계 · 시즌 진행도</span>
           <span aria-hidden="true">&gt;</span>

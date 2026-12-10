@@ -1,0 +1,51 @@
+.recap-page {
+  display: flex;
+  width: 100%;
+  max-width: 480px;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0 auto;
+}
+
+.recap-page .recap-intro,
+.recap-page .recap-loading,
+.recap-page .recap-error {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 13px;
+}
+
+.recap-page .recap-error {
+  color: #b42318;
+}
+
+.recap-preview {
+  display: grid;
+  min-height: 200px;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #1b2a5e;
+  aspect-ratio: 4 / 5;
+}
+
+.recap-preview img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.recap-save {
+  min-height: 50px;
+  border: 0;
+  border-radius: 14px;
+  background: #1b2a5e;
+  color: #fff;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.recap-save:disabled {
+  opacity: 0.6;
+}

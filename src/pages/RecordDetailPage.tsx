@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import MatchSummaryCard from '../components/MatchSummaryCard'
+import SaveCelebration from '../components/SaveCelebration'
 import { ConfirmDialog, ErrorState } from '../components/common'
 import { ROUTES } from '../constants/routes'
 import type { Fixture } from '../types'
@@ -141,6 +142,9 @@ function RecordDetailPage() {
 
   return (
     <section className="record-detail-page">
+      {toastMessage === '기록했어요' && record && (
+        <SaveCelebration feedsFarm={record.competition === 'EPL'} />
+      )}
       {toastMessage && (
         <div className="record-detail-toast" role="status">
           <svg aria-hidden="true" fill="none" viewBox="0 0 24 24">

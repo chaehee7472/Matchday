@@ -17,6 +17,8 @@ import {
   MyPage,
   AwardsPage,
   StatsPage,
+  BadgesPage,
+  RecapPage,
 } from './pages'
 import { ROUTES } from './constants/routes'
 import DevUiPage from './pages/DevUiPage'
@@ -64,6 +66,8 @@ function App() {
             <Route path={ROUTES.my} element={<MyPage />} />
             <Route path={ROUTES.awards} element={<AwardsPage />} />
             <Route path={ROUTES.stats} element={<StatsPage />} />
+            <Route path={ROUTES.badges} element={<BadgesPage />} />
+            <Route path={ROUTES.recap} element={<RecapPage />} />
             {import.meta.env.DEV && (
               <Route path="/dev/ui" element={<DevUiPage />} />
             )}

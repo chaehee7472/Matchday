@@ -13,6 +13,14 @@
     <meta name="apple-mobile-web-app-title" content="매치데이" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <title>매치데이 | 집관 기록</title>
+    <script>
+      // 첫 화면이 번쩍이지 않게 테마를 먼저 정해요.
+      try {
+        var t = localStorage.getItem('matchday:theme')
+        var d = t === 'dark' || (t !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)
+        document.documentElement.dataset.theme = d ? 'dark' : 'light'
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

@@ -1,0 +1,122 @@
+/*
+ * 새벽 집관 모드(다크 모드)
+ * 배경은 새벽 하늘색, 티켓·카드는 종이처럼 밝게 남겨서 글씨 대비를 지켜요.
+ */
+html[data-theme='dark'] {
+  --color-background: #111a36;
+  --color-border: #2a3766;
+  --shadow: 0 4px 16px rgb(0 0 0 / 35%);
+  color-scheme: dark;
+}
+
+html[data-theme='dark'] body {
+  background: var(--color-background);
+}
+
+html[data-theme='dark'] .site-header {
+  border-bottom-color: #22305e;
+  background: #111a36;
+  color: #e6eaf8;
+}
+
+html[data-theme='dark'] .brand {
+  color: #8fd16a;
+}
+
+html[data-theme='dark'] .back-button,
+html[data-theme='dark'] .record-header-menu {
+  color: #e6eaf8;
+}
+
+html[data-theme='dark'] .bottom-nav {
+  border-top-color: #22305e;
+  background: #18224a;
+}
+
+html[data-theme='dark'] .tab-link,
+html[data-theme='dark'] .center-tab {
+  color: #aab4d6;
+}
+
+html[data-theme='dark'] .tab-link--active,
+html[data-theme='dark'] .center-tab--active {
+  color: #8fd16a;
+}
+
+/* 배경 위 글씨는 밝게 */
+html[data-theme='dark'] {
+  --color-text: #e8ecf8;
+  --color-text-muted: #aab3d1;
+}
+
+/*
+ * 종이(카드·티켓·입력칸)는 밝은 그대로라 안쪽 글씨는 원래 색으로 되돌려요.
+ * 사용자 정의 속성은 안쪽 요소에 그대로 물려줘요.
+ */
+html[data-theme='dark'] :is(
+    .ticket-card,
+    .venue-card,
+    .stats-card,
+    .settings-card,
+    .badge-card,
+    .badges-summary,
+    .farm-card,
+    .feed-card,
+    .home-stats li,
+    .home-award,
+    .home-team--empty,
+    .next-match,
+    .install-card,
+    .profile-card,
+    .my-page-menu,
+    .match-summary-card,
+    .notebook,
+    .calendar-grid,
+    .calendar-summary,
+    .calendar-selected-day,
+    .records-search,
+    .match-team-search,
+    .record-photo-add,
+    .record-detail-actions button,
+    .record-form-validation-summary,
+    input,
+    select,
+    textarea,
+    dialog,
+    [role='dialog']
+  ) {
+  --color-text: #3b2a1a;
+  --color-text-muted: #6b5e50;
+  --color-border: #e8dfce;
+
+  color: var(--color-text);
+}
+
+/* 칩·탭처럼 선택 색이 따로 있는 것은 변수만 되돌려요. */
+html[data-theme='dark'] :is(
+    .notebook-tab,
+    .records-chip,
+    .records-view-tabs,
+    .venue-chip,
+    .match-competition-tab,
+    .manual-competition-chip,
+    .record-detail-chip,
+    .record-keyword-chip,
+    .record-watch-option,
+    .team-settings-option
+  ) {
+  --color-text: #3b2a1a;
+  --color-text-muted: #6b5e50;
+  --color-border: #e8dfce;
+}
+
+/* 배경 위 초록 링크는 조금 더 밝은 초록으로 */
+html[data-theme='dark'] :is(
+    .home-stats-more,
+    .home-section-head a,
+    .my-records-more,
+    .record-template-toggle,
+    .match-manual-entry-link
+  ) {
+  color: #8fd16a;
+}

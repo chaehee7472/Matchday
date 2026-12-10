@@ -8,10 +8,18 @@ import {
   type StorageUsage,
 } from '../utils/backup'
 import { addDemoData, DEMO_COUNT, isDemoRecord, removeDemoData } from '../utils/demoData'
+import { type ThemeSetting, useThemeSetting } from '../utils/theme'
 import './SettingsPage.css'
+
+const THEME_OPTIONS: Array<{ value: ThemeSetting; label: string }> = [
+  { value: 'system', label: '📱 기기 설정' },
+  { value: 'light', label: '☀️ 밝게' },
+  { value: 'dark', label: '🌙 새벽' },
+]
 
 function SettingsPage() {
   const { records } = useRecords()
+  const [theme, setTheme] = useThemeSetting()
   const demoCount = records.filter(isDemoRecord).length
   const [usage, setUsage] = useState<StorageUsage | null>(null)
   const [message, setMessage] = useState<{ tone: 'ok' | 'error'; text: string } | null>(null)
@@ -99,6 +107,28 @@ function SettingsPage() {
         <p className="settings-help">
           기록은 이 브라우저에만 저장돼요. 브라우저 데이터를 지우거나 시크릿
           모드를 닫으면 사라질 수 있어요.
+        </p>
+      </section>
+
+      <section className="settings-card">
+        <h2>🌙 화면 모드</h2>
+        <div className="settings-theme" role="radiogroup" aria-label="화면 모드">
+          {THEME_OPTIONS.map((option) => (
+            <button
+              aria-checked={theme === option.value}
+              className="settings-theme-option"
+              key={option.value}
+              onClick={() => setTheme(option.value)}
+              role="radio"
+              type="button"
+            >
+              {option.label}
+            </button>
+          ))}
+        </div>
+        <p className="settings-help">
+          새벽 모드는 밤에 집관할 때 눈이 덜 부시도록 배경을 새벽 하늘색으로 바꿔요.
+          “기기 설정”을 고르면 휴대폰의 다크 모드를 따라가요.
         </p>
       </section>
 
