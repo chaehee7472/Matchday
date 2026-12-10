@@ -845,3 +845,11 @@ a {
   text-align: right;
   text-decoration: none;
 }
+
+.my-page .my-page-credits {
+  margin: var(--space-4) 0 0;
+  color: var(--color-text-muted);
+  font-size: 12px;
+  line-height: 1.6;
+  text-align: center;
+}

@@ -27,8 +27,10 @@ function HomePage() {
   const latestWeekly = Object.entries(awards.weekly).sort(
     ([first], [second]) => Number(second) - Number(first),
   )[0]
-  const now = new Date()
-  const monthKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`
+  const [monthKey] = useState(() => {
+    const now = new Date()
+    return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`
+  })
   const monthlyPick = awards.monthly[monthKey]
   const [storageWarning, setStorageWarning] = useState(false)
   useEffect(() => {
@@ -217,7 +219,7 @@ function HomePage() {
             🏆
           </span>
           <span className="home-award-text">
-            <small>{now.getMonth() + 1}월 이달의 선수</small>
+            <small>{Number(monthKey.slice(5))}월 이달의 선수</small>
             {monthlyPick ? <b>{monthlyPick}</b> : <em>+ 뽑기</em>}
           </span>
         </Link>

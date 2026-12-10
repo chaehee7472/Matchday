@@ -6,6 +6,7 @@ import TicketCard from '../components/TicketCard'
 import { sortRecordsLatestFirst } from '../utils/recordList'
 import { calculateEplProgress } from '../utils/records'
 import { getFarmStageInfo } from '../constants/farm'
+import { MATCH_DATA_ATTRIBUTION } from '../constants/api'
 
 function MyPage() {
   const { records } = useRecords()
@@ -65,6 +66,11 @@ function MyPage() {
           <span aria-hidden="true">&gt;</span>
         </Link>
       </nav>
+      <p className="my-page-credits">
+        {MATCH_DATA_ATTRIBUTION} · 단관·펍 정보: 언론 기사 정리(2026년 12월)
+        <br />
+        기록과 사진은 이 기기 브라우저에만 저장돼요.
+      </p>
     </section>
   )
 }

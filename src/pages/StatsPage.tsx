@@ -28,10 +28,13 @@ function formatMonth(month: string): string {
 
 function StatsPage() {
   const { records } = useRecords()
-  const latestMonth = useMemo(() => {
-    const months = records.map(getMonthKey).sort()
-    return months.at(-1) ?? toKstDayjs(new Date().toISOString()).format('YYYY-MM')
-  }, [records])
+  const [thisMonth] = useState(() =>
+    toKstDayjs(new Date().toISOString()).format('YYYY-MM'),
+  )
+  const latestMonth = useMemo(
+    () => records.map(getMonthKey).sort().at(-1) ?? thisMonth,
+    [records, thisMonth],
+  )
   const [pickedMonth, setPickedMonth] = useState<string | null>(null)
   const month = pickedMonth ?? latestMonth
   const stats = useMemo(() => calculateMonthStats(records, month), [records, month])
