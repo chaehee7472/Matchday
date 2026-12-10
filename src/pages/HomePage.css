@@ -469,3 +469,58 @@
   font-weight: 700;
   text-decoration: none;
 }
+
+/* 내가 뽑은 선수 */
+.home-awards {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.home-awards .home-section-head {
+  margin-bottom: 0;
+}
+
+.home-awards-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+}
+
+.home-award {
+  display: grid;
+  gap: 2px;
+  padding: 12px 14px;
+  border: 2px solid #e7dcc4;
+  border-radius: 18px;
+  background:
+    repeating-linear-gradient(#fffdf4 0 23px, #dbe6f5 23px 24px);
+  color: #2b4cb0;
+  text-decoration: none;
+}
+
+.home-award small {
+  color: #8a5a2b;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.home-award b {
+  overflow: hidden;
+  font-size: 17px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.home-award span {
+  color: var(--color-text-muted);
+  font-size: 12px;
+}
+
+.home-award--month {
+  border-color: #f5c518;
+}
+
+.home-award:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}

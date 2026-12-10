@@ -1,0 +1,81 @@
+.pixel-trophies {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 12px 10px;
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 50% 0%, #5a2a9a 0, transparent 70%),
+    #2a0950;
+  text-decoration: none;
+  transition: transform 0.15s ease;
+}
+
+.pixel-trophies:hover {
+  transform: translateY(-2px);
+}
+
+.pixel-trophies:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.pixel-trophies-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 18px;
+}
+
+.pixel-trophy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.pixel-trophy svg {
+  width: 40px;
+  height: 87px;
+  filter: drop-shadow(0 3px 0 rgb(0 0 0 / 30%));
+}
+
+.pixel-trophy:nth-child(2) svg,
+.pixel-trophy:nth-child(3) svg {
+  animation: trophy-shine 2.4s ease-in-out infinite;
+}
+
+.pixel-trophy:nth-child(3) svg {
+  animation-delay: 1.2s;
+}
+
+@keyframes trophy-shine {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pixel-trophy svg {
+    animation: none !important;
+  }
+}
+
+.pixel-trophy small {
+  color: rgb(255 255 255 / 70%);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}
+
+.pixel-trophies-caption {
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  opacity: 0.9;
+}

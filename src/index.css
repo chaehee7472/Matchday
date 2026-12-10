@@ -508,8 +508,9 @@ a {
 }
 
 .center-tab-icon {
+  display: grid;
+  place-items: center;
   color: #fff;
-  filter: grayscale(1) brightness(0) invert(1);
   font-size: 28px;
   line-height: 1;
   transition: transform 0.8s ease;

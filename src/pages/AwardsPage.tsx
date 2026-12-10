@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useRecords } from '../hooks/useRecords'
 import { CURRENT_SEASON } from '../constants/leagues'
 import { useAwards } from '../utils/awards'
+import PixelTrophies from '../components/PixelTrophies'
 import './AwardsPage.css'
 
 const ROUNDS = Array.from({ length: 38 }, (_, index) => index + 1)
@@ -71,189 +72,226 @@ function AwardsPage() {
 
   return (
     <section className="page awards-page">
-      <div className="awards-tabs" role="tablist">
-        <button
-          aria-selected={tab === 'weekly'}
-          onClick={() => setTab('weekly')}
-          role="tab"
-          type="button"
-        >
-          🏅 이주의 선수·감독
-        </button>
-        <button
-          aria-selected={tab === 'monthly'}
-          onClick={() => setTab('monthly')}
-          role="tab"
-          type="button"
-        >
-          🏆 이달의 선수
-        </button>
-      </div>
-
-      {tab === 'weekly' ? (
-        <>
-          <form
-            className="awards-card"
-            onSubmit={(event) => {
-              event.preventDefault()
-              setSaved(
-                setWeekly(round, { player, manager })
-                  ? `R${round} 저장했어요`
-                  : '저장하지 못했어요',
-              )
+      <div className="notebook">
+        <div className="notebook-rings" aria-hidden="true" />
+        <div className="notebook-tabs" role="tablist">
+          <button
+            aria-selected={tab === 'weekly'}
+            className="notebook-tab notebook-tab--weekly"
+            onClick={() => {
+              setTab('weekly')
+              setSaved(null)
             }}
+            role="tab"
+            type="button"
           >
-            <div className="awards-round">
-              <button
-                aria-label="이전 라운드"
-                disabled={round <= 1}
-                onClick={() => changeRound(round - 1)}
-                type="button"
-              >
-                ◀
-              </button>
-              <select
-                aria-label="라운드"
-                onChange={(event) => changeRound(Number(event.currentTarget.value))}
-                value={round}
-              >
-                {ROUNDS.map((item) => (
-                  <option key={item} value={item}>
-                    프리미어리그 R{item}
-                  </option>
-                ))}
-              </select>
-              <button
-                aria-label="다음 라운드"
-                disabled={round >= 38}
-                onClick={() => changeRound(round + 1)}
-                type="button"
-              >
-                ▶
-              </button>
-            </div>
-            <label>
-              <span>⚽ 이주의 선수</span>
-              <input
-                maxLength={PLAYER_LIMIT}
-                onChange={(event) => setPlayer(event.currentTarget.value)}
-                placeholder="예: 매디슨"
-                value={player}
-              />
-            </label>
-            {roundBests.length > 0 && (
-              <div className="awards-suggest">
-                <small>R{round} 기록의 베스트 선수</small>
-                {[...new Set(roundBests)].map((name) => (
-                  <button key={name} onClick={() => setPlayer(name)} type="button">
-                    {name}
-                  </button>
-                ))}
-              </div>
-            )}
-            <label>
-              <span>📋 이주의 감독</span>
-              <input
-                maxLength={PLAYER_LIMIT}
-                onChange={(event) => setManager(event.currentTarget.value)}
-                placeholder="예: 프랑크"
-                value={manager}
-              />
-            </label>
-            <button className="awards-save" type="submit">
-              R{round} 저장
-            </button>
-            {saved && (
-              <p className="awards-saved" role="status">
-                {saved}
-              </p>
-            )}
-          </form>
+            이주의 선수
+          </button>
+          <button
+            aria-selected={tab === 'monthly'}
+            className="notebook-tab notebook-tab--monthly"
+            onClick={() => {
+              setTab('monthly')
+              setSaved(null)
+            }}
+            role="tab"
+            type="button"
+          >
+            이달의 선수
+          </button>
+        </div>
 
-          <h2 className="awards-h2">내가 뽑은 라운드별 수상</h2>
-          {weeklyList.length === 0 ? (
-            <p className="awards-empty">아직 뽑은 선수가 없어요.</p>
+        <div className="notebook-paper">
+          {tab === 'weekly' ? (
+            <>
+              <h1 className="notebook-title">🏅 이주의 선수·감독</h1>
+              <form
+                className="notebook-form"
+                onSubmit={(event) => {
+                  event.preventDefault()
+                  setSaved(
+                    setWeekly(round, { player, manager })
+                      ? `R${round} 적어 뒀어요 ✍️`
+                      : '저장하지 못했어요',
+                  )
+                }}
+              >
+                <div className="notebook-round">
+                  <button
+                    aria-label="이전 라운드"
+                    disabled={round <= 1}
+                    onClick={() => changeRound(round - 1)}
+                    type="button"
+                  >
+                    ◀
+                  </button>
+                  <select
+                    aria-label="라운드"
+                    onChange={(event) =>
+                      changeRound(Number(event.currentTarget.value))
+                    }
+                    value={round}
+                  >
+                    {ROUNDS.map((item) => (
+                      <option key={item} value={item}>
+                        PL {item}라운드
+                      </option>
+                    ))}
+                  </select>
+                  <button
+                    aria-label="다음 라운드"
+                    disabled={round >= 38}
+                    onClick={() => changeRound(round + 1)}
+                    type="button"
+                  >
+                    ▶
+                  </button>
+                </div>
+                <label className="notebook-line">
+                  <span>⚽ 선수</span>
+                  <input
+                    maxLength={PLAYER_LIMIT}
+                    onChange={(event) => setPlayer(event.currentTarget.value)}
+                    placeholder="여기에 적어 주세요"
+                    value={player}
+                  />
+                </label>
+                {roundBests.length > 0 && (
+                  <div className="notebook-suggest">
+                    <small>R{round} 내 기록의 베스트 →</small>
+                    {[...new Set(roundBests)].map((name) => (
+                      <button
+                        key={name}
+                        onClick={() => setPlayer(name)}
+                        type="button"
+                      >
+                        {name}
+                      </button>
+                    ))}
+                  </div>
+                )}
+                <label className="notebook-line">
+                  <span>📋 감독</span>
+                  <input
+                    maxLength={PLAYER_LIMIT}
+                    onChange={(event) => setManager(event.currentTarget.value)}
+                    placeholder="여기에 적어 주세요"
+                    value={manager}
+                  />
+                </label>
+                <button className="notebook-save" type="submit">
+                  ✍️ R{round} 적기
+                </button>
+                {saved && (
+                  <p className="notebook-saved" role="status">
+                    {saved}
+                  </p>
+                )}
+              </form>
+
+              <h2 className="notebook-subtitle">지난 라운드 기록</h2>
+              {weeklyList.length === 0 ? (
+                <p className="notebook-empty">아직 빈 페이지예요.</p>
+              ) : (
+                <ul className="notebook-entries">
+                  {weeklyList.map(([key, award]) => (
+                    <li key={key}>
+                      <button
+                        onClick={() => changeRound(Number(key))}
+                        type="button"
+                      >
+                        <b>R{key}</b>
+                        <span>⚽ {award.player ?? '-'}</span>
+                        <span>📋 {award.manager ?? '-'}</span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </>
           ) : (
-            <ul className="awards-list">
-              {weeklyList.map(([key, award]) => (
-                <li key={key}>
-                  <button onClick={() => changeRound(Number(key))} type="button">
-                    <b>R{key}</b>
-                    <span>⚽ {award.player ?? '-'}</span>
-                    <span>📋 {award.manager ?? '-'}</span>
-                  </button>
-                </li>
-              ))}
-            </ul>
-          )}
-        </>
-      ) : (
-        <>
-          <form
-            className="awards-card"
-            onSubmit={(event) => {
-              event.preventDefault()
-              setSaved(
-                setMonthly(month, monthlyPlayer)
-                  ? `${formatMonth(month)} 저장했어요`
-                  : '저장하지 못했어요',
-              )
-            }}
-          >
-            <label>
-              <span>달</span>
-              <select
-                onChange={(event) => changeMonth(event.currentTarget.value)}
-                value={month}
+            <>
+              <h1 className="notebook-title">🏆 내가 뽑은 이달의 선수</h1>
+              <form
+                className="notebook-form"
+                onSubmit={(event) => {
+                  event.preventDefault()
+                  setSaved(
+                    setMonthly(month, monthlyPlayer)
+                      ? `${formatMonth(month)} 적어 뒀어요 ✍️`
+                      : '저장하지 못했어요',
+                  )
+                }}
               >
-                {seasonMonths.map((item) => (
-                  <option key={item} value={item}>
-                    {formatMonth(item)}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label>
-              <span>🏆 내가 뽑은 이달의 선수</span>
-              <input
-                maxLength={PLAYER_LIMIT}
-                onChange={(event) => setMonthlyPlayer(event.currentTarget.value)}
-                placeholder="예: 쿨루세브스키"
-                value={monthlyPlayer}
-              />
-            </label>
-            <button className="awards-save" type="submit">
-              저장
-            </button>
-            {saved && (
-              <p className="awards-saved" role="status">
-                {saved}
-              </p>
-            )}
-          </form>
+                <label className="notebook-line">
+                  <span>📅 달</span>
+                  <select
+                    onChange={(event) => changeMonth(event.currentTarget.value)}
+                    value={month}
+                  >
+                    {seasonMonths.map((item) => (
+                      <option key={item} value={item}>
+                        {formatMonth(item)}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <label className="notebook-line">
+                  <span>🏆 선수</span>
+                  <input
+                    maxLength={PLAYER_LIMIT}
+                    onChange={(event) =>
+                      setMonthlyPlayer(event.currentTarget.value)
+                    }
+                    placeholder="여기에 적어 주세요"
+                    value={monthlyPlayer}
+                  />
+                </label>
+                <button className="notebook-save" type="submit">
+                  ✍️ 적기
+                </button>
+                {saved && (
+                  <p className="notebook-saved" role="status">
+                    {saved}
+                  </p>
+                )}
+              </form>
 
-          <h2 className="awards-h2">시즌 이달의 선수</h2>
-          <ul className="awards-months">
-            {seasonMonths.map((item) => (
-              <li
-                className={awards.monthly[item] ? 'awards-month awards-month--filled' : 'awards-month'}
-                key={item}
-              >
-                <small>{Number(item.slice(5, 7))}월</small>
-                <b>{awards.monthly[item] ?? '—'}</b>
-              </li>
-            ))}
-          </ul>
-          <a
-            className="awards-official"
-            href="https://www.premierleague.com/news/83956"
-            rel="noopener noreferrer"
-            target="_blank"
-          >
-            프리미어리그 공식 이달의 선수 안내 보기 ↗
-          </a>
-        </>
-      )}
+              <h2 className="notebook-subtitle">
+                {CURRENT_SEASON.replace('-', '/')} 시즌
+              </h2>
+              <ul className="notebook-months">
+                {seasonMonths.map((item) => (
+                  <li key={item}>
+                    <button onClick={() => changeMonth(item)} type="button">
+                      <b>{Number(item.slice(5, 7))}월</b>
+                      <span className="notebook-dots" aria-hidden="true" />
+                      <span
+                        className={
+                          awards.monthly[item]
+                            ? 'notebook-month-name'
+                            : 'notebook-month-name notebook-month-name--empty'
+                        }
+                      >
+                        {awards.monthly[item] ?? '아직'}
+                      </span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+          <div className="notebook-trophies">
+            <PixelTrophies
+              caption={
+                tab === 'weekly'
+                  ? 'PL 이주의 선수 확인하기'
+                  : 'PL 공식 이달의 선수 확인하기'
+              }
+            />
+          </div>
+        </div>
+      </div>
     </section>
   )
 }

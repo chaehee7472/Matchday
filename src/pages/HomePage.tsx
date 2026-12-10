@@ -2,7 +2,9 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import FarmChicken from '../components/FarmChicken'
 import FarmIcon from '../components/FarmIcons'
+import PixelTrophies from '../components/PixelTrophies'
 import TicketCard from '../components/TicketCard'
+import { useAwards } from '../utils/awards'
 import {
   FARM_STAGES,
   getFarmStageInfo,
@@ -22,6 +24,13 @@ const EPL_ROUNDS = Array.from({ length: 38 }, (_, index) => index + 1)
 function HomePage() {
   const { records } = useRecords()
   const { settings } = useSettings()
+  const { awards } = useAwards()
+  const latestWeekly = Object.entries(awards.weekly).sort(
+    ([first], [second]) => Number(second) - Number(first),
+  )[0]
+  const now = new Date()
+  const monthKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`
+  const monthlyPick = awards.monthly[monthKey]
   const [storageWarning, setStorageWarning] = useState(false)
   useEffect(() => {
     let active = true
@@ -184,6 +193,29 @@ function HomePage() {
           <small>단관</small>
         </li>
       </ul>
+
+      <section className="home-awards" aria-labelledby="home-awards-title">
+        <div className="home-section-head">
+          <h2 id="home-awards-title">🏅 내가 뽑은 선수</h2>
+          <Link to={ROUTES.awards}>수첩 열기 →</Link>
+        </div>
+        <div className="home-awards-grid">
+          <Link className="home-award" to={ROUTES.awards}>
+            <small>
+              이주의 선수{latestWeekly ? ` · R${latestWeekly[0]}` : ''}
+            </small>
+            <b>{latestWeekly?.[1].player ?? '뽑으러 가기'}</b>
+            {latestWeekly?.[1].manager && (
+              <span>감독 {latestWeekly[1].manager}</span>
+            )}
+          </Link>
+          <Link className="home-award home-award--month" to={ROUTES.awards}>
+            <small>{now.getMonth() + 1}월 이달의 선수</small>
+            <b>{monthlyPick ?? '뽑으러 가기'}</b>
+          </Link>
+        </div>
+        <PixelTrophies />
+      </section>
 
       <Link className="home-cta" to={ROUTES.matches}>
         <span aria-hidden="true">🐣</span> 모이 주기 · 경기 기록하기
