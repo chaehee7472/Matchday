@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
 import { ROUTES } from '../constants/routes'
-import { getMatchColor } from '../constants/teamColors'
+import { getCompetitionColor } from '../constants/competitionColors'
 import { toKoreanTeamName } from '../constants/teams'
 import { usePhotoUrls } from '../hooks/usePhotoUrls'
 import type { MatchRecord } from '../types'
@@ -21,7 +21,7 @@ function Score({ value }: { value?: number }) {
 }
 
 function TicketCard({ record }: TicketCardProps) {
-  const color = getMatchColor(record.homeTeam, record.awayTeam)
+  const color = getCompetitionColor(record.competition)
   const coverId = record.photoIds[0]
   const photoUrls = usePhotoUrls(coverId ? [coverId] : [])
   const coverUrl = coverId ? photoUrls[coverId] : undefined

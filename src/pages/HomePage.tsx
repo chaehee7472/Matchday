@@ -1,6 +1,7 @@
 import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import FarmChicken from '../components/FarmChicken'
+import FarmIcon from '../components/FarmIcons'
 import TicketCard from '../components/TicketCard'
 import {
   FARM_STAGES,
@@ -22,98 +23,130 @@ function HomePage() {
   const recordedRounds = new Set(progress.recordedRounds)
   const stageInfo = getFarmStageInfo(progress.rounds)
   const nextStage = getNextFarmStage(progress.rounds)
+  const currentIndex = FARM_STAGES.findIndex(
+    (info) => info.stage === stageInfo.stage,
+  )
   const recentRecords = sortRecordsLatestFirst(records).slice(0, 2)
   const seasonLabel = CURRENT_SEASON.replace(/^20(\d\d)-20(\d\d)$/, '$1/$2')
+  const homeCount = records.filter((record) => record.watchType === 'home')
+    .length
 
   return (
     <section className="page home-page">
-      <section className="home-farm" aria-labelledby="home-farm-title">
-        <div className="home-farm-scene" aria-hidden="true">
-          <span className="home-farm-sun" />
-          <span className="home-farm-cloud home-farm-cloud--one" />
-          <span className="home-farm-cloud home-farm-cloud--two" />
-          <span className="home-farm-fence" />
-          <span className="home-farm-ground" />
+      {/* 농장 카드 */}
+      <section className="farm-card" aria-labelledby="farm-card-title">
+        <header className="farm-card-head">
+          <span className="farm-card-label">
+            <FarmIcon name="barn" size={22} />
+            나의 집관 농장
+          </span>
+          <span className="farm-card-season">{seasonLabel} 시즌</span>
+        </header>
+
+        <div className="farm-pen" aria-hidden="true">
+          <span className="farm-pen-tuft farm-pen-tuft--1" />
+          <span className="farm-pen-tuft farm-pen-tuft--2" />
+          <span className="farm-pen-tuft farm-pen-tuft--3" />
+          <span className="farm-pen-flower farm-pen-flower--1" />
+          <span className="farm-pen-flower farm-pen-flower--2" />
+          <div className="farm-pen-chicken">
+            <FarmChicken stage={stageInfo.stage} size={104} />
+          </div>
+          <span className="farm-pen-nest" />
         </div>
-        <div className="home-farm-chicken">
-          <FarmChicken stage={stageInfo.stage} size={112} />
-        </div>
-        <div className="home-farm-text">
-          <p className="home-farm-label">나의 집관 농장</p>
-          <h1 className="home-farm-title" id="home-farm-title">
-            {stageInfo.emoji} {stageInfo.stage}
-          </h1>
-          <p className="home-farm-message">{stageInfo.message}</p>
-          <p className="home-farm-next">
-            {nextStage
-              ? `${nextStage.info.stage}까지 ${nextStage.remaining}라운드 남았어요`
-              : '최종 단계 달성! 🏆'}
-          </p>
-        </div>
-        <ol className="home-farm-steps" aria-label="성장 단계">
-          {FARM_STAGES.map((info) => (
+
+        <h1 className="farm-card-stage" id="farm-card-title">
+          {stageInfo.stage}
+        </h1>
+        <p className="farm-card-message">{stageInfo.message}</p>
+        <p className="farm-card-next">
+          <FarmIcon name="sprout" size={18} />
+          {nextStage
+            ? `${nextStage.info.stage}까지 ${nextStage.remaining}라운드`
+            : '최종 단계 달성!'}
+        </p>
+
+        <ol className="farm-steps" aria-label="성장 단계">
+          {FARM_STAGES.map((info, index) => (
             <li
-              aria-current={info.stage === stageInfo.stage ? 'step' : undefined}
-              className={
-                progress.rounds >= info.minRounds
-                  ? 'home-farm-step home-farm-step--done'
-                  : 'home-farm-step'
-              }
+              aria-current={index === currentIndex ? 'step' : undefined}
+              className={[
+                'farm-step',
+                index <= currentIndex ? 'farm-step--done' : '',
+                index === currentIndex ? 'farm-step--current' : '',
+              ]
+                .filter(Boolean)
+                .join(' ')}
               key={info.stage}
             >
-              <span aria-hidden="true">{info.emoji}</span>
-              {info.stage}
-              <small>{info.minRounds}R</small>
+              <span className="farm-step-dot">{info.emoji}</span>
+              <span className="farm-step-name">{info.stage}</span>
+              <span className="farm-step-round">{info.minRounds}R</span>
             </li>
           ))}
         </ol>
       </section>
 
-      <section className="home-progress" aria-labelledby="home-progress-title">
-        <div className="home-progress-head">
-          <h2 id="home-progress-title">
-            {seasonLabel} 프리미어리그 집관 진행도
+      {/* 모이통 = EPL 진행도 */}
+      <section className="feed-card" aria-labelledby="feed-card-title">
+        <header className="feed-card-head">
+          <h2 id="feed-card-title">
+            <FarmIcon name="corn" size={22} />
+            모이통 · 프리미어리그 집관 진행도
           </h2>
-          <strong className="home-progress-percent">
-            {progress.percentage}%
-          </strong>
+        </header>
+        <div className="feed-card-numbers">
+          <p>
+            <strong>{progress.rounds}</strong>
+            <span> / 38 라운드</span>
+          </p>
+          <strong className="feed-card-percent">{progress.percentage}%</strong>
         </div>
-        <p className="home-progress-rounds">
-          <strong>{progress.rounds}</strong> / 38 라운드
-        </p>
         <div
           aria-label={`38라운드 중 ${progress.rounds}라운드 기록, ${progress.percentage}%`}
           aria-valuemax={38}
           aria-valuemin={0}
           aria-valuenow={progress.rounds}
-          className="home-progress-bar"
+          className="feed-grains"
           role="progressbar"
         >
           {EPL_ROUNDS.map((round) => (
             <span
               className={
                 recordedRounds.has(round)
-                  ? 'home-progress-cell home-progress-cell--done'
-                  : 'home-progress-cell'
+                  ? 'feed-grain feed-grain--full'
+                  : 'feed-grain'
               }
               key={round}
               title={`R${round}${recordedRounds.has(round) ? ' 기록함' : ''}`}
             />
           ))}
         </div>
-        <div className="home-progress-scale" aria-hidden="true">
-          <span>R1</span>
-          <span>R19</span>
-          <span>R38</span>
-        </div>
-        <p className="home-progress-split">
-          EPL 기록 {progress.matchCount}경기 · 📺 집관 {progress.homeCount} · 🍻
-          단관 {progress.venueCount}
+        <p className="feed-card-hint">
+          EPL 경기를 기록할 때마다 라운드 칸에 옥수수 알이 채워져요.
         </p>
       </section>
 
+      <ul className="home-stats" aria-label="기록 요약">
+        <li>
+          <span aria-hidden="true">🎟️</span>
+          <strong>{records.length}</strong>
+          <small>전체 티켓</small>
+        </li>
+        <li>
+          <span aria-hidden="true">📺</span>
+          <strong>{homeCount}</strong>
+          <small>집관</small>
+        </li>
+        <li>
+          <span aria-hidden="true">🍻</span>
+          <strong>{records.length - homeCount}</strong>
+          <small>단관</small>
+        </li>
+      </ul>
+
       <Link className="home-cta" to={ROUTES.matches}>
-        ⚽ 경기 기록하기
+        <span aria-hidden="true">🐣</span> 모이 주기 · 경기 기록하기
       </Link>
 
       <section className="home-recent" aria-labelledby="home-recent-title">

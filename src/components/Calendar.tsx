@@ -2,7 +2,7 @@ import { useMemo, useState, type CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
 import type { Dayjs } from 'dayjs'
 import { ROUTES } from '../constants/routes'
-import { getMatchColor } from '../constants/teamColors'
+import { getCompetitionColor } from '../constants/competitionColors'
 import type { MatchRecord } from '../types'
 import { formatKstDate } from '../utils/date'
 import { groupRecordsByDate } from '../utils/recordList'
@@ -104,7 +104,7 @@ function Calendar({ records }: CalendarProps) {
           const dayRecords = recordsByDate.get(date.format('YYYY-MM-DD')) ?? []
           const firstRecord = dayRecords[0]
           const color = firstRecord
-            ? getMatchColor(firstRecord.homeTeam, firstRecord.awayTeam)
+            ? getCompetitionColor(firstRecord.competition)
             : undefined
           const classNames = [
             'calendar-day',
