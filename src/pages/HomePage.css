@@ -424,3 +424,38 @@
   color: var(--color-text-muted);
   text-align: center;
 }
+
+/* 응원팀 */
+.home-team {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: 18px;
+  background: #1b2a5e;
+  color: #fff;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.home-team--empty {
+  border: 2px dashed #cfe2bd;
+  background: #f3f8ec;
+  color: #2f6a1a;
+}
+
+.home-team-star {
+  font-size: 18px;
+}
+
+.home-team-edit {
+  margin-left: auto;
+  font-size: 13px;
+  font-weight: 700;
+  opacity: 0.85;
+}
+
+.home-team:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}

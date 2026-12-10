@@ -12,6 +12,8 @@ export interface RecordFormValues {
   keywordInput: string
   template: RecordTemplate | null
   photoIds: string[]
+  /** 단관·펍일 때 고른 가게 id (선택) */
+  venueId?: string
 }
 
 export interface RecordFormDraft {
@@ -67,6 +69,7 @@ function isRecordFormValues(
         Array.from(keyword).length <= LIMITS.keywordCharacters,
     ) &&
     typeof values.keywordInput === 'string' &&
+    (values.venueId === undefined || typeof values.venueId === 'string') &&
     (values.template === null || isRecordTemplate(values.template)) &&
     (values.photoIds === undefined ||
       (Array.isArray(values.photoIds) &&

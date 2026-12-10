@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { useLocation, useNavigate, useParams } from 'react-router-dom'
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import MatchSummaryCard from '../components/MatchSummaryCard'
 import { ConfirmDialog, ErrorState } from '../components/common'
 import { ROUTES } from '../constants/routes'
@@ -7,6 +7,7 @@ import type { Fixture } from '../types'
 import { toKstDayjs } from '../utils/date'
 import { getAutoTags } from '../utils/records'
 import { getCompetitionName } from '../utils/recordList'
+import { VENUES } from '../data'
 import { usePhotoUrls } from '../hooks/usePhotoUrls'
 import { useRecords } from '../hooks/useRecords'
 import './RecordDetailPage.css'
@@ -204,6 +205,18 @@ function RecordDetailPage() {
         <span className="record-detail-chip record-detail-chip--watch">
           {record.watchType === 'home' ? '📺 집관' : '🍻 단관·펍'}
         </span>
+        {record.venueId &&
+          (() => {
+            const venue = VENUES.find((item) => item.id === record.venueId)
+            return venue ? (
+              <Link
+                className="record-detail-chip record-detail-chip--venue"
+                to={`${ROUTES.venues}?region=${encodeURIComponent(venue.region)}`}
+              >
+                📍 {venue.name}
+              </Link>
+            ) : null
+          })()}
         <span className="record-detail-chip">
           {getCompetitionName(record.competition)}
         </span>

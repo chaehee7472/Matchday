@@ -10,6 +10,7 @@ import {
   getCompetitionName,
   getCompetitionShortName,
 } from '../utils/recordList'
+import { isFavoriteTeam, useSettings } from '../utils/settings'
 import './TicketCard.css'
 
 interface TicketCardProps {
@@ -22,6 +23,9 @@ function Score({ value }: { value?: number }) {
 
 function TicketCard({ record }: TicketCardProps) {
   const color = getCompetitionColor(record.competition)
+  const { settings } = useSettings()
+  const favHome = isFavoriteTeam(record.homeTeam, settings.favoriteTeam)
+  const favAway = isFavoriteTeam(record.awayTeam, settings.favoriteTeam)
   const coverId = record.photoIds[0]
   const photoUrls = usePhotoUrls(coverId ? [coverId] : [])
   const coverUrl = coverId ? photoUrls[coverId] : undefined
@@ -65,7 +69,10 @@ function TicketCard({ record }: TicketCardProps) {
         </span>
 
         <span className="ticket-matchup">
-          <span className="ticket-team ticket-team--home">{homeName}</span>
+          <span className="ticket-team ticket-team--home">
+            {favHome && <span className="ticket-fav" aria-label="응원팀">⭐</span>}
+            {homeName}
+          </span>
           {hasScore ? (
             <span className="ticket-scoreline">
               <Score value={record.homeScore} />
@@ -75,7 +82,10 @@ function TicketCard({ record }: TicketCardProps) {
           ) : (
             <span className="ticket-scoreline ticket-scoreline--vs">VS</span>
           )}
-          <span className="ticket-team ticket-team--away">{awayName}</span>
+          <span className="ticket-team ticket-team--away">
+            {awayName}
+            {favAway && <span className="ticket-fav" aria-label="응원팀">⭐</span>}
+          </span>
         </span>
 
         <span className="ticket-title-row">

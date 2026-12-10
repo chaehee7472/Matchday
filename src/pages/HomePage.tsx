@@ -13,12 +13,20 @@ import { ROUTES } from '../constants/routes'
 import { useRecords } from '../hooks/useRecords'
 import { sortRecordsLatestFirst } from '../utils/recordList'
 import { calculateEplProgress } from '../utils/records'
+import { isFavoriteTeam, useSettings } from '../utils/settings'
 import './HomePage.css'
 
 const EPL_ROUNDS = Array.from({ length: 38 }, (_, index) => index + 1)
 
 function HomePage() {
   const { records } = useRecords()
+  const { settings } = useSettings()
+  const favoriteTeam = settings.favoriteTeam
+  const favoriteCount = records.filter(
+    (record) =>
+      isFavoriteTeam(record.homeTeam, favoriteTeam) ||
+      isFavoriteTeam(record.awayTeam, favoriteTeam),
+  ).length
   const progress = useMemo(() => calculateEplProgress(records), [records])
   const recordedRounds = new Set(progress.recordedRounds)
   const stageInfo = getFarmStageInfo(progress.rounds)
@@ -126,6 +134,22 @@ function HomePage() {
           EPL 경기를 기록할 때마다 라운드 칸에 옥수수 알이 채워져요.
         </p>
       </section>
+
+      {favoriteTeam ? (
+        <Link className="home-team" to={ROUTES.teamSettings}>
+          <span className="home-team-star" aria-hidden="true">⭐</span>
+          <span>
+            <b>{favoriteTeam}</b> 경기 {favoriteCount}개 기록
+          </span>
+          <span className="home-team-edit">변경</span>
+        </Link>
+      ) : (
+        <Link className="home-team home-team--empty" to={ROUTES.teamSettings}>
+          <span className="home-team-star" aria-hidden="true">💚</span>
+          <span>응원팀을 정하면 티켓에 ⭐가 붙어요</span>
+          <span className="home-team-edit">설정하기 →</span>
+        </Link>
+      )}
 
       <ul className="home-stats" aria-label="기록 요약">
         <li>

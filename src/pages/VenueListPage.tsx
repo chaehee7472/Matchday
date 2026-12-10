@@ -1,9 +1,10 @@
 import { useSearchParams } from 'react-router-dom'
 import { VENUES, VENUE_REGIONS, VENUE_SPORTS } from '../data'
+import { useRecords } from '../hooks/useRecords'
 import type { Venue } from '../types'
 import './VenueListPage.css'
 
-function VenueCard({ venue }: { venue: Venue }) {
+function VenueCard({ venue, visits }: { venue: Venue; visits: number }) {
   return (
     <article className="venue-card">
       <header className="venue-card-head">
@@ -16,6 +17,9 @@ function VenueCard({ venue }: { venue: Venue }) {
             📍 {venue.region} · {venue.area}
           </p>
         </div>
+        {visits > 0 && (
+          <span className="venue-card-visits">내 기록 {visits}</span>
+        )}
       </header>
       {venue.description && (
         <p className="venue-card-description">{venue.description}</p>
@@ -64,6 +68,7 @@ function VenueCard({ venue }: { venue: Venue }) {
 
 function VenueListPage() {
   const [searchParams, setSearchParams] = useSearchParams()
+  const { records } = useRecords()
   const region = searchParams.get('region') ?? 'all'
   const sport = searchParams.get('sport') ?? 'all'
 
@@ -127,7 +132,10 @@ function VenueListPage() {
         <ul className="venue-list">
           {venues.map((venue) => (
             <li key={venue.id}>
-              <VenueCard venue={venue} />
+              <VenueCard
+                venue={venue}
+                visits={records.filter((record) => record.venueId === venue.id).length}
+              />
             </li>
           ))}
         </ul>

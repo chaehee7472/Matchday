@@ -15,6 +15,7 @@ import {
   useParams,
   useSearchParams,
 } from 'react-router-dom'
+import { VENUES, VENUE_REGIONS } from '../data'
 import { getRoundFixturesCached } from '../api/cache'
 import { getErrorMessage } from '../api/client'
 import MatchSummaryCard from './MatchSummaryCard'
@@ -193,6 +194,9 @@ function makeRecord(
     ...(values.content.trim() ? { content: values.content.trim() } : {}),
     keywords: values.keywords.map((keyword) => keyword.trim()).filter(Boolean),
     photoIds: values.photoIds,
+    ...(values.watchType === 'venue' && values.venueId
+      ? { venueId: values.venueId }
+      : {}),
     ...(template && Object.keys(template).length > 0 ? { template } : {}),
   }
 }
@@ -244,6 +248,7 @@ function recordToFormValues(record: MatchRecord): RecordFormValues {
     keywordInput: '',
     template: record.template ? { ...record.template } : null,
     photoIds: [...record.photoIds],
+    ...(record.venueId ? { venueId: record.venueId } : {}),
   }
 }
 
@@ -892,6 +897,7 @@ function RecordForm() {
       keywords: record.keywords,
       photoIds: record.photoIds,
       template: record.template,
+      venueId: record.venueId,
     })
     if (!updatedRecord) {
       setSaveError(true)
@@ -1215,6 +1221,33 @@ function RecordForm() {
                 </div>
                 {submitted && errors.watchType && (
                   <p className="record-form-error">{errors.watchType}</p>
+                )}
+                {values.watchType === 'venue' && (
+                  <label className="record-form-venue">
+                    <span>어디서 봤나요? (선택)</span>
+                    <select
+                      onChange={(event) =>
+                        updateValue(
+                          'venueId',
+                          event.currentTarget.value || undefined,
+                        )
+                      }
+                      value={values.venueId ?? ''}
+                    >
+                      <option value="">목록에 없는 곳 / 선택 안 함</option>
+                      {VENUE_REGIONS.map((region) => (
+                        <optgroup key={region} label={region}>
+                          {VENUES.filter(
+                            (venue) => venue.region === region,
+                          ).map((venue) => (
+                            <option key={venue.id} value={venue.id}>
+                              {venue.name} · {venue.area}
+                            </option>
+                          ))}
+                        </optgroup>
+                      ))}
+                    </select>
+                  </label>
                 )}
               </fieldset>
 

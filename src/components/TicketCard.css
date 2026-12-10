@@ -255,3 +255,8 @@
   padding: 0;
   list-style: none;
 }
+
+.ticket-fav {
+  margin: 0 3px;
+  font-size: 11px;
+}
