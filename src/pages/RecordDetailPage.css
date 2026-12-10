@@ -166,3 +166,72 @@
   stroke-linejoin: round;
   stroke-width: 3;
 }
+
+/* 2-4: 상세 화면 내용 표시 */
+.record-detail-chips,
+.record-detail-keywords {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.record-detail-chip {
+  padding: 3px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-card);
+  color: var(--color-text-muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.record-detail-chip--watch {
+  border-color: #3e8424;
+  background: #3e8424;
+  color: #fff;
+}
+
+.record-detail-content {
+  margin: 0;
+  padding: var(--space-4);
+  border-radius: 12px;
+  background: var(--color-card);
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.record-detail-template {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border: 1px dashed var(--color-border);
+  border-radius: 12px;
+}
+
+.record-detail-template div {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  gap: 8px;
+}
+
+.record-detail-template dt {
+  color: var(--color-text-muted);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.record-detail-template dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.record-detail-keywords span {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #e9f3e2;
+  color: #2f6a1a;
+  font-size: 13px;
+  font-weight: 600;
+}

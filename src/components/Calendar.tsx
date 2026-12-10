@@ -1,8 +1,12 @@
-import { useState } from 'react'
+import { useMemo, useState, type CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
 import type { Dayjs } from 'dayjs'
 import { ROUTES } from '../constants/routes'
+import { getMatchColor } from '../constants/teamColors'
+import type { MatchRecord } from '../types'
 import { formatKstDate } from '../utils/date'
+import { groupRecordsByDate } from '../utils/recordList'
+import TicketCard from './TicketCard'
 import {
   getCalendarDays,
   getCurrentKstDate,
@@ -11,8 +15,13 @@ import {
 
 const WEEKDAYS = ['월', '화', '수', '목', '금', '토', '일'] as const
 
-function Calendar() {
+interface CalendarProps {
+  records: MatchRecord[]
+}
+
+function Calendar({ records }: CalendarProps) {
   const [today] = useState(getCurrentKstDate)
+  const recordsByDate = useMemo(() => groupRecordsByDate(records), [records])
   const [displayedMonth, setDisplayedMonth] = useState<Dayjs>(() =>
     today.startOf('month'),
   )
@@ -20,6 +29,15 @@ function Calendar() {
     today.startOf('day'),
   )
   const days = getCalendarDays(displayedMonth, today)
+  const monthKey = displayedMonth.format('YYYY-MM')
+  const monthRecords = records.filter((record) =>
+    record.matchDate.startsWith(monthKey),
+  )
+  const monthHomeCount = monthRecords.filter(
+    (record) => record.watchType === 'home',
+  ).length
+  const selectedRecords =
+    recordsByDate.get(selectedDate.format('YYYY-MM-DD')) ?? []
 
   function selectDate(date: Dayjs): void {
     setSelectedDate(date.startOf('day'))
@@ -83,8 +101,14 @@ function Calendar() {
       <div className="calendar-grid" role="group" aria-label="날짜 선택">
         {days.map(({ date, isCurrentMonth, isToday }) => {
           const isSelected = date.isSame(selectedDate, 'day')
+          const dayRecords = recordsByDate.get(date.format('YYYY-MM-DD')) ?? []
+          const firstRecord = dayRecords[0]
+          const color = firstRecord
+            ? getMatchColor(firstRecord.homeTeam, firstRecord.awayTeam)
+            : undefined
           const classNames = [
             'calendar-day',
+            dayRecords.length > 0 ? 'calendar-day--recorded' : '',
             isCurrentMonth ? '' : 'calendar-day--outside',
             isToday ? 'calendar-day--today' : '',
             isSelected ? 'calendar-day--selected' : '',
@@ -94,7 +118,9 @@ function Calendar() {
 
           return (
             <button
-              aria-label={date.locale('ko').format('YYYY년 M월 D일')}
+              aria-label={`${date.locale('ko').format('YYYY년 M월 D일')}${
+                dayRecords.length > 0 ? `, 기록 ${dayRecords.length}개` : ''
+              }`}
               aria-pressed={isSelected}
               className={classNames}
               key={date.format('YYYY-MM-DD')}
@@ -103,19 +129,71 @@ function Calendar() {
             >
               <span className="calendar-day-number">{date.date()}</span>
               <span className="calendar-day-space" aria-hidden="true" />
+              {firstRecord && color && (
+                <span
+                  aria-hidden="true"
+                  className="calendar-day-ticket"
+                  style={
+                    {
+                      '--ticket-color': color.background,
+                      '--ticket-color-text': color.text,
+                    } as CSSProperties
+                  }
+                >
+                  <span className="calendar-day-ticket-icon">
+                    {firstRecord.watchType === 'home' ? '📺' : '🍻'}
+                  </span>
+                  <span className="calendar-day-ticket-text">
+                    ★{firstRecord.rating}
+                  </span>
+                  {dayRecords.length > 1 && (
+                    <span className="calendar-day-ticket-more">
+                      +{dayRecords.length - 1}
+                    </span>
+                  )}
+                </span>
+              )}
             </button>
           )
         })}
       </div>
 
-      <div className="calendar-summary">이번 달 기록 0경기</div>
+      <div className="calendar-summary">
+        <span>
+          {displayedMonth.format('M')}월 기록{' '}
+          <strong>{monthRecords.length}경기</strong>
+        </span>
+        {monthRecords.length > 0 && (
+          <span className="calendar-summary-split">
+            📺 집관 {monthHomeCount} · 🍻 단관{' '}
+            {monthRecords.length - monthHomeCount}
+          </span>
+        )}
+      </div>
 
-      <section className="calendar-selected-day" aria-live="polite">
+      <section
+        className={`calendar-selected-day${
+          selectedRecords.length > 0 ? ' calendar-selected-day--filled' : ''
+        }`}
+        aria-live="polite"
+      >
         <h2>{formatKstDate(selectedDate.toISOString())}</h2>
-        <p>이날의 기록이 없어요</p>
-        <Link className="calendar-record-link" to={ROUTES.matches}>
-          기록하기
-        </Link>
+        {selectedRecords.length > 0 ? (
+          <ul className="ticket-list">
+            {selectedRecords.map((record) => (
+              <li key={record.id}>
+                <TicketCard record={record} />
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <>
+            <p>이날의 기록이 없어요</p>
+            <Link className="calendar-record-link" to={ROUTES.matches}>
+              기록하기
+            </Link>
+          </>
+        )}
       </section>
     </div>
   )

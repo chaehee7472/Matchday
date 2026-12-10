@@ -5,6 +5,8 @@ import { ConfirmDialog, ErrorState } from '../components/common'
 import { ROUTES } from '../constants/routes'
 import type { Fixture } from '../types'
 import { toKstDayjs } from '../utils/date'
+import { getAutoTags } from '../utils/records'
+import { getCompetitionName } from '../utils/recordList'
 import { usePhotoUrls } from '../hooks/usePhotoUrls'
 import { useRecords } from '../hooks/useRecords'
 import './RecordDetailPage.css'
@@ -198,7 +200,55 @@ function RecordDetailPage() {
         {'★'.repeat(record.rating)}
         <span>{'★'.repeat(5 - record.rating)}</span>
       </div>
+      <div className="record-detail-chips">
+        <span className="record-detail-chip record-detail-chip--watch">
+          {record.watchType === 'home' ? '📺 집관' : '🍻 단관·펍'}
+        </span>
+        <span className="record-detail-chip">
+          {getCompetitionName(record.competition)}
+        </span>
+        {getAutoTags(record).map((tag) => (
+          <span className="record-detail-chip" key={tag}>
+            {tag}
+          </span>
+        ))}
+      </div>
       <MatchSummaryCard fixture={fixture} />
+      {record.content && (
+        <p className="record-detail-content">{record.content}</p>
+      )}
+      {record.template &&
+        (record.template.oneLiner ||
+          record.template.bestPlayer ||
+          record.template.worstPlayer) && (
+          <dl className="record-detail-template">
+            {record.template.oneLiner && (
+              <div>
+                <dt>💬 한줄평</dt>
+                <dd>{record.template.oneLiner}</dd>
+              </div>
+            )}
+            {record.template.bestPlayer && (
+              <div>
+                <dt>👍 베스트</dt>
+                <dd>{record.template.bestPlayer}</dd>
+              </div>
+            )}
+            {record.template.worstPlayer && (
+              <div>
+                <dt>👎 워스트</dt>
+                <dd>{record.template.worstPlayer}</dd>
+              </div>
+            )}
+          </dl>
+        )}
+      {record.keywords.length > 0 && (
+        <div className="record-detail-keywords">
+          {record.keywords.map((keyword) => (
+            <span key={keyword}>#{keyword}</span>
+          ))}
+        </div>
+      )}
       <div className="record-detail-actions">
         <button
           onClick={() => navigate(editPath, { replace: true })}

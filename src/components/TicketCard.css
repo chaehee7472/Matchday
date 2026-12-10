@@ -1,0 +1,257 @@
+/* 경기 티켓 모양 카드: 왼쪽 팀 컬러 띠(그루터기) + 점선 절취선 + 본문 */
+.ticket-card {
+  --ticket-color: #3e8424;
+  --ticket-color-text: #fff;
+  --ticket-notch: 9px;
+
+  position: relative;
+  display: flex;
+  min-width: 0;
+  align-items: stretch;
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  background: var(--color-card);
+  box-shadow: 0 2px 0 rgb(59 42 26 / 6%);
+  color: var(--color-text);
+  text-decoration: none;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.ticket-card:hover {
+  border-color: var(--ticket-color);
+  box-shadow: 0 6px 14px rgb(59 42 26 / 10%);
+  transform: translateY(-2px);
+}
+
+.ticket-card:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.ticket-stub {
+  position: relative;
+  display: flex;
+  width: 64px;
+  flex: 0 0 64px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 10px 4px;
+  border-radius: 13px 0 0 13px;
+  background: var(--ticket-color);
+  color: var(--ticket-color-text);
+  text-align: center;
+}
+
+/* 절취선 위·아래 반원 홈 */
+.ticket-stub::before,
+.ticket-stub::after {
+  position: absolute;
+  right: calc(var(--ticket-notch) * -1);
+  width: calc(var(--ticket-notch) * 2);
+  height: calc(var(--ticket-notch) * 2);
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: var(--color-background);
+  content: '';
+  z-index: 1;
+}
+
+.ticket-stub::before {
+  top: calc(var(--ticket-notch) * -1 - 1px);
+  clip-path: inset(50% 0 0 0);
+}
+
+.ticket-stub::after {
+  bottom: calc(var(--ticket-notch) * -1 - 1px);
+  clip-path: inset(0 0 50% 0);
+}
+
+.ticket-stub-competition {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+}
+
+.ticket-stub-round {
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.ticket-stub-watch {
+  font-size: 15px;
+  line-height: 1;
+}
+
+.ticket-body {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px 10px 16px;
+  border-left: 2px dashed var(--color-border);
+}
+
+.ticket-meta {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--color-text-muted);
+  font-size: 12px;
+}
+
+.ticket-meta > span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ticket-watch-label {
+  flex: 0 0 auto;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: #f1eadb;
+  color: var(--color-text);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.ticket-matchup {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: #193047;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.ticket-team {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ticket-team--away {
+  text-align: right;
+}
+
+.ticket-scoreline {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ticket-score {
+  display: inline-grid;
+  min-width: 22px;
+  height: 22px;
+  place-items: center;
+  border-radius: 4px;
+  background: #0e1d2c;
+  color: #ffd66b;
+  font-size: 14px;
+}
+
+.ticket-scoreline--vs {
+  color: #ffd66b;
+  font-size: 12px;
+}
+
+.ticket-title-row {
+  display: flex;
+  min-width: 0;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ticket-title {
+  overflow: hidden;
+  font-size: 15px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ticket-rating {
+  flex: 0 0 auto;
+  color: #f5a524;
+  font-size: 13px;
+  letter-spacing: -1px;
+}
+
+.ticket-rating span {
+  color: #e2d8c5;
+}
+
+.ticket-keywords {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.ticket-keywords span {
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: #e9f3e2;
+  color: #2f6a1a;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.ticket-photo {
+  position: relative;
+  display: block;
+  width: 76px;
+  flex: 0 0 76px;
+  overflow: hidden;
+  border-radius: 0 13px 13px 0;
+  background: #efe6d4;
+}
+
+.ticket-photo img,
+.ticket-photo > span:first-child {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ticket-photo-count {
+  position: absolute;
+  right: 5px;
+  bottom: 5px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: rgb(0 0 0 / 60%);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+@media (max-width: 380px) {
+  .ticket-photo {
+    display: none;
+  }
+}
+
+.ticket-list {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

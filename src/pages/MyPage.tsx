@@ -2,15 +2,12 @@ import { Link } from 'react-router-dom'
 import { EmptyState } from '../components/common'
 import { ROUTES } from '../constants/routes'
 import { useRecords } from '../hooks/useRecords'
-import { toKoreanTeamName } from '../constants/teams'
-import { toKstDayjs } from '../utils/date'
+import TicketCard from '../components/TicketCard'
+import { sortRecordsLatestFirst } from '../utils/recordList'
 
 function MyPage() {
   const { records } = useRecords()
-  const recentRecords = [...records].sort(
-    (first, second) =>
-      Date.parse(second.createdAt) - Date.parse(first.createdAt),
-  )
+  const recentRecords = sortRecordsLatestFirst(records)
 
   return (
     <section className="page my-page">
@@ -19,39 +16,18 @@ function MyPage() {
           내 기록
         </h2>
         {recentRecords.length > 0 ? (
-          <ul className="my-records-list">
-            {recentRecords.map((record) => (
-              <li key={record.id}>
-                <Link
-                  className="my-record-row"
-                  to={ROUTES.recordDetail.replace(':id', record.id)}
-                >
-                  <span className="my-record-date">
-                    {toKstDayjs(
-                      `${record.matchDate}T00:00:00+09:00`,
-                    ).format('MM/DD')}
-                    {' ·'}
-                  </span>
-                  <span
-                    className="my-record-matchup"
-                    title={`${toKoreanTeamName(record.homeTeam)} vs ${toKoreanTeamName(record.awayTeam)}`}
-                  >
-                    {toKoreanTeamName(record.homeTeam)} vs{' '}
-                    {toKoreanTeamName(record.awayTeam)}
-                  </span>
-                  <span className="my-record-title" title={record.title}>
-                    · {record.title}
-                  </span>
-                  <span
-                    aria-label={`별점 ${record.rating}점`}
-                    className="my-record-rating"
-                  >
-                    · ★{record.rating}
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <>
+            <ul className="ticket-list">
+              {recentRecords.slice(0, 3).map((record) => (
+                <li key={record.id}>
+                  <TicketCard record={record} />
+                </li>
+              ))}
+            </ul>
+            <Link className="my-records-more" to={`${ROUTES.records}?view=list`}>
+              티켓 {recentRecords.length}장 모두 보기 →
+            </Link>
+          </>
         ) : (
           <EmptyState
             action={{ label: '첫 기록 남기기', to: ROUTES.matches }}

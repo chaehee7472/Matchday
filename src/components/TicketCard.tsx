@@ -1,0 +1,115 @@
+import type { CSSProperties } from 'react'
+import { Link } from 'react-router-dom'
+import { ROUTES } from '../constants/routes'
+import { getMatchColor } from '../constants/teamColors'
+import { toKoreanTeamName } from '../constants/teams'
+import { usePhotoUrls } from '../hooks/usePhotoUrls'
+import type { MatchRecord } from '../types'
+import {
+  formatRecordDateTime,
+  getCompetitionName,
+  getCompetitionShortName,
+} from '../utils/recordList'
+import './TicketCard.css'
+
+interface TicketCardProps {
+  record: MatchRecord
+}
+
+function Score({ value }: { value?: number }) {
+  return <span className="ticket-score">{value ?? '-'}</span>
+}
+
+function TicketCard({ record }: TicketCardProps) {
+  const color = getMatchColor(record.homeTeam, record.awayTeam)
+  const coverId = record.photoIds[0]
+  const photoUrls = usePhotoUrls(coverId ? [coverId] : [])
+  const coverUrl = coverId ? photoUrls[coverId] : undefined
+  const homeName = toKoreanTeamName(record.homeTeam)
+  const awayName = toKoreanTeamName(record.awayTeam)
+  const hasScore =
+    record.homeScore !== undefined || record.awayScore !== undefined
+  const style = {
+    '--ticket-color': color.background,
+    '--ticket-color-text': color.text,
+  } as CSSProperties
+
+  return (
+    <Link
+      aria-label={`${homeName} 대 ${awayName}, ${record.title}, 별점 ${record.rating}점`}
+      className="ticket-card"
+      style={style}
+      to={ROUTES.recordDetail.replace(':id', record.id)}
+    >
+      <span className="ticket-stub" aria-hidden="true">
+        <span className="ticket-stub-competition">
+          {getCompetitionShortName(record.competition)}
+        </span>
+        {record.round !== undefined && (
+          <span className="ticket-stub-round">R{record.round}</span>
+        )}
+        <span className="ticket-stub-watch">
+          {record.watchType === 'home' ? '📺' : '🍻'}
+        </span>
+      </span>
+
+      <span className="ticket-body">
+        <span className="ticket-meta">
+          <span>
+            {getCompetitionName(record.competition)} ·{' '}
+            {formatRecordDateTime(record)}
+          </span>
+          <span className="ticket-watch-label">
+            {record.watchType === 'home' ? '집관' : '단관'}
+          </span>
+        </span>
+
+        <span className="ticket-matchup">
+          <span className="ticket-team ticket-team--home">{homeName}</span>
+          {hasScore ? (
+            <span className="ticket-scoreline">
+              <Score value={record.homeScore} />
+              <span aria-hidden="true">:</span>
+              <Score value={record.awayScore} />
+            </span>
+          ) : (
+            <span className="ticket-scoreline ticket-scoreline--vs">VS</span>
+          )}
+          <span className="ticket-team ticket-team--away">{awayName}</span>
+        </span>
+
+        <span className="ticket-title-row">
+          <strong className="ticket-title">{record.title}</strong>
+          <span className="ticket-rating" aria-hidden="true">
+            {'★'.repeat(record.rating)}
+            <span>{'★'.repeat(5 - record.rating)}</span>
+          </span>
+        </span>
+
+        {record.keywords.length > 0 && (
+          <span className="ticket-keywords">
+            {record.keywords.slice(0, 3).map((keyword) => (
+              <span key={keyword}>#{keyword}</span>
+            ))}
+            {record.keywords.length > 3 && (
+              <span>+{record.keywords.length - 3}</span>
+            )}
+          </span>
+        )}
+      </span>
+
+      {coverId && (
+        <span className="ticket-photo" aria-hidden="true">
+          {coverUrl ? <img alt="" src={coverUrl} /> : <span />}
+          {record.photoIds.length > 1 && (
+            <span className="ticket-photo-count">
+              {record.photoIds.length}
+            </span>
+          )}
+        </span>
+      )}
+    </Link>
+  )
+}
+
+export default TicketCard
