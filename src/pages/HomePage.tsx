@@ -192,6 +192,9 @@ function HomePage() {
           <small>단관</small>
         </li>
       </ul>
+      <Link className="home-stats-more" to={ROUTES.stats}>
+        📊 달마다 본 경기·시즌 진행도 보기 →
+      </Link>
 
       <section className="home-awards" aria-label="내가 뽑은 선수">
         <Link className="home-award" to={ROUTES.awards}>

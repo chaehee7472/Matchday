@@ -89,6 +89,11 @@
   line-height: 1;
 }
 
+.ticket-stub-dawn {
+  font-size: 12px;
+  line-height: 1;
+}
+
 .ticket-body {
   display: flex;
   min-width: 0;

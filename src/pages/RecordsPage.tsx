@@ -9,6 +9,7 @@ import type { CompetitionId, MatchRecord, WatchType } from '../types'
 import { toKoreanTeamName } from '../constants/teams'
 import { VENUES } from '../data'
 import { isFavoriteTeam, useSettings } from '../utils/settings'
+import { getDawnTag, isDawnRecord } from '../utils/records'
 import {
   getCompetitionName,
   groupRecordsByMonth,
@@ -43,6 +44,7 @@ function matchesQuery(record: MatchRecord, query: string): boolean {
     record.template?.bestPlayer ?? '',
     record.template?.worstPlayer ?? '',
     venue?.name ?? '',
+    isDawnRecord(record) ? getDawnTag(record.watchType) : '',
   ]
     .join(' ')
     .toLowerCase()
@@ -84,6 +86,7 @@ function RecordsPage() {
     ? (sortParam as SortKey)
     : 'latest'
   const favoriteOnly = searchParams.get('fav') === '1'
+  const dawnOnly = searchParams.get('dawn') === '1'
   const [query, setQuery] = useState('')
   const { settings } = useSettings()
 
@@ -101,6 +104,7 @@ function RecordsPage() {
       (!favoriteOnly ||
         isFavoriteTeam(record.homeTeam, settings.favoriteTeam) ||
         isFavoriteTeam(record.awayTeam, settings.favoriteTeam)) &&
+      (!dawnOnly || isDawnRecord(record)) &&
       matchesQuery(record, query.trim()),
   )
   const groupByMonth = sort === 'latest' || sort === 'oldest'
@@ -120,7 +124,7 @@ function RecordsPage() {
       value === 'all' ||
       (key === 'view' && value === 'calendar') ||
       (key === 'sort' && value === 'latest') ||
-      (key === 'fav' && value === '0')
+      ((key === 'fav' || key === 'dawn') && value === '0')
     ) {
       next.delete(key)
     } else {
@@ -222,6 +226,14 @@ function RecordsPage() {
                   {label}
                 </button>
               ))}
+              <button
+                aria-pressed={dawnOnly}
+                className="records-chip records-chip--small"
+                onClick={() => updateParam('dawn', dawnOnly ? '0' : '1')}
+                type="button"
+              >
+                🌙 새벽
+              </button>
               {settings.favoriteTeam && (
                 <button
                   aria-pressed={favoriteOnly}

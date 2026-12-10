@@ -1,0 +1,275 @@
+.stats-page {
+  display: flex;
+  width: 100%;
+  max-width: 640px;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin: 0 auto;
+}
+
+.stats-card {
+  display: grid;
+  min-width: 0;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 2px solid #e7dcc4;
+  border-radius: 22px;
+  background: #fffaf0;
+}
+
+.stats-card h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.stats-month-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.stats-month-nav h2 {
+  font-size: 18px;
+}
+
+.stats-month-nav button {
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: #efe6d4;
+  color: #3b2a1a;
+  cursor: pointer;
+}
+
+.stats-page .stats-empty,
+.stats-page .stats-help {
+  margin: 0;
+  color: #8a7660;
+  font-size: 12px;
+}
+
+.stats-page .stats-empty {
+  padding: var(--space-4) 0;
+  font-size: 14px;
+  text-align: center;
+}
+
+.stats-tiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stats-tiles li {
+  display: grid;
+  gap: 4px;
+  padding: 10px;
+  border-radius: 14px;
+  background: #f3ecdc;
+}
+
+.stats-tiles small {
+  color: #6b5640;
+  font-size: 11px;
+}
+
+.stats-tiles span {
+  color: #3b2a1a;
+  font-size: 20px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.stats-subheading {
+  margin: var(--space-1) 0 0;
+  color: #6b5640;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.stats-league-bars {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stats-league-bars li {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr) 24px;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.stats-league-name {
+  overflow: hidden;
+  color: #3b2a1a;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.stats-league-track {
+  height: 10px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #efe6d4;
+}
+
+.stats-league-track span {
+  display: block;
+  height: 100%;
+  min-width: 10px;
+  border-radius: 999px;
+}
+
+.stats-league-count {
+  color: #3b2a1a;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.stats-facts {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: #fff1b8;
+  color: #5a4200;
+  font-size: 13px;
+  list-style: none;
+}
+
+.stats-facts em {
+  font-style: normal;
+  text-decoration: underline 2px #f5c518;
+  text-underline-offset: 3px;
+}
+
+.stats-facts a {
+  color: #1b2a5e;
+}
+
+.stats-month-bars {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stats-month-bars button {
+  display: grid;
+  width: 100%;
+  grid-template-rows: 16px 96px 18px;
+  align-items: end;
+  justify-items: center;
+  gap: 4px;
+  padding: 4px 0;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #6b5640;
+  cursor: pointer;
+}
+
+.stats-month-bars button:hover,
+.stats-month-bars button[aria-pressed='true'] {
+  background: #f3ecdc;
+}
+
+.stats-month-value {
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.stats-month-bar {
+  position: relative;
+  width: 60%;
+  max-width: 22px;
+  height: 100%;
+  border-radius: 4px 4px 0 0;
+  background: linear-gradient(to top, #3e8424 var(--bar), transparent var(--bar));
+  box-shadow: inset 0 -2px 0 #d6c9ad;
+}
+
+.stats-month-bars button[aria-pressed='true'] .stats-month-bar {
+  background: linear-gradient(to top, #f5a623 var(--bar), transparent var(--bar));
+}
+
+.stats-month-label {
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.stats-seasons {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stats-seasons > li {
+  display: grid;
+  gap: 8px;
+}
+
+.stats-season-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  color: #3b2a1a;
+  font-size: 14px;
+}
+
+.stats-round-grid {
+  display: grid;
+  grid-template-columns: repeat(19, minmax(0, 1fr));
+  gap: 3px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stats-round-grid li {
+  display: grid;
+  aspect-ratio: 1;
+  place-items: center;
+  border-radius: 4px;
+  background: #efe6d4;
+  color: #a8957a;
+  font-size: 9px;
+}
+
+.stats-round-grid li.is-done {
+  background: #1b2a5e;
+  color: #fff;
+}
+
+@media (max-width: 400px) {
+  .stats-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stats-round-grid {
+    grid-template-columns: repeat(13, minmax(0, 1fr));
+  }
+
+  .stats-month-bars button {
+    grid-template-rows: 16px 80px 18px;
+  }
+
+  .stats-month-label {
+    font-size: 10px;
+  }
+}

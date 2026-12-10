@@ -5,6 +5,7 @@ import { CURRENT_SEASON } from '../constants/leagues'
 import type { MatchRecord } from '../types'
 import { loadData, saveData } from './storage'
 import { clearDraftMatch } from './draftMatch'
+import { isDawnKst } from './date'
 
 const EPL_TOTAL_ROUNDS = 38
 
@@ -149,13 +150,24 @@ export function getEplProgress(): EplProgress {
   return calculateEplProgress(getRecords())
 }
 
+/** 한국시간 0시~5시 59분에 시작한 경기면 true (킥오프 시간이 있을 때만) */
+export function isDawnRecord(record: Pick<MatchRecord, 'kickoff'>): boolean {
+  return Boolean(record.kickoff && isDawnKst(record.kickoff))
+}
+
+export function getDawnTag(watchType?: MatchRecord['watchType'] | ''): string {
+  return watchType === 'venue' ? '🌙 새벽 단관' : '🌙 새벽 집관'
+}
+
 export function getAutoTags(
-  record: Pick<MatchRecord, 'round' | 'homeTeam' | 'awayTeam'>,
+  record: Pick<MatchRecord, 'round' | 'homeTeam' | 'awayTeam'> &
+    Partial<Pick<MatchRecord, 'kickoff' | 'watchType'>>,
 ): string[] {
   const tags: string[] = []
   if (record.round !== undefined) tags.push(`R${record.round}`)
   tags.push(
     `${toKoreanTeamName(record.homeTeam)} vs ${toKoreanTeamName(record.awayTeam)}`,
   )
+  if (isDawnRecord(record)) tags.push(getDawnTag(record.watchType))
   return tags
 }

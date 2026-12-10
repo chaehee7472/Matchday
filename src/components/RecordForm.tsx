@@ -439,9 +439,18 @@ function RecordForm() {
               : fixture.round,
             homeTeam: fixture.homeTeam,
             awayTeam: fixture.awayTeam,
+            kickoff: fixture.kickoffUtc,
+            watchType: values.watchType || undefined,
           })
         : [],
-    [editRecord?.round, fixture, isEditing, manualDraft?.round, source],
+    [
+      editRecord?.round,
+      fixture,
+      isEditing,
+      manualDraft?.round,
+      source,
+      values.watchType,
+    ],
   )
   const errors = validateForm(values)
   const missingFields = [

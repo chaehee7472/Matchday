@@ -9,6 +9,8 @@ import { getAutoTags } from '../utils/records'
 import { getCompetitionName } from '../utils/recordList'
 import { VENUES } from '../data'
 import { usePhotoUrls } from '../hooks/usePhotoUrls'
+import { getPhotoUrl } from '../utils/photoStore'
+import { renderTicketImage, saveTicketImage } from '../utils/ticketImage'
 import { useRecords } from '../hooks/useRecords'
 import './RecordDetailPage.css'
 
@@ -20,6 +22,30 @@ function RecordDetailPage() {
   const record = getRecordById(id)
   const photoIds = record?.photoIds ?? []
   const photoUrls = usePhotoUrls(photoIds)
+  const [ticketStatus, setTicketStatus] = useState<
+    'idle' | 'saving' | 'done' | 'error'
+  >('idle')
+
+  async function handleSaveTicket() {
+    if (!record) return
+    setTicketStatus('saving')
+    try {
+      const coverId = record.photoIds[0]
+      const coverUrl = coverId
+        ? (photoUrls[coverId] ?? (await getPhotoUrl(coverId)))
+        : undefined
+      const blob = await renderTicketImage(record, coverUrl)
+      await saveTicketImage(
+        blob,
+        `matchday-${record.matchDate}-${record.homeTeam}-${record.awayTeam}.png`
+          .replace(/\s+/g, '_'),
+      )
+      setTicketStatus('done')
+    } catch (error) {
+      console.error('Ticket image could not be saved.', error)
+      setTicketStatus('error')
+    }
+  }
   const galleryRef = useRef<HTMLDivElement>(null)
   const [activePhoto, setActivePhoto] = useState({ recordId: id, index: 0 })
   const activePhotoIndex = activePhoto.recordId === id ? activePhoto.index : 0
@@ -262,6 +288,20 @@ function RecordDetailPage() {
           ))}
         </div>
       )}
+      <button
+        className="record-detail-ticket-button"
+        disabled={ticketStatus === 'saving'}
+        onClick={() => void handleSaveTicket()}
+        type="button"
+      >
+        {ticketStatus === 'saving'
+          ? '티켓 그리는 중…'
+          : ticketStatus === 'done'
+            ? '✅ 티켓 이미지를 저장했어요'
+            : ticketStatus === 'error'
+              ? '저장하지 못했어요. 다시 눌러 주세요'
+              : '🎟️ 티켓 이미지로 저장'}
+      </button>
       <div className="record-detail-actions">
         <button
           onClick={() => navigate(editPath, { replace: true })}

@@ -71,6 +71,12 @@ export const SCREENS = {
     path: '/awards',
     headerTitle: '내가 뽑은 선수',
   },
+  stats: {
+    id: 'SCR-13',
+    title: '기록 통계',
+    path: '/stats',
+    headerTitle: '기록 통계',
+  },
   myPage: {
     id: 'SCR-11',
     title: '마이페이지',
@@ -94,6 +100,7 @@ export const ROUTES = {
   records: SCREENS.calendar.path,
   my: SCREENS.myPage.path,
   awards: SCREENS.awards.path,
+  stats: SCREENS.stats.path,
   teamSettings: SCREENS.teamSettings.path,
   settings: SCREENS.settings.path,
   notFound: SCREENS.notFound.path,

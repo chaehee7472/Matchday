@@ -48,6 +48,10 @@ function MyPage() {
         </p>
       </div>
       <nav className="my-page-menu" aria-label="마이페이지 메뉴">
+        <Link className="my-page-menu-item" to={ROUTES.stats}>
+          <span>📊 기록 통계 · 시즌 진행도</span>
+          <span aria-hidden="true">&gt;</span>
+        </Link>
         <Link className="my-page-menu-item" to={ROUTES.awards}>
           <span>🏅 내가 뽑은 이주의·이달의 선수</span>
           <span aria-hidden="true">&gt;</span>

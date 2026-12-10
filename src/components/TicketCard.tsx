@@ -10,6 +10,7 @@ import {
   getCompetitionName,
   getCompetitionShortName,
 } from '../utils/recordList'
+import { isDawnRecord } from '../utils/records'
 import { isFavoriteTeam, useSettings } from '../utils/settings'
 import './TicketCard.css'
 
@@ -26,6 +27,7 @@ function TicketCard({ record }: TicketCardProps) {
   const { settings } = useSettings()
   const favHome = isFavoriteTeam(record.homeTeam, settings.favoriteTeam)
   const favAway = isFavoriteTeam(record.awayTeam, settings.favoriteTeam)
+  const dawn = isDawnRecord(record)
   const coverId = record.photoIds[0]
   const photoUrls = usePhotoUrls(coverId ? [coverId] : [])
   const coverUrl = coverId ? photoUrls[coverId] : undefined
@@ -55,6 +57,7 @@ function TicketCard({ record }: TicketCardProps) {
         <span className="ticket-stub-watch">
           {record.watchType === 'home' ? '📺' : '🍻'}
         </span>
+        {dawn && <span className="ticket-stub-dawn">🌙</span>}
       </span>
 
       <span className="ticket-body">
@@ -64,6 +67,7 @@ function TicketCard({ record }: TicketCardProps) {
             {formatRecordDateTime(record)}
           </span>
           <span className="ticket-watch-label">
+            {dawn && '새벽 '}
             {record.watchType === 'home' ? '집관' : '단관'}
           </span>
         </span>

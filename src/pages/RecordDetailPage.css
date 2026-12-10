@@ -105,6 +105,26 @@
   color: #c8c0b4;
 }
 
+.record-detail-ticket-button {
+  min-height: 48px;
+  border: 0;
+  border-radius: 12px;
+  background: #1b2a5e;
+  color: #fff;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.record-detail-ticket-button:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.record-detail-ticket-button:focus-visible {
+  outline: 2px solid var(--color-primary-strong);
+  outline-offset: 2px;
+}
+
 .record-detail-actions {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
