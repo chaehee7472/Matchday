@@ -1,6 +1,7 @@
 import { deletePhotos } from './photoStore'
 import { toKoreanTeamName } from '../constants/teams'
 import { LIMITS } from '../constants/limits'
+import { CURRENT_SEASON } from '../constants/leagues'
 import type { MatchRecord } from '../types'
 import { loadData, saveData } from './storage'
 import { clearDraftMatch } from './draftMatch'
@@ -17,8 +18,16 @@ export type MatchRecordUpdates = Partial<
 >
 
 export interface EplProgress {
+  /** 기록한 EPL 라운드 수(같은 라운드 여러 경기는 1번) */
   rounds: number
+  /** 0~100, 100이 상한 */
   percentage: number
+  /** 기록한 라운드 번호 (오름차순) */
+  recordedRounds: number[]
+  /** 진행도에 들어간 EPL 기록 수 */
+  matchCount: number
+  homeCount: number
+  venueCount: number
 }
 
 function saveRecords(records: MatchRecord[]): void {
@@ -101,24 +110,43 @@ export async function deleteRecord(id: string): Promise<boolean> {
   return true
 }
 
-export function getEplProgress(): EplProgress {
-  const rounds = new Set(
-    getRecords()
-      .filter(
-        (record) =>
-          record.competition === 'EPL' &&
-          record.round !== undefined &&
-          Number.isInteger(record.round) &&
-          record.round >= 1 &&
-          record.round <= EPL_TOTAL_ROUNDS,
-      )
-      .map((record) => record.round),
-  ).size
+/**
+ * EPL 진행도: 이번 시즌 EPL 기록의 라운드(1~38) 개수 / 38.
+ * 응원팀이 아닌 경기도, 집관·단관 모두 인정해요.
+ * 예) R1, R1, R3 기록 → 2라운드 / 38 = 5%
+ */
+export function calculateEplProgress(
+  records: MatchRecord[],
+  season: string = CURRENT_SEASON,
+): EplProgress {
+  const eplRecords = records.filter(
+    (record) =>
+      record.competition === 'EPL' &&
+      record.season === season &&
+      record.round !== undefined &&
+      Number.isInteger(record.round) &&
+      record.round >= 1 &&
+      record.round <= EPL_TOTAL_ROUNDS,
+  )
+  const recordedRounds = Array.from(
+    new Set(eplRecords.map((record) => record.round as number)),
+  ).sort((first, second) => first - second)
+  const rounds = recordedRounds.length
 
   return {
     rounds,
-    percentage: Math.round((rounds / EPL_TOTAL_ROUNDS) * 100),
+    percentage: Math.min(100, Math.round((rounds / EPL_TOTAL_ROUNDS) * 100)),
+    recordedRounds,
+    matchCount: eplRecords.length,
+    homeCount: eplRecords.filter((record) => record.watchType === 'home')
+      .length,
+    venueCount: eplRecords.filter((record) => record.watchType === 'venue')
+      .length,
   }
+}
+
+export function getEplProgress(): EplProgress {
+  return calculateEplProgress(getRecords())
 }
 
 export function getAutoTags(

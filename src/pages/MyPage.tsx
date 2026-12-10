@@ -4,10 +4,13 @@ import { ROUTES } from '../constants/routes'
 import { useRecords } from '../hooks/useRecords'
 import TicketCard from '../components/TicketCard'
 import { sortRecordsLatestFirst } from '../utils/recordList'
+import { calculateEplProgress } from '../utils/records'
+import { getFarmStageInfo } from '../constants/farm'
 
 function MyPage() {
   const { records } = useRecords()
   const recentRecords = sortRecordsLatestFirst(records)
+  const stageInfo = getFarmStageInfo(calculateEplProgress(records).rounds)
 
   return (
     <section className="page my-page">
@@ -38,9 +41,11 @@ function MyPage() {
       </section>
       <div className="profile-card">
         <span className="profile-avatar" aria-hidden="true">
-          🥚
+          {stageInfo.emoji}
         </span>
-        <p className="profile-name">닉네임 (준비 중)</p>
+        <p className="profile-name">
+          집관러 · {stageInfo.stage} 단계
+        </p>
       </div>
       <nav className="my-page-menu" aria-label="마이페이지 메뉴">
         <Link className="my-page-menu-item" to={ROUTES.teamSettings}>

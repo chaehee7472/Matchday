@@ -3,6 +3,7 @@ export {
   addRecord,
   deleteRecord,
   getAutoTags,
+  calculateEplProgress,
   getEplProgress,
   getRecordById,
   getRecords,
