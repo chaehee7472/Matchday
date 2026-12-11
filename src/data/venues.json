@@ -13,7 +13,8 @@
       "응원 열기 최고"
     ],
     "description": "2016년 문을 연 지하 축구 펍. 리버풀 네온사인과 영국 펍 같은 빨간 인테리어로 유명해요.",
-    "naverMapUrl": "https://map.naver.com/p/search/%EB%B4%89%ED%99%A9%EB%8B%B9%20%EC%97%B0%EB%82%A8%EB%8F%99"
+    "naverMapUrl": "https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EB%A7%88%ED%8F%AC%EA%B5%AC%20%EC%96%91%ED%99%94%EB%A1%9C23%EA%B8%B8%2024",
+    "address": "서울 마포구 양화로23길 24"
   },
   {
     "id": "corky-pub",
@@ -27,7 +28,7 @@
       "홍대 놀이터 바로 옆"
     ],
     "description": "홍대 놀이터 근처에서 해외축구를 함께 보기 좋은 펍이에요.",
-    "naverMapUrl": "https://map.naver.com/p/search/%EC%BD%94%ED%82%A4%ED%8E%8D%20%ED%99%8D%EB%8C%80"
+    "naverMapUrl": "https://search.naver.com/search.naver?query=%ED%99%8D%EB%8C%80%20%EC%BD%94%ED%82%A4%ED%8E%8D"
   },
   {
     "id": "sam-ryans",
@@ -45,7 +46,8 @@
       "칵테일·핑거푸드"
     ],
     "description": "국내외 스포츠를 두루 틀어 주는 이태원의 대표 스포츠 바예요.",
-    "naverMapUrl": "https://map.naver.com/p/search/%EC%83%98%EB%9D%BC%EC%9D%B4%EC%96%B8%EC%8A%A4%20%EC%9D%B4%ED%83%9C%EC%9B%90"
+    "naverMapUrl": "https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%9A%A9%EC%82%B0%EA%B5%AC%20%EC%9D%B4%ED%83%9C%EC%9B%90%EB%A1%9C27%EA%B0%80%EA%B8%B8%2050",
+    "address": "서울 용산구 이태원로27가길 50 2층"
   },
   {
     "id": "rose-and-crown",
@@ -60,7 +62,8 @@
       "영국 음식·맥주"
     ],
     "description": "오래 영업해 온 영국식 맥주 펍. 피시앤칩스와 함께 프리미어리그 보기 좋아요.",
-    "naverMapUrl": "https://map.naver.com/p/search/%EB%A1%9C%EC%A6%88%EC%95%A4%ED%81%AC%EB%9D%BC%EC%9A%B4%20%EC%9D%B4%ED%83%9C%EC%9B%90"
+    "naverMapUrl": "https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%9A%A9%EC%82%B0%EA%B5%AC%20%EC%9D%B4%ED%83%9C%EC%9B%90%EB%A1%9C19%EA%B8%B8%206",
+    "address": "서울 용산구 이태원로19길 6 2·3층"
   },
   {
     "id": "upper-deck",
@@ -76,7 +79,8 @@
       "이른 경기 오픈"
     ],
     "description": "NFL과 프리미어리그를 중계하고, 큰 경기가 있으면 일찍 문을 열기도 해요.",
-    "naverMapUrl": "https://map.naver.com/p/search/%EC%96%B4%ED%8D%BC%EB%8D%B1%20%EA%B2%BD%EB%A6%AC%EB%8B%A8"
+    "naverMapUrl": "https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%9A%A9%EC%82%B0%EA%B5%AC%20%ED%9A%8C%EB%82%98%EB%AC%B4%EB%A1%9C%2013",
+    "address": "서울 용산구 회나무로 13"
   },
   {
     "id": "route-66",
@@ -91,7 +95,8 @@
       "미국식 바"
     ],
     "description": "여러 TV에서 여러 종목을 동시에 틀어 주는 스포츠 바예요.",
-    "naverMapUrl": "https://map.naver.com/p/search/%EB%A3%A8%ED%8A%B866%20%EC%9D%B4%ED%83%9C%EC%9B%90"
+    "naverMapUrl": "https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%9A%A9%EC%82%B0%EA%B5%AC%20%EC%9D%B4%ED%83%9C%EC%9B%90%EB%8F%99%20131-3",
+    "address": "서울 용산구 이태원동 131-3"
   },
   {
     "id": "biggies",
@@ -108,7 +113,7 @@
     ],
     "description": "해방촌의 스포츠 바. 영업시간에 하는 경기라면 손님 요청으로 틀어 줘요.",
     "instagramUrl": "https://www.instagram.com/biggies.sportsbar/",
-    "naverMapUrl": "https://map.naver.com/p/search/%EB%B9%84%EA%B8%B0%EC%8A%A4%20%ED%95%B4%EB%B0%A9%EC%B4%8C"
+    "naverMapUrl": "https://search.naver.com/search.naver?query=%ED%95%B4%EB%B0%A9%EC%B4%8C%20%EB%B9%84%EA%B8%B0%EC%8A%A4%20%EC%8A%A4%ED%8F%AC%EC%B8%A0%EB%B0%94"
   },
   {
     "id": "pizza-stand",
@@ -124,7 +129,8 @@
       "선릉역~삼성역 사이"
     ],
     "description": "토핑을 골라 먹는 미국식 피자와 함께 축구 등 여러 스포츠를 볼 수 있어요.",
-    "naverMapUrl": "https://map.naver.com/p/search/%EB%8D%94%ED%94%BC%EC%9E%90%EC%8A%A4%ED%83%A0%EB%93%9C"
+    "naverMapUrl": "https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EC%82%BC%EC%84%B1%EB%A1%9C81%EA%B8%B8%2039",
+    "address": "서울 강남구 삼성로81길 39 1층"
   },
   {
     "id": "celtic-tiger",
@@ -139,7 +145,8 @@
       "바다 근처"
     ],
     "description": "부산에서 해외축구 보기 좋은 아이리시 펍이에요.",
-    "naverMapUrl": "https://map.naver.com/p/search/%EC%BC%88%ED%8B%B1%ED%83%80%EC%9D%B4%EA%B1%B0%20%EA%B4%91%EC%95%88%EB%A6%AC"
+    "naverMapUrl": "https://map.naver.com/p/search/%EB%B6%80%EC%82%B0%20%EC%88%98%EC%98%81%EA%B5%AC%20%EA%B4%91%EC%95%88%ED%95%B4%EB%B3%80%EB%A1%9C%20177",
+    "address": "부산 수영구 광안해변로 177"
   },
   {
     "id": "dj-buljangnan",
