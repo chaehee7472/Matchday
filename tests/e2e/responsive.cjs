@@ -1,7 +1,7 @@
 const { chromium } = require('playwright');
 require('fs').mkdirSync('/tmp/m',{recursive:true});
 const now=new Date().toISOString();
-const mk=(i,o)=>({id:'r'+i,createdAt:now,updatedAt:now,competition:'EPL',source:'api',season:'2026-2027',matchDate:'2026-12-0'+i,round:12+i,homeTeam:'Nottingham Forest',awayTeam:'Wolverhampton Wanderers',homeScore:2,awayScore:1,watchType:i%2?'home':'venue',venueId:'bonghwangdang',title:'아주 긴 제목이 들어간 기록 테스트입니다 '+i,rating:4,keywords:['역전승','새벽집관','치킨','키워드넷','다섯'],photoIds:[],content:'내용',template:{oneLiner:'한줄평',bestPlayer:'매디슨',worstPlayer:'누구'},...o});
+const mk=(i,o)=>({id:'r'+i,createdAt:now,updatedAt:now,competition:'EPL',source:'api',season:'2026-2027',matchDate:'2026-12-0'+i,round:12+i,homeTeam:'Nottingham Forest',awayTeam:'Wolverhampton Wanderers',homeScore:2,awayScore:1,watchType:i%2?'home':'venue',venueId:'corky-pub',title:'아주 긴 제목이 들어간 기록 테스트입니다 '+i,rating:4,keywords:['역전승','새벽집관','치킨','키워드넷','다섯'],photoIds:[],content:'내용',template:{oneLiner:'한줄평',bestPlayer:'매디슨',worstPlayer:'누구'},...o});
 const recs=[mk(1,{kickoff:'2026-11-30T19:30:00Z'}),mk(2,{kickoff:'2026-12-02T12:00:00Z'}),mk(3,{competition:'UCL',round:undefined,kickoff:'2026-12-02T20:00:00Z'}),mk(4,{matchDate:'2026-11-08',round:11,competition:'LALIGA',rating:5}),mk(5,{matchDate:'2026-10-18',round:8}),mk(6,{matchDate:'2025-12-20',season:'2025-2026',round:17}),mk(7,{matchDate:'2026-11-22',round:12,homeTeam:'Tottenham Hotspur',awayTeam:'Fulham'})];
 (async()=>{
  const b=await chromium.launch(); const W=+process.argv[2]||360;

@@ -36,7 +36,7 @@ const DEMO_MATCHES: DemoMatch[] = [
   { round: 2, kickoff: '2026-08-30 00:30', home: 'Manchester City', away: 'Tottenham Hotspur', score: [2, 2], title: '🔥 원정에서 승점 1점', rating: 4, keywords: ['극장골'], content: '후반 막판 동점골에 소리 질렀다. 원정에서 이 정도면 만족.', best: '쿨루세브스키' },
   { round: 3, kickoff: '2026-09-13 04:00', home: 'Tottenham Hotspur', away: 'Brentford', score: [1, 0], title: '🌙 새벽 알람 맞춘 보람', rating: 4, keywords: ['새벽', '클린시트'], oneLiner: '졸렸지만 이겼다', best: '비카리오' },
   { round: 4, kickoff: '2026-09-20 23:00', home: 'Liverpool', away: 'Arsenal', score: [1, 1], title: '📺 빅매치 중립 관전', rating: 3, keywords: ['빅매치'], content: '응원팀 경기 없는 주라 빅매치 구경.' },
-  { round: 5, kickoff: '2026-09-27 21:30', home: 'Tottenham Hotspur', away: 'Fulham', score: [2, 1], watch: 'venue', venueId: 'bonghwangdang', title: '🍻 펍에서 다 같이 역전승', rating: 5, keywords: ['단관', '역전승'], oneLiner: '같이 보니 두 배로 신난다', best: '솔란케', worst: '없음' },
+  { round: 5, kickoff: '2026-09-27 21:30', home: 'Tottenham Hotspur', away: 'Fulham', score: [2, 1], watch: 'venue', venueId: 'corky-pub', title: '🍻 펍에서 다 같이 역전승', rating: 5, keywords: ['단관', '역전승'], oneLiner: '같이 보니 두 배로 신난다', best: '솔란케', worst: '없음' },
   { round: 6, kickoff: '2026-10-04 23:00', home: 'Aston Villa', away: 'Tottenham Hotspur', score: [2, 0], title: '😢 원정 완패', rating: 2, keywords: ['패배'], content: '전반부터 밀렸다. 다음 경기는 꼭.', worst: '수비진 전체' },
   { round: 7, kickoff: '2026-10-19 00:30', home: 'Tottenham Hotspur', away: 'Chelsea', score: [2, 2], title: '🔥 런던 더비 무승부', rating: 4, keywords: ['런던 더비'], oneLiner: '심장 터질 뻔', best: '로메로' },
   { round: 8, kickoff: '2026-10-25 23:00', home: 'Newcastle United', away: 'Tottenham Hotspur', score: [1, 2], title: '✈️ 원정 승리 짜릿', rating: 5, keywords: ['원정승'], best: '존슨' },

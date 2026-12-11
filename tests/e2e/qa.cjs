@@ -121,7 +121,7 @@ async function mock(ctx){ await ctx.route(/thesportsdb\.com/,async route=>{
  await go('/venues'); const vAll=await p.locator('.venue-card').count();
  await p.locator('.venue-chip',{hasText:'마포'}).first().click(); await p.waitForTimeout(150); const vM=await p.locator('.venue-card').count();
  await p.locator('.venue-chip',{hasText:'해외축구'}).first().click(); await p.waitForTimeout(150); const vMS=await p.locator('.venue-card').count();
- ok('4-1-18','가게 목록·지역/종목 필터 조합',vAll===18&&vM<vAll&&vMS<=vM,`${vAll}→${vM}→${vMS}`);
+ ok('4-1-18','가게 목록·지역/종목 필터 조합',vAll===17&&vM<vAll&&vMS<=vM,`${vAll}→${vM}→${vMS}`);
  await go('/venues');
  const links=await p.$$eval('a[href^="http"]',as=>as.map(a=>({h:a.href,t:a.target,r:a.rel})));
  ok('4-1-19','외부 링크 새 탭 + rel=noopener',links.length>0&&links.every(l=>l.t==='_blank'&&/noopener/.test(l.r)),`${links.length}개`);

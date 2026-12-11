@@ -1,21 +1,5 @@
 [
   {
-    "id": "bonghwangdang",
-    "name": "봉황당",
-    "region": "마포·홍대",
-    "area": "연남동",
-    "sports": [
-      "해외축구"
-    ],
-    "tags": [
-      "리버풀 팬 성지",
-      "대형 스크린",
-      "응원 열기 최고"
-    ],
-    "description": "2016년 문을 연 지하 축구 펍. 리버풀 네온사인과 영국 펍 같은 빨간 인테리어로 유명해요.",
-    "naverMapUrl": "https://map.naver.com/p/search/%EB%B4%89%ED%99%A9%EB%8B%B9%20%EC%97%B0%EB%82%A8%EB%8F%99"
-  },
-  {
     "id": "corky-pub",
     "name": "코키펍",
     "region": "마포·홍대",
