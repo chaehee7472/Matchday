@@ -159,7 +159,7 @@ function Layout() {
           </div>
         </div>
       </header>
-      <main className="main-content">
+      <main className="main-content page-fade" key={pathname}>
         <Outlet />
       </main>
       {routeToast && (

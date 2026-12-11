@@ -1,0 +1,98 @@
+.match-skeleton {
+  display: grid;
+  gap: 12px;
+}
+
+.match-skeleton-status {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  margin: 0 0 2px;
+  color: var(--color-text-muted);
+  font-size: 13px;
+}
+
+.match-skeleton-ball {
+  display: inline-block;
+  font-size: 16px;
+  animation: match-skeleton-roll 1.2s linear infinite;
+}
+
+@keyframes match-skeleton-roll {
+  to { transform: rotate(360deg); }
+}
+
+.match-skeleton-card {
+  display: grid;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-card);
+}
+
+.match-skeleton-line,
+.match-skeleton-board,
+.match-skeleton-team,
+.match-skeleton-score {
+  display: block;
+  border-radius: 8px;
+}
+
+.match-skeleton-line {
+  width: 42%;
+  height: 12px;
+  background: #ece3d1;
+}
+
+.match-skeleton-board {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  height: 40px;
+  padding: 0 12px;
+  background: #dfe3ec;
+}
+
+.match-skeleton-team {
+  width: 28%;
+  height: 12px;
+  background: #c9cfdc;
+}
+
+.match-skeleton-score {
+  width: 34px;
+  height: 14px;
+  background: #c9cfdc;
+}
+
+/* 반짝이며 지나가는 빛 */
+.match-skeleton-line,
+.match-skeleton-board {
+  position: relative;
+  overflow: hidden;
+}
+
+.match-skeleton-line::after,
+.match-skeleton-board::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 55%), transparent);
+  transform: translateX(-100%);
+  animation: match-skeleton-shine 1.4s ease-in-out infinite;
+}
+
+@keyframes match-skeleton-shine {
+  to { transform: translateX(100%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .match-skeleton-ball,
+  .match-skeleton-line::after,
+  .match-skeleton-board::after {
+    animation: none;
+  }
+}

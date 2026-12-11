@@ -898,3 +898,35 @@ a {
 .brand-icon {
   flex: none;
 }
+
+/* 탭·화면을 옮길 때 새 화면이 살짝 떠오르듯 나타나요.
+   (transform을 쓰면 화면 안의 고정 버튼이 흔들려서 투명도만 바꿔요) */
+.page-fade {
+  animation: page-fade-in 0.28s ease-out;
+}
+
+@keyframes page-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-fade { animation: none; }
+}
+
+/* 아이폰 노치·홈 바 영역 피하기 (viewport-fit=cover와 함께) */
+.site-header {
+  padding-top: env(safe-area-inset-top);
+  padding-right: env(safe-area-inset-right);
+  padding-left: env(safe-area-inset-left);
+}
+
+.main-content {
+  padding-right: max(var(--space-4), env(safe-area-inset-right));
+  padding-left: max(var(--space-4), env(safe-area-inset-left));
+}
+
+.bottom-nav {
+  padding-right: env(safe-area-inset-right);
+  padding-left: env(safe-area-inset-left);
+}

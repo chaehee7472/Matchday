@@ -45,7 +45,7 @@
 /* 전광판 (킥오프) */
 .splash-board {
   position: absolute;
-  top: 12vh;
+  top: calc(12vh + env(safe-area-inset-top));
   left: 50%;
   display: flex;
   gap: 8px;
@@ -365,7 +365,7 @@
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 18px;
+  bottom: calc(18px + env(safe-area-inset-bottom));
   margin: 0;
   color: #fff;
   font-size: 12px;

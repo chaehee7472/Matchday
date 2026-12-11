@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import PixelArt from '../components/common/PixelArt'
 import { PIXEL_PALETTE } from '../components/common/pixelPalette'
 import { ROUTES } from '../constants/routes'
+import { ChickBallIcon } from '../components/icons/ChickBallIcon'
 
 const REFEREE = [
   '......HHHH......',
@@ -47,6 +48,7 @@ function NotFoundPage() {
       aria-labelledby="not-found-title"
       className="common-state common-state--not-found"
     >
+      <div className="not-found-scene">
       <svg
         aria-hidden="true"
         className="referee-illustration"
@@ -79,11 +81,16 @@ function NotFoundPage() {
         </g>
         <rect x="60" y="186" width="78" height="6" fill="#E1E7D6" />
       </svg>
+        <div aria-hidden="true" className="lost-chick">
+          <span className="lost-chick-bubble">?</span>
+          <ChickBallIcon className="lost-chick-art" size={64} />
+        </div>
+      </div>
       <h1 className="common-state-title" id="not-found-title">
         페이지를 찾을 수 없어요
       </h1>
       <p className="common-state-description">
-        삐익, 오프사이드! 이 주소에는 페이지가 없어요.
+        삐익, 오프사이드! 병아리도 길을 잃은 주소예요.
         {'\n'}홈으로 돌아가서 다시 시작해요.
       </p>
       <div className="common-state-actions">

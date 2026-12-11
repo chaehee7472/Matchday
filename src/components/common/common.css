@@ -408,3 +408,55 @@
     opacity: 1;
   }
 }
+
+/* 404: 길 잃은 병아리 */
+.not-found-scene {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 4px;
+}
+
+.lost-chick {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.lost-chick-art {
+  animation: lost-chick-look 2.4s ease-in-out infinite;
+}
+
+.lost-chick-bubble {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  margin-bottom: 6px;
+  place-items: center;
+  border: 2px solid #3b2a1a;
+  border-radius: 8px;
+  background: #fffaf0;
+  color: #3b2a1a;
+  font-size: 18px;
+  line-height: 1;
+  animation: lost-chick-bubble 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes lost-chick-look {
+  0%, 40% { transform: scaleX(1); }
+  50%, 90% { transform: scaleX(-1); }
+  100% { transform: scaleX(1); }
+}
+
+@keyframes lost-chick-bubble {
+  to { transform: translateY(-5px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lost-chick-art,
+  .lost-chick-bubble {
+    animation: none;
+  }
+}

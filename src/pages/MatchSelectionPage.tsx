@@ -7,7 +7,8 @@ import {
 } from '../api/cache'
 import { toKoreanTeamName } from '../constants/teams'
 import MatchSummaryCard from '../components/MatchSummaryCard'
-import { EmptyState, ErrorState, LoadingState } from '../components/common'
+import { EmptyState, ErrorState } from '../components/common'
+import MatchListSkeleton from '../components/MatchListSkeleton'
 import { MATCH_DATA_ATTRIBUTION } from '../constants/api'
 import { CURRENT_SEASON, LEAGUES } from '../constants/leagues'
 import { ROUTES } from '../constants/routes'
@@ -384,7 +385,7 @@ function MatchSelectionPage() {
             title="이 대회는 직접 입력으로 기록해요"
           />
         )}
-        {isApiSupported && loading && <LoadingState />}
+        {isApiSupported && loading && <MatchListSkeleton />}
         {isApiSupported && !loading && errorMessage && (
           <ErrorState
             description={errorMessage}
