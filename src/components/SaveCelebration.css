@@ -27,13 +27,27 @@
 
 .save-chick {
   position: absolute;
-  bottom: calc(var(--bottom-nav-height) + env(safe-area-inset-bottom) + 84px);
+  top: 50%;
   left: 50%;
   display: flex;
   align-items: flex-end;
   gap: 2px;
-  transform: translateX(-50%);
+  transform: translate(-50%, -50%);
   animation: save-chick-in 2.4s ease forwards;
+}
+
+.save-chick::before {
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  left: 50%;
+  width: 184px;
+  height: 184px;
+  border-radius: 50%;
+  background: rgba(255, 250, 232, 0.94);
+  box-shadow: 0 8px 28px rgba(60, 40, 10, 0.18);
+  content: '';
+  transform: translate(-50%, -58%);
 }
 
 .save-chick-body {
@@ -50,13 +64,13 @@
 
 .save-chick-bubble {
   position: absolute;
-  bottom: 60px;
+  bottom: calc(100% + 10px);
   left: 50%;
-  padding: 4px 10px;
+  padding: 5px 12px;
   border-radius: 999px;
   background: #fff4c2;
   color: #5a4200;
-  font-size: 12px;
+  font-size: 14px;
   white-space: nowrap;
   transform: translateX(-50%);
 }
@@ -64,16 +78,16 @@
 @keyframes save-chick-in {
   0% {
     opacity: 0;
-    transform: translate(-50%, 16px);
+    transform: translate(-50%, -50%) scale(0.6);
   }
   12%,
   85% {
     opacity: 1;
-    transform: translate(-50%, 0);
+    transform: translate(-50%, -50%) scale(1);
   }
   100% {
     opacity: 0;
-    transform: translate(-50%, 0);
+    transform: translate(-50%, -50%) scale(1);
   }
 }
 
