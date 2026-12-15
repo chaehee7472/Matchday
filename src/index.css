@@ -6,6 +6,9 @@
   color: var(--color-text);
   background: var(--color-background);
   font-synthesis: none;
+  /* 한국어 문장이 단어 중간("없어/요")에서 끊기지 않게 해요. */
+  word-break: keep-all;
+  overflow-wrap: break-word;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
