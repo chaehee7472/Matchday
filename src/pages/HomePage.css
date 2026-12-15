@@ -34,7 +34,7 @@
   align-items: center;
   gap: 6px;
   font-size: 14px;
-  font-weight: 800;
+  font-weight: 500;
 }
 
 .farm-card-season {
@@ -43,7 +43,7 @@
   background: #1b2a5e;
   color: #fff;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 500;
 }
 
 .farm-pen {
@@ -166,7 +166,7 @@
   margin: 0;
   color: var(--color-text);
   font-size: 28px;
-  font-weight: 900;
+  font-weight: 500;
 }
 
 .home-page .farm-card-message {
@@ -185,7 +185,7 @@
   background: #e9f3e2;
   color: #2f6a1a;
   font-size: 13px;
-  font-weight: 800;
+  font-weight: 500;
 }
 
 .farm-steps {
@@ -217,7 +217,7 @@
   gap: 2px;
   color: #b3a68f;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 500;
 }
 
 .farm-step-dot {
@@ -394,7 +394,7 @@
   background: #3a7d22;
   color: #fff;
   font-size: 17px;
-  font-weight: 800;
+  font-weight: 500;
   text-decoration: none;
   box-shadow: 0 4px 0 #2b5f18;
 }
@@ -424,7 +424,7 @@
 .home-section-head a {
   color: var(--color-primary-strong);
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 500;
   text-decoration: none;
 }
 
@@ -463,7 +463,7 @@
 .home-team-edit {
   margin-left: auto;
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 500;
 }
 
 .home-team:focus-visible {
@@ -477,7 +477,7 @@
   background: #fdecea;
   color: #b42318;
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 500;
   text-decoration: none;
 }
 
@@ -597,7 +597,7 @@
   color: #3a7d22;
   font-size: 15px;
   font-style: normal;
-  font-weight: 800;
+  font-weight: 500;
 }
 
 @media (max-width: 400px) {

@@ -139,7 +139,7 @@
   color: var(--color-text);
   cursor: pointer;
   font-size: 15px;
-  font-weight: 700;
+  font-weight: 500;
 }
 
 .record-detail-actions button:focus-visible {
@@ -202,7 +202,7 @@
   background: var(--color-card);
   color: var(--color-text-muted);
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .record-detail-chip--watch {
@@ -239,7 +239,7 @@
 .record-detail-template dt {
   color: var(--color-text-muted);
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 500;
 }
 
 .record-detail-template dd {
@@ -253,7 +253,7 @@
   background: #e9f3e2;
   color: #2f6a1a;
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .record-detail-chip--venue {

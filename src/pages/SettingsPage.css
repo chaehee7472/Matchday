@@ -28,7 +28,7 @@
   background: #fdecea;
   color: #b42318;
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 500;
 }
 
 .settings-meter-label {
@@ -36,7 +36,7 @@
   justify-content: space-between;
   margin-bottom: 6px;
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 500;
 }
 
 .settings-meter-bar {
@@ -66,7 +66,7 @@
   color: #fff;
   cursor: pointer;
   font: inherit;
-  font-weight: 800;
+  font-weight: 500;
 }
 
 .settings-button--ghost {
@@ -84,7 +84,7 @@
   margin: 0;
   color: #2f6a1a;
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 500;
 }
 
 .settings-page .settings-message--error {
@@ -109,6 +109,12 @@
   color: #6b5e50;
   cursor: pointer;
   font-size: 13px;
+  white-space: nowrap;
+}
+
+/* "골 세리머니"가 한 줄에 들어가도록 가운데 칸을 넓게 */
+.settings-theme--splash {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 0.7fr);
 }
 
 .settings-theme-option[aria-checked='true'] {

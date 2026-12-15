@@ -10,7 +10,7 @@ const mk=i=>({id:'r'+i,createdAt:now,updatedAt:now,competition:'EPL',source:'api
  await p.click('.home-backup-later'); await p.reload(); await p.waitForTimeout(300); console.log('after snooze', await p.locator('.home-backup').count());
  await p.goto('http://localhost:4173/settings'); await p.waitForTimeout(500);
  console.log('persist:', await p.innerText('.settings-persist'), '| last:', await p.innerText('.settings-last-backup'));
- const [dl]=await Promise.all([p.waitForEvent('download'),p.click('text=백업 파일 내보내기')]); await p.waitForTimeout(300);
+ await Promise.all([p.waitForEvent('download'),p.click('text=백업 파일 내보내기')]); await p.waitForTimeout(300);
  console.log('after export:', await p.innerText('.settings-last-backup'));
  await p.screenshot({path:'/tmp/m/safe-settings.png',fullPage:true});
  await p.evaluate(()=>localStorage.removeItem('matchday:backupSnooze')); await p.goto('http://localhost:4173/'); await p.waitForTimeout(300); console.log('home after backup', await p.locator('.home-backup').count());

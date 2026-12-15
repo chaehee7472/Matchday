@@ -69,6 +69,7 @@ html[data-theme='dark'] :is(
     .install-card,
     .profile-card,
     .my-page-menu,
+    .my-app-info,
     .match-summary-card,
     .notebook,
     .calendar-grid,

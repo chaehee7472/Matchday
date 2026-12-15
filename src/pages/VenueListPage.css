@@ -27,7 +27,7 @@
   margin: 0 0 4px;
   color: #ffd66b;
   font-size: 18px;
-  font-weight: 800;
+  font-weight: 500;
 }
 
 .venue-page .venue-intro-text {
@@ -60,7 +60,7 @@
   color: var(--color-text);
   cursor: pointer;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .venue-chip--small {
@@ -85,7 +85,7 @@
   margin: 0;
   color: var(--color-text-muted);
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 500;
 }
 
 .venue-list {
@@ -162,7 +162,7 @@
   border-radius: 999px;
   background: #f1eadb;
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .venue-card-tag--sport {
@@ -185,7 +185,7 @@
   justify-content: center;
   border-radius: 12px;
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 500;
   text-decoration: none;
 }
 
@@ -215,7 +215,7 @@
   background: #3a7d22;
   color: #fff;
   cursor: pointer;
-  font-weight: 700;
+  font-weight: 500;
 }
 
 .venue-notice {
@@ -232,7 +232,7 @@
   background: #1b2a5e;
   color: #fff;
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 500;
   white-space: nowrap;
 }
 

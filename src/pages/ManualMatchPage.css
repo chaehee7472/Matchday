@@ -33,7 +33,7 @@
   margin-bottom: var(--space-2);
   color: var(--color-text);
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 500;
 }
 
 .manual-match-section legend small,
@@ -63,7 +63,7 @@
   color: var(--color-text-muted);
   cursor: pointer;
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .manual-competition-chip--selected {
@@ -167,7 +167,7 @@
   color: #fff;
   cursor: pointer;
   font-size: 15px;
-  font-weight: 700;
+  font-weight: 500;
 }
 
 @media (max-width: 380px) {

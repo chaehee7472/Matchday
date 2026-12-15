@@ -172,7 +172,7 @@ function SettingsPage() {
 
       <section className="settings-card">
         <h2>🏟️ 시작 화면</h2>
-        <div className="settings-theme" role="radiogroup" aria-label="시작 화면">
+        <div className="settings-theme settings-theme--splash" role="radiogroup" aria-label="시작 화면">
           {SPLASH_OPTIONS.map((option) => (
             <button
               aria-checked={splashVariant === option.value}
@@ -190,7 +190,7 @@ function SettingsPage() {
           ))}
         </div>
         <p className="settings-help">
-          앱을 열 때마다 3초쯤 나오는 첫 화면이에요. 고르면 바로 미리 보여 줘요.
+          앱을 열 때마다 3~4초쯤 나오는 첫 화면이에요. 고르면 바로 미리 보여 줘요.
           화면을 누르면 언제든 건너뛸 수 있어요.
         </p>
       </section>

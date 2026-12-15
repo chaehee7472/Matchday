@@ -11,6 +11,8 @@ import { MATCH_DATA_ATTRIBUTION } from '../constants/api'
 import { useAwards } from '../utils/awards'
 import { calculateBadges } from '../utils/badges'
 import { useSettings } from '../utils/settings'
+import { APP_INFO } from '../constants/app'
+import { ChickBallIcon } from '../components/icons/ChickBallIcon'
 
 function MyPage() {
   const { records } = useRecords()
@@ -75,16 +77,37 @@ function MyPage() {
           <span aria-hidden="true">&gt;</span>
         </Link>
         <Link className="my-page-menu-item" to={ROUTES.teamSettings}>
-          <span>응원팀 설정</span>
+          <span>⭐ 응원팀 설정</span>
           <span aria-hidden="true">&gt;</span>
         </Link>
         <Link className="my-page-menu-item" to={ROUTES.settings}>
-          <span>설정·백업</span>
+          <span>⚙️ 설정·백업</span>
           <span aria-hidden="true">&gt;</span>
         </Link>
       </nav>
+      <section className="my-app-info" aria-label="앱 정보">
+        <ChickBallIcon className="my-app-info-icon" size={44} />
+        <div className="my-app-info-text">
+          <p className="my-app-info-name">
+            {APP_INFO.name} <span>v{APP_INFO.version}</span>
+          </p>
+          <p className="my-app-info-meta">
+            {APP_INFO.tagline}
+            <br />
+            만든 사람 {APP_INFO.madeBy} · {APP_INFO.course}
+          </p>
+        </div>
+        <a
+          className="my-app-info-link"
+          href={APP_INFO.githubUrl}
+          rel="noreferrer"
+          target="_blank"
+        >
+          GitHub ↗
+        </a>
+      </section>
       <p className="my-page-credits">
-        {MATCH_DATA_ATTRIBUTION} · 단관·펍 정보: 언론 기사 정리(2026년 12월)
+        {MATCH_DATA_ATTRIBUTION} · 단관·펍 정보: 언론 기사·가게 인스타그램 정리(2026년 12월)
         <br />
         기록과 사진은 이 기기 브라우저에만 저장돼요.
       </p>
