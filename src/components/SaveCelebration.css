@@ -30,8 +30,9 @@
   top: 50%;
   left: 50%;
   display: flex;
+  flex-direction: row-reverse;
   align-items: flex-end;
-  gap: 2px;
+  gap: 0;
   transform: translate(-50%, -50%);
   animation: save-chick-in 2.4s ease forwards;
 }
@@ -52,14 +53,48 @@
 
 .save-chick-body {
   display: block;
-  transform-origin: 60% 90%;
-  animation: save-chick-peck 0.35s ease-in-out 0.4s 4 alternate;
+  transform-origin: 40% 92%;
+  animation: save-chick-peck 0.5s ease-in-out 0.45s 3;
 }
 
 .save-chick-corn {
   display: block;
+  position: relative;
+  margin-right: -8px;
   margin-bottom: 4px;
-  animation: save-corn-eaten 1.6s steps(1) 0.4s forwards;
+  transform-origin: 50% 100%;
+  animation: save-corn-eaten 1.5s linear 0.45s forwards;
+}
+
+/* 한 번 쪼을 때마다 튀는 옥수수 부스러기 */
+.save-chick-crumbs span {
+  position: absolute;
+  bottom: 18px;
+  left: 12px;
+  width: 5px;
+  height: 5px;
+  background: #e8a900;
+  opacity: 0;
+  animation: save-crumb 0.5s ease-out 3;
+}
+
+.save-chick-crumbs span:nth-child(1) {
+  --cx: -14px;
+  --cy: -18px;
+  animation-delay: 0.6s;
+}
+
+.save-chick-crumbs span:nth-child(2) {
+  --cx: 10px;
+  --cy: -22px;
+  animation-delay: 0.65s;
+}
+
+.save-chick-crumbs span:nth-child(3) {
+  --cx: -4px;
+  --cy: -26px;
+  background: #f2b705;
+  animation-delay: 0.7s;
 }
 
 .save-chick-bubble {
@@ -72,7 +107,32 @@
   color: #5a4200;
   font-size: 14px;
   white-space: nowrap;
-  transform: translateX(-50%);
+  transform: translateX(-50%) scale(0);
+  transform-origin: 50% 100%;
+  animation: save-bubble-pop 0.35s ease-out 0.75s forwards;
+}
+
+@keyframes save-bubble-pop {
+  0% {
+    transform: translateX(-50%) scale(0);
+  }
+  70% {
+    transform: translateX(-50%) scale(1.15);
+  }
+  100% {
+    transform: translateX(-50%) scale(1);
+  }
+}
+
+@keyframes save-crumb {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--cx), var(--cy));
+  }
 }
 
 @keyframes save-chick-in {
@@ -92,20 +152,35 @@
 }
 
 @keyframes save-chick-peck {
-  from {
+  0%,
+  100% {
     transform: rotate(0deg);
   }
-  to {
-    transform: rotate(18deg) translateY(3px);
+  35%,
+  50% {
+    transform: rotate(-26deg) translate(-4px, 6px);
   }
 }
 
 @keyframes save-corn-eaten {
-  0% {
+  0%,
+  30% {
     opacity: 1;
+    transform: scale(1);
+  }
+  33%,
+  63% {
+    opacity: 1;
+    transform: scale(0.72);
+  }
+  66%,
+  96% {
+    opacity: 1;
+    transform: scale(0.42);
   }
   100% {
     opacity: 0;
+    transform: scale(0);
   }
 }
 
@@ -117,8 +192,14 @@
 
   .save-chick,
   .save-chick-body,
-  .save-chick-corn {
+  .save-chick-corn,
+  .save-chick-crumbs span {
     animation: none;
+  }
+
+  .save-chick-bubble {
+    animation: none;
+    transform: translateX(-50%);
   }
 
   .save-chick {

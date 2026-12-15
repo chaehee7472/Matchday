@@ -47,7 +47,12 @@ function SaveCelebration({ feedsFarm }: SaveCelebrationProps) {
         <span className="save-chick-corn">
           <FarmIcon name="corn" size={30} />
         </span>
-        {feedsFarm && <span className="save-chick-bubble">모이 1알 냠!</span>}
+        <span className="save-chick-crumbs">
+          <span />
+          <span />
+          <span />
+        </span>
+        {feedsFarm && <span className="save-chick-bubble">모이 1알 냠냠!</span>}
       </div>
     </div>
   )
