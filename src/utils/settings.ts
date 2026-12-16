@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useState } from 'react'
 import { toKoreanTeamName } from '../constants/teams'
+import { markKvChanged } from './syncMeta'
 
 const SETTINGS_KEY = 'matchday:settings'
-const SETTINGS_EVENT = 'matchday:settings-change'
+export const SETTINGS_EVENT = 'matchday:settings-change'
 
 export interface AppSettings {
   /** 응원팀 한글 이름 (예: '토트넘') */
@@ -27,6 +28,7 @@ export function loadSettings(): AppSettings {
 export function saveSettings(settings: AppSettings): boolean {
   try {
     localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings))
+    markKvChanged('settings')
     window.dispatchEvent(new Event(SETTINGS_EVENT))
     return true
   } catch {

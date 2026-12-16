@@ -13,6 +13,7 @@ import { calculateBadges } from '../utils/badges'
 import { useSettings } from '../utils/settings'
 import { APP_INFO } from '../constants/app'
 import { ChickBallIcon } from '../components/icons/ChickBallIcon'
+import { useAccount } from '../utils/account'
 
 function MyPage() {
   const { records } = useRecords()
@@ -22,6 +23,7 @@ function MyPage() {
   const { settings } = useSettings()
   const badges = calculateBadges({ records, awards, favoriteTeam: settings.favoriteTeam })
   const earnedBadges = badges.filter((badge) => badge.earned).length
+  const account = useAccount()
 
   return (
     <section className="page my-page">
@@ -60,6 +62,15 @@ function MyPage() {
       </div>
       <InstallAppCard />
       <nav className="my-page-menu" aria-label="마이페이지 메뉴">
+        <Link className="my-page-menu-item" to={ROUTES.account}>
+          <span>
+            ☁️ 계정·기기 연동
+            <span className={account.user ? 'my-account-chip my-account-chip--on' : 'my-account-chip'}>
+              {account.user ? '로그인됨' : '로그인 안 함'}
+            </span>
+          </span>
+          <span aria-hidden="true">&gt;</span>
+        </Link>
         <Link className="my-page-menu-item" to={ROUTES.badges}>
           <span>🎖️ 배지 모음 · {earnedBadges}/{badges.length}</span>
           <span aria-hidden="true">&gt;</span>
@@ -109,7 +120,9 @@ function MyPage() {
       <p className="my-page-credits">
         {MATCH_DATA_ATTRIBUTION} · 단관·펍 정보: 언론 기사·가게 인스타그램 정리(2026년 12월)
         <br />
-        기록과 사진은 이 기기 브라우저에만 저장돼요.
+        {account.user
+          ? '기록과 사진은 이 기기와 내 계정에 함께 저장돼요.'
+          : '기록과 사진은 이 기기 브라우저에만 저장돼요.'}
       </p>
     </section>
   )

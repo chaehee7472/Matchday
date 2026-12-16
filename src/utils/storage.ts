@@ -8,6 +8,7 @@ import type {
 
 const STORAGE_KEY = 'matchday:data'
 const SCHEMA_VERSION = 1
+export const DATA_SAVED_EVENT = 'matchday:data-saved'
 
 export interface StoredData {
   schemaVersion: 1
@@ -52,7 +53,7 @@ function isRecordTemplate(value: unknown): boolean {
   )
 }
 
-function isMatchRecord(value: unknown): value is MatchRecord {
+export function isMatchRecord(value: unknown): value is MatchRecord {
   if (typeof value !== 'object' || value === null || Array.isArray(value)) {
     return false
   }
@@ -176,6 +177,8 @@ export function saveData(data: StoredData): boolean {
   try {
     if (!isStoredData(data)) return false
     localStorage.setItem(STORAGE_KEY, JSON.stringify(data))
+    // 계정 연동이 켜져 있으면 이 신호를 듣고 잠시 뒤 서버와 맞춰요.
+    window.dispatchEvent(new Event(DATA_SAVED_EVENT))
     return true
   } catch {
     return false

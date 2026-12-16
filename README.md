@@ -47,6 +47,7 @@
 | 🌙 새벽 모드(다크 모드) | 설정에서 기기 설정/밝게/새벽 선택, 카드는 종이처럼 밝게 유지 |
 | 🔒 영구 저장·백업 알림 | 브라우저에 "지우지 마세요" 요청(상태 표시), 마지막 백업 날짜와 홈 백업 안내(3일 미루기) |
 | 🎟️ 티켓 이미지 저장 | 기록 상세에서 1080px PNG 티켓으로 저장(휴대폰은 공유 시트) |
+| ☁️ 계정·기기 연동 | 이메일 회원가입·로그인(선택), 기록·사진·응원팀·선수 투표를 계정에 저장해 여러 기기에서 같은 기록 보기. 처음 로그인할 때 이 기기 기록을 합치거나 계정 기록만 쓰기 선택 |
 
 ## 기술 스택
 
@@ -54,6 +55,7 @@
 - 저장: 기록은 `localStorage`(`matchday:data`), 사진은 축소 후 IndexedDB(`idb-keyval`)
 - 경기 데이터: [TheSportsDB](https://www.thesportsdb.com/) 무료 API(`eventsround`), 별도 서버·DB 없음
 - 배포: Vercel (`vercel.json`에서 모든 경로를 `index.html`로 연결)
+- 계정·연동(선택): [Supabase](https://supabase.com/) 무료 플랜. 이메일 로그인, `records`·`user_kv` 표, 비공개 `photos` 보관함. 표와 권한은 `supabase/schema.sql`. 같은 기록은 나중에 고친 쪽이 이기고, 지운 기록은 지움 표시로 다른 기기에도 반영돼요. 예시 기록은 올리지 않아요.
 
 ## 실행
 
@@ -62,6 +64,8 @@ npm install
 npm run dev     # 개발 서버 http://localhost:5173
 npm run build   # 배포용 빌드 (dist/)
 ```
+
+계정 연동을 켜려면 `.env.example`을 `.env.local`로 복사해 Supabase 주소와 Publishable key를 넣어요(Vercel은 Settings → Environment Variables). 비워 두면 로그인 없이 이 기기에만 저장돼요.
 
 ## 폴더 구성
 
@@ -79,7 +83,7 @@ npm run build   # 배포용 빌드 (dist/)
 
 ## 한계
 
-- 서버가 없어서 기록·사진은 지금 쓰는 기기의 브라우저에만 저장돼요. 다른 기기로 옮길 때는 설정·백업의 JSON 내보내기를 써요(사진 제외).
+- 로그인하지 않으면 기록·사진은 지금 쓰는 기기의 브라우저에만 저장돼요. 로그인하면 계정(Supabase)과 맞춰요. 두 기기에서 같은 기록을 동시에 고치면 나중에 저장한 쪽만 남아요.
 - TheSportsDB 무료 키는 분당 요청 수가 정해져 있어서, 라운드 목록은 캐시해 두고 다시 써요.
 - 컵대회(UCL·UEL·FA컵·EFL컵)는 경기 목록 API를 쓰지 않고 직접 입력해요.
 - 단관·펍 정보는 기사로 확인한 가게만 직접 정리한 정적 목록이라, 영업 여부는 방문 전에 확인해야 해요.

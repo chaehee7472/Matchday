@@ -1,5 +1,6 @@
 import { del, get, keys, set } from 'idb-keyval'
 import { LIMITS } from '../constants/limits'
+import { markPhotosDeleted } from './syncMeta'
 
 const JPEG_QUALITY = 0.8
 const photoUrls = new Map<string, string>()
@@ -69,6 +70,8 @@ export async function getPhotoUrl(
 }
 
 export async function deletePhotos(photoIds: string[]): Promise<void> {
+  // 계정에 올라간 사진도 다음 동기화 때 같이 지워요.
+  markPhotosDeleted(photoIds)
   await Promise.all(
     photoIds.map(async (photoId) => {
       await del(photoId)
@@ -100,4 +103,16 @@ export async function cleanupOrphanPhotos(
   const orphanPhotoIds = photoIds.filter((photoId) => !referenced.has(photoId))
   await deletePhotos(orphanPhotoIds)
   return orphanPhotoIds.length
+}
+
+export async function getPhotoBlob(photoId: string): Promise<Blob | undefined> {
+  return get<Blob>(photoId)
+}
+
+export async function putPhotoBlob(photoId: string, blob: Blob): Promise<void> {
+  await set(photoId, blob)
+}
+
+export async function hasPhoto(photoId: string): Promise<boolean> {
+  return (await get<Blob>(photoId)) !== undefined
 }

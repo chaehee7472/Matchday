@@ -19,6 +19,7 @@ import {
   StatsPage,
   BadgesPage,
   RecapPage,
+  AccountPage,
 } from './pages'
 import { ROUTES } from './constants/routes'
 import DevUiPage from './pages/DevUiPage'
@@ -28,6 +29,7 @@ import { getRecords } from './utils/records'
 import { getRecordFormDraftPhotoIds } from './utils/recordFormDraft'
 import { isStorageAvailable } from './utils/storage'
 import SplashScreen from './components/intro/SplashScreen'
+import { startAccountOnLaunch } from './utils/account'
 import { getLaunchSplash, SHOW_SPLASH_EVENT, type SplashVariant } from './utils/intro'
 
 function App() {
@@ -46,6 +48,11 @@ function App() {
     }
     window.addEventListener(SHOW_SPLASH_EVENT, onShow)
     return () => window.removeEventListener(SHOW_SPLASH_EVENT, onShow)
+  }, [])
+
+  useEffect(() => {
+    // 로그인했던 기기면 계정과 기록을 맞춰요. 로그인하지 않았으면 아무것도 하지 않아요.
+    startAccountOnLaunch()
   }, [])
 
   useEffect(() => {
@@ -88,6 +95,7 @@ function App() {
             <Route path={ROUTES.stats} element={<StatsPage />} />
             <Route path={ROUTES.badges} element={<BadgesPage />} />
             <Route path={ROUTES.recap} element={<RecapPage />} />
+            <Route path={ROUTES.account} element={<AccountPage />} />
             {import.meta.env.DEV && (
               <Route path="/dev/ui" element={<DevUiPage />} />
             )}

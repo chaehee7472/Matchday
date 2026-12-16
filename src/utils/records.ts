@@ -6,6 +6,7 @@ import type { MatchRecord } from '../types'
 import { loadData, saveData } from './storage'
 import { clearDraftMatch } from './draftMatch'
 import { isDawnKst } from './date'
+import { markRecordDeleted } from './syncMeta'
 
 const EPL_TOTAL_ROUNDS = 38
 
@@ -99,6 +100,7 @@ export async function deleteRecord(id: string): Promise<boolean> {
   const record = records.find((item) => item.id === id)
   if (!record) return false
 
+  markRecordDeleted(id)
   saveRecords(records.filter((item) => item.id !== id))
   try {
     await deletePhotos(record.photoIds)

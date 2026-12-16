@@ -89,6 +89,12 @@ export const SCREENS = {
     path: '/recap',
     headerTitle: '시즌 결산',
   },
+  account: {
+    id: 'SCR-16',
+    title: '계정·기기 연동',
+    path: '/account',
+    headerTitle: '계정·기기 연동',
+  },
   myPage: {
     id: 'SCR-11',
     title: '마이페이지',
@@ -117,5 +123,6 @@ export const ROUTES = {
   recap: SCREENS.recap.path,
   teamSettings: SCREENS.teamSettings.path,
   settings: SCREENS.settings.path,
+  account: SCREENS.account.path,
   notFound: SCREENS.notFound.path,
 } as const

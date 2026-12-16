@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useState } from 'react'
+import { markKvChanged } from './syncMeta'
 
 const AWARDS_KEY = 'matchday:awards'
-const AWARDS_EVENT = 'matchday:awards-change'
+export const AWARDS_EVENT = 'matchday:awards-change'
 
 export interface WeeklyAward {
   player?: string
@@ -55,6 +56,7 @@ export function loadAwards(): Awards {
 function saveAwards(awards: Awards): boolean {
   try {
     localStorage.setItem(AWARDS_KEY, JSON.stringify(awards))
+    markKvChanged('awards')
     window.dispatchEvent(new Event(AWARDS_EVENT))
     return true
   } catch {

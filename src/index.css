@@ -1014,3 +1014,21 @@ a {
 .venue-chips::-webkit-scrollbar {
   display: none;
 }
+
+.my-account-chip {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #efe6d4;
+  color: #6b5e50;
+  font-size: 11px;
+  letter-spacing: 0;
+  vertical-align: 1px;
+  white-space: nowrap;
+}
+
+.my-page-menu-item .my-account-chip--on {
+  background: #e3f1d8;
+  color: #1f4a12;
+}
