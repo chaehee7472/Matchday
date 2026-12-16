@@ -125,6 +125,23 @@
   outline-offset: 2px;
 }
 
+.record-detail-lineup-link {
+  display: grid;
+  min-height: 48px;
+  place-items: center;
+  border: 1px solid #c3cbe6;
+  border-radius: 12px;
+  background: #fff;
+  color: #1b2a5e;
+  font-size: 15px;
+  text-decoration: none;
+}
+
+.record-detail-lineup-link:focus-visible {
+  outline: 2px solid var(--color-primary-strong);
+  outline-offset: 2px;
+}
+
 .record-detail-actions {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

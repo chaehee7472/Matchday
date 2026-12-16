@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
+import { fixtureToLineupMatch, lineupSearch } from '../utils/lineup'
 import MatchSummaryCard from '../components/MatchSummaryCard'
 import SaveCelebration from '../components/SaveCelebration'
 import { ConfirmDialog, ErrorState } from '../components/common'
@@ -306,6 +307,12 @@ function RecordDetailPage() {
               ? '저장하지 못했어요. 다시 눌러 주세요'
               : '🎟️ 티켓 이미지로 저장'}
       </button>
+      <Link
+        className="record-detail-lineup-link"
+        to={`${ROUTES.lineup}${lineupSearch(fixtureToLineupMatch(fixture))}`}
+      >
+        📋 이 경기 라인업 보기
+      </Link>
       <div className="record-detail-actions">
         <button
           onClick={() => navigate(editPath, { replace: true })}

@@ -718,6 +718,18 @@
   font-size: 13px;
 }
 
+.next-match-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+a.next-match-link {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
 .next-match-alert[aria-pressed='true'] {
   border-color: #f5c518;
   background: #fff4c2;

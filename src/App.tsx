@@ -21,6 +21,7 @@ import {
   RecapPage,
   AccountPage,
   NewsPage,
+  LineupPage,
 } from './pages'
 import { ROUTES } from './constants/routes'
 import DevUiPage from './pages/DevUiPage'
@@ -98,6 +99,7 @@ function App() {
             <Route path={ROUTES.recap} element={<RecapPage />} />
             <Route path={ROUTES.account} element={<AccountPage />} />
             <Route path={ROUTES.news} element={<NewsPage />} />
+            <Route path={ROUTES.lineup} element={<LineupPage />} />
             {import.meta.env.DEV && (
               <Route path="/dev/ui" element={<DevUiPage />} />
             )}
