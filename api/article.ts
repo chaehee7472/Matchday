@@ -196,7 +196,7 @@ export async function GET(request: Request): Promise<Response> {
   if (pick) {
     const listResponse = await fetch(new URL(`/api/news?scope=${encodeURIComponent(pick)}`, request.url))
     const list = (await listResponse.json()) as { items?: Array<{ link: string; source: string }> }
-    const source = params.get('src')
+    const source = params.get('only') ?? params.get('src')
     const pool = (list.items ?? []).filter((item) => !source || item.link.includes(source))
     const chosen = pool[Number(params.get('n') ?? 0)]
     if (!chosen) return json({ error: 'pick-empty' })
