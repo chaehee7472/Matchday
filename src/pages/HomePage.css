@@ -19,7 +19,7 @@
     radial-gradient(circle at 12% 18%, #fff 0 2px, transparent 3px),
     radial-gradient(circle at 88% 30%, #fff 0 2px, transparent 3px),
     #ffffff;
-  box-shadow: 0 4px 0 #efe3c8;
+  box-shadow: 0 3px 0 #ecebe6;
 }
 
 .farm-card-head {
@@ -266,7 +266,7 @@
   border: 2px solid #e6e5e0;
   border-radius: 24px;
   background: #ffffff;
-  box-shadow: 0 4px 0 #efe3c8;
+  box-shadow: 0 3px 0 #ecebe6;
 }
 
 .feed-card-head h2 {
@@ -770,4 +770,113 @@ a.next-match-link {
 .home-page .next-match-live {
   color: #4a5680;
   font-size: 12px;
+}
+
+/*
+ * 첫 화면에 농장·모이통·다음 경기가 한눈에 들어오게 농장 카드를 가로로 줄여요.
+ * 병아리 동그라미는 그림 비율 그대로 작게(zoom) 보여 줘요.
+ */
+.home-page .farm-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: var(--space-4);
+  padding: 14px 16px 12px;
+  border-radius: 24px;
+}
+
+.home-page .farm-card-head {
+  grid-column: 1 / -1;
+}
+
+.home-page .farm-pen {
+  grid-column: 1;
+  grid-row: 2 / span 3;
+  margin: 18px 4px 10px;
+  zoom: 0.56;
+}
+
+.home-page .farm-card-stage {
+  grid-column: 2;
+  grid-row: 2;
+  align-self: end;
+  font-size: 22px;
+  line-height: 1.2;
+}
+
+.home-page .farm-card-message {
+  grid-column: 2;
+  grid-row: 3;
+  font-size: 13px;
+}
+
+.home-page .farm-card-next {
+  grid-column: 2;
+  grid-row: 4;
+  align-self: start;
+  justify-self: start;
+  margin-top: 8px;
+  padding: 3px 10px;
+  font-size: 12px;
+}
+
+.home-page .farm-steps {
+  grid-column: 1 / -1;
+  max-width: none;
+  margin-top: 6px;
+}
+
+.home-page .farm-steps::before {
+  top: 13px;
+}
+
+.home-page .farm-step {
+  font-size: 11px;
+}
+
+.home-page .farm-step-dot {
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+  font-size: 14px;
+}
+
+.home-page .farm-step-round {
+  display: none;
+}
+
+/* 모이통도 얇게 */
+.home-page .feed-card {
+  padding: 12px 16px 14px;
+  border-radius: 20px;
+}
+
+.home-page .feed-card-head h2 {
+  font-size: 14px;
+}
+
+.home-page .feed-card-numbers {
+  margin: 4px 0 8px;
+}
+
+.home-page .feed-card-numbers p strong {
+  font-size: 20px;
+}
+
+.home-page .feed-card-percent {
+  font-size: 22px;
+}
+
+.home-page .feed-grains {
+  gap: 3px;
+  padding: 7px 8px;
+  border-radius: 12px;
+}
+
+.home-page .feed-card-hint {
+  display: none;
+}
+
+.home-page .next-match {
+  margin-top: 0;
 }

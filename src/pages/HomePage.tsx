@@ -236,7 +236,7 @@ function HomePage() {
           <ul className="ticket-list">
             {recentRecords.map((record) => (
               <li key={record.id}>
-                <TicketCard record={record} />
+                <TicketCard compact record={record} />
               </li>
             ))}
           </ul>

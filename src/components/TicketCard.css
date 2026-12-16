@@ -343,3 +343,45 @@
   min-width: 0;
 }
 
+
+/* 홈의 작은 티켓: 리그명·팀·제목 띠만, 스텁은 라운드 숫자만 */
+.ticket-card--compact {
+  min-height: 0;
+}
+
+.ticket-card--compact .ticket-body {
+  padding: 11px 10px 10px 14px;
+}
+
+.ticket-card--compact .ticket-league {
+  font-size: 13px;
+}
+
+.ticket-card--compact .ticket-sub,
+.ticket-card--compact .ticket-info,
+.ticket-card--compact .ticket-barcode,
+.ticket-card--compact .ticket-stub-block + .ticket-stub-block,
+.ticket-card--compact .ticket-photo {
+  display: none;
+}
+
+.ticket-card--compact .ticket-matchup {
+  margin-top: 6px;
+  font-size: 13px;
+}
+
+.ticket-card--compact .ticket-band {
+  margin-top: 8px;
+  padding: 3px 10px;
+}
+
+.ticket-card--compact .ticket-stub {
+  --ticket-stub-width: 64px;
+
+  justify-content: center;
+  padding: 8px 6px 8px 10px;
+}
+
+.ticket-card--compact .ticket-stub-big {
+  font-size: 28px;
+}
