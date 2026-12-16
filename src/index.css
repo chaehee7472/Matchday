@@ -438,7 +438,8 @@ a {
   width: 100%;
   max-width: 960px;
   height: var(--bottom-nav-height);
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  /* 왼쪽 탭 3개, 가운데 기록하기, 오른쪽 탭 2개. 기록하기가 화면 정가운데 오도록 양쪽 폭을 맞춰요. */
+  grid-template-columns: repeat(3, minmax(0, 2fr)) 72px repeat(2, minmax(0, 3fr));
   margin: 0 auto;
 }
 

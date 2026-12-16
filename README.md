@@ -48,7 +48,7 @@
 | 🔒 영구 저장·백업 알림 | 브라우저에 "지우지 마세요" 요청(상태 표시), 마지막 백업 날짜와 홈 백업 안내(3일 미루기) |
 | 🎟️ 티켓 이미지 저장 | 기록 상세에서 1080px PNG 티켓으로 저장(휴대폰은 공유 시트) |
 | ☁️ 계정·기기 연동 | 이메일 회원가입·로그인(선택), 기록·사진·응원팀·선수 투표를 계정에 저장해 여러 기기에서 같은 기록 보기. 처음 로그인할 때 이 기기 기록을 합치거나 계정 기록만 쓰기 선택 |
-| 📰 현지 뉴스 | 리그별·팀별(응원팀 먼저) BBC·가디언·팀 전문 매체 RSS 기사 모아 보기, 팀 담당 기자 X 계정 모음(직접 더하기·빼기), "한글로 보기"(DeepL, 키는 서버에만) 또는 기사별 "번역해서 열기"(구글 번역 웹). 홈에 응원팀 기사 3개 |
+| 📰 현지 뉴스 | 하단 "뉴스" 탭. 리그별·팀별(응원팀 먼저) BBC·가디언·팀 전문 매체 RSS 기사 모아 보기, 팀 담당 기자 X 계정 모음(직접 더하기·빼기), "한글로 보기"(키 없으면 구글 번역, DeepL 키를 넣으면 DeepL. 키는 서버에만) 또는 기사별 "번역해서 열기"(구글 번역 웹). 홈에 응원팀 기사 3개 |
 
 ## 기술 스택
 
@@ -56,7 +56,7 @@
 - 저장: 기록은 `localStorage`(`matchday:data`), 사진은 축소 후 IndexedDB(`idb-keyval`)
 - 경기 데이터: [TheSportsDB](https://www.thesportsdb.com/) 무료 API(`eventsround`), 별도 서버·DB 없음
 - 배포: Vercel (`vercel.json`에서 `/api/` 밖의 모든 경로를 `index.html`로 연결)
-- 뉴스·번역 서버 함수: `api/news.ts`(정해 둔 RSS만 대신 읽어 15분 캐시), `api/translate.ts`(Vercel 환경변수 `DEEPL_API_KEY`가 있을 때만 번역). `npm run dev`에서도 같은 함수가 돌아요(`vite.config.ts`).
+- 뉴스·번역 서버 함수: `api/news.ts`(정해 둔 RSS만 대신 읽어 15분 캐시), `api/translate.ts`(Vercel 환경변수 `DEEPL_API_KEY`가 있으면 DeepL, 없으면 키 없는 구글 번역 웹 주소. 구글 쪽은 공식 API가 아니라 막히면 DeepL 키로 바꾸면 돼요). `npm run dev`에서도 같은 함수가 돌아요(`vite.config.ts`).
 - 계정·연동(선택): [Supabase](https://supabase.com/) 무료 플랜. 이메일 로그인, `records`·`user_kv` 표, 비공개 `photos` 보관함. 표와 권한은 `supabase/schema.sql`. 같은 기록은 나중에 고친 쪽이 이기고, 지운 기록은 지움 표시로 다른 기기에도 반영돼요. 예시 기록은 올리지 않아요.
 
 ## 실행

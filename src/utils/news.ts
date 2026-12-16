@@ -108,15 +108,25 @@ export function formatNewsTime(iso: string | null, now = Date.now()): string {
 // ---------------------------------------------------------------------------
 
 export type TranslateStatus = 'unknown' | 'enabled' | 'disabled'
+export type TranslateEngine = 'deepl' | 'google'
 
-let translateStatus: Promise<TranslateStatus> | null = null
+let translateStatus: Promise<{ status: TranslateStatus; engine: TranslateEngine }> | null = null
 
-/** 서버에 DeepL 키가 들어 있는지 물어봐요. (키 자체는 절대 오지 않아요) */
-export function checkTranslateEnabled(): Promise<TranslateStatus> {
+/** 번역을 쓸 수 있는지, 어떤 번역기인지 물어봐요. (키 자체는 절대 오지 않아요) */
+export function checkTranslateEnabled(): Promise<{
+  status: TranslateStatus
+  engine: TranslateEngine
+}> {
   translateStatus ??= fetch('/api/translate', { signal: AbortSignal.timeout(8000) })
     .then((response) => (response.ok ? response.json() : null))
-    .then((data: { enabled?: unknown } | null) => (data?.enabled === true ? 'enabled' : 'disabled'))
-    .catch(() => 'disabled' as const)
+    .then((data: { enabled?: unknown; engine?: unknown } | null) => ({
+      status: data?.enabled === true ? ('enabled' as const) : ('disabled' as const),
+      engine: data?.engine === 'deepl' ? ('deepl' as const) : ('google' as const),
+    }))
+    .catch(() => {
+      translateStatus = null
+      return { status: 'disabled' as const, engine: 'google' as const }
+    })
   return translateStatus
 }
 
@@ -173,7 +183,8 @@ export async function translateTexts(texts: string[]): Promise<Record<string, st
 }
 
 export function translateErrorMessage(reason: string): string {
-  if (reason === 'no-key') return '번역 키가 아직 없어요. 기사마다 "번역해서 열기"는 쓸 수 있어요.'
+  if (reason === 'no-key') return '지금은 번역에 연결할 수 없어요. 기사마다 "번역해서 열기"는 쓸 수 있어요.'
+  if (reason === 'busy') return '번역 요청이 많아 잠깐 막혔어요. 조금 뒤 다시 눌러 주세요.'
   if (reason === 'quota') return '이번 달 무료 번역량을 다 썼어요. 다음 달에 다시 채워져요.'
   if (reason === 'bad-key') return '번역 키가 맞지 않아요. Vercel의 DEEPL_API_KEY 값을 확인해 주세요.'
   return '번역하지 못했어요. 잠시 뒤 다시 눌러 주세요.'

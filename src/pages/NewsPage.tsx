@@ -25,6 +25,7 @@ import {
   translateTexts,
   type NewsPrefs,
   type NewsResult,
+  type TranslateEngine,
   type TranslateStatus,
 } from '../utils/news'
 import { useSettings } from '../utils/settings'
@@ -59,6 +60,7 @@ function NewsPage() {
   })
   const [reloadKey, setReloadKey] = useState(0)
   const [translateStatus, setTranslateStatus] = useState<TranslateStatus>('unknown')
+  const [translateEngine, setTranslateEngine] = useState<TranslateEngine>('google')
   const [translated, setTranslated] = useState(prefs.translated === true)
   const [translations, setTranslations] = useState<Record<string, string>>({})
   const [translateNotice, setTranslateNotice] = useState<string | null>(null)
@@ -104,8 +106,11 @@ function NewsPage() {
 
   useEffect(() => {
     let active = true
-    void checkTranslateEnabled().then((status) => {
-      if (active) setTranslateStatus(status)
+    void checkTranslateEnabled().then((result) => {
+      if (active) {
+        setTranslateStatus(result.status)
+        setTranslateEngine(result.engine)
+      }
     })
     return () => {
       active = false
@@ -441,7 +446,7 @@ function NewsPage() {
       {load.status === 'ready' && load.data.sources.length > 0 && (
         <p className="news-sources">
           출처: {[...new Set(load.data.sources.filter((source) => source.ok).map((s) => s.name))].join(' · ') || '없음'}
-          {wantsTranslation ? ' · 번역: DeepL' : ''}
+          {wantsTranslation ? ` · 번역: ${translateEngine === 'deepl' ? 'DeepL' : '구글 번역'}` : ''}
         </p>
       )}
     </section>

@@ -15,6 +15,7 @@ import { getRecordById } from '../utils/records'
 const logoRoutes = [
   ROUTES.home,
   ROUTES.records,
+  ROUTES.news,
   ROUTES.matches,
   ROUTES.venues,
   ROUTES.my,
