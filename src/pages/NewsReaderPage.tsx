@@ -215,7 +215,7 @@ function NewsReaderPage() {
           </button>
         )}
         <a className="news-reader-link" href={url} rel="noreferrer" target="_blank">
-          원문 사이트에서 보기 ↗
+          원문 보기 ↗
         </a>
         <a
           className="news-reader-link news-reader-link--translate"
