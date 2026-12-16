@@ -25,7 +25,8 @@ interface RawPlayer {
   strRender?: string | null
 }
 
-const CACHE_PREFIX = 'matchday:cache:players:v1:'
+// 경기 캐시(matchday:cache:)는 앱 시작 때 옛 키를 정리하니 따로 둬요.
+const CACHE_PREFIX = 'matchday:players:v1:'
 const TEAM_TTL = 7 * 24 * 60 * 60 * 1000
 const SEARCH_TTL = 30 * 24 * 60 * 60 * 1000
 const pending = new Map<string, Promise<PlayerCardData[]>>()
