@@ -1,8 +1,13 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 
-const url = import.meta.env.VITE_SUPABASE_URL as string | undefined
-const key = (import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY ??
-  import.meta.env.VITE_SUPABASE_ANON_KEY) as string | undefined
+const rawUrl = (import.meta.env.VITE_SUPABASE_URL as string | undefined)?.trim()
+const rawKey = ((import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY ??
+  import.meta.env.VITE_SUPABASE_ANON_KEY) as string | undefined)?.trim()
+
+// 주소와 키를 서로 바꿔 넣었거나 주소 끝에 /rest/v1/ 이 붙어 있어도 알아서 고쳐요.
+const swapped = Boolean(rawUrl && rawKey && !rawUrl.startsWith('http') && rawKey.startsWith('http'))
+const url = (swapped ? rawKey : rawUrl)?.replace(/\/rest\/v1\/?$/, '').replace(/\/+$/, '')
+const key = swapped ? rawUrl : rawKey
 
 /** Vercel(또는 .env.local)에 Supabase 주소·키가 들어 있으면 true */
 export const isAccountConfigured = Boolean(url?.trim() && key?.trim())
@@ -20,7 +25,7 @@ export function getSupabase(): Promise<SupabaseClient | null> {
   if (!isAccountConfigured) return Promise.resolve(null)
   clientPromise ??= import('@supabase/supabase-js')
     .then(({ createClient }) =>
-      createClient(url!.trim(), key!.trim(), {
+      createClient(url!, key!, {
         auth: {
           persistSession: true,
           autoRefreshToken: true,
