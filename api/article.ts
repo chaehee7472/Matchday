@@ -190,7 +190,7 @@ function json(body: unknown, status = 200, cacheSeconds = 0): Response {
 
 export async function GET(request: Request): Promise<Response> {
   const target = new URL(request.url).searchParams.get('url') ?? ''
-  if (!isAllowedArticleUrl(target)) return json({ error: 'not-allowed' })
+  if (!isAllowedArticleUrl(target)) return json({ error: 'not-allowed', target: target.slice(0, 200) })
   try {
     const response = await fetch(target, {
       headers: {
