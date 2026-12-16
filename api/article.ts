@@ -157,6 +157,12 @@ export function extractArticle(html: string, pageUrl: string) {
     if (ldParagraphs.length >= 3 && ldLength > htmlLength * 0.8) paragraphs = ldParagraphs
     else if (paragraphs.length < 3 && ldLength > htmlLength) paragraphs = ldParagraphs
   }
+  // 끝에 붙는 홍보 줄("Get the latest on…")처럼 문장으로 끝나지 않는 짧은 줄은 떼요.
+  while (paragraphs.length > 0) {
+    const last = paragraphs[paragraphs.length - 1]
+    if (last.startsWith('## ') || (last.length < 90 && !/[.!?”"')]$/.test(last))) paragraphs.pop()
+    else break
+  }
   // 같은 문단이 두 번 나오는 페이지가 있어 한 번만 남겨요.
   const seen = new Set<string>()
   paragraphs = paragraphs.filter((text) => (seen.has(text) ? false : (seen.add(text), true))).slice(0, 80)
@@ -184,7 +190,7 @@ function json(body: unknown, status = 200, cacheSeconds = 0): Response {
 
 export async function GET(request: Request): Promise<Response> {
   const target = new URL(request.url).searchParams.get('url') ?? ''
-  if (!isAllowedArticleUrl(target)) return json({ error: 'not-allowed' }, 400)
+  if (!isAllowedArticleUrl(target)) return json({ error: 'not-allowed' })
   try {
     const response = await fetch(target, {
       headers: {
@@ -196,14 +202,18 @@ export async function GET(request: Request): Promise<Response> {
       redirect: 'follow',
       signal: AbortSignal.timeout(9000),
     })
-    if (!response.ok) return json({ error: `http-${response.status}` }, 502)
-    if (!isAllowedArticleUrl(response.url || target)) return json({ error: 'not-allowed' }, 400)
+    if (!response.ok) return json({ error: `http-${response.status}` })
+    if (!isAllowedArticleUrl(response.url || target)) {
+      return json({ error: 'not-allowed', finalUrl: response.url })
+    }
     const html = await response.text()
     const article = extractArticle(html, response.url || target)
-    if (article.paragraphs.length === 0) return json({ error: 'no-body', ...article, paragraphs: [] }, 422)
+    if (article.paragraphs.length === 0) {
+      return json({ error: 'no-body', ...article, paragraphs: [], htmlLength: html.length })
+    }
     return json({ url: target, ...article }, 200, 3600)
   } catch (error) {
     console.warn('[article] 본문 가져오기 실패', target, error)
-    return json({ error: 'network' }, 502)
+    return json({ error: 'network', detail: String(error).slice(0, 120) })
   }
 }
