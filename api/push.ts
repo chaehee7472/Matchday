@@ -141,9 +141,13 @@ async function buildMessage(job: PushJob, now: number): Promise<Message | 'wait'
 
 export function GET(): Response {
   const publicKey = env('VAPID_PUBLIC_KEY')
-  if (!publicKey || !env('VAPID_PRIVATE_KEY')) return json({ error: 'not-configured' }, 503)
-  if (!supabaseConfig()) return json({ error: 'supabase-not-configured' }, 503)
-  return json({ publicKey })
+  // 설정이 덜 됐어도 200으로 무엇이 빠졌는지 알려 줘요(점검하기 쉽게).
+  const missing = [
+    ...(publicKey ? [] : ['VAPID_PUBLIC_KEY']),
+    ...(env('VAPID_PRIVATE_KEY') ? [] : ['VAPID_PRIVATE_KEY']),
+    ...(supabaseConfig() ? [] : ['VITE_SUPABASE_URL', 'VITE_SUPABASE_PUBLISHABLE_KEY']),
+  ]
+  return json(missing.length > 0 ? { publicKey: null, missing } : { publicKey, missing: [] })
 }
 
 export async function POST(request: Request): Promise<Response> {
