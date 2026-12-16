@@ -34,6 +34,32 @@ async function checkForUpdate() {
   }
 }
 
+/**
+ * 마이페이지 버튼용: 서비스 워커 저장본까지 비우고 새로 불러와요.
+ * 새 버전이 없으면 false를 돌려줘요.
+ */
+export async function forceAppUpdate(): Promise<boolean> {
+  const mine = currentBundle()
+  let latest: string | undefined
+  try {
+    const response = await fetch('/', { cache: 'no-store' })
+    latest = (await response.text()).match(/src="(\/assets\/[^"]+\.js)"/)?.[1]
+  } catch {
+    // 인터넷이 없으면 아래에서 그냥 새로 불러와요.
+  }
+  if (latest && mine && latest === mine) return false
+  try {
+    const registration = await navigator.serviceWorker?.getRegistration()
+    await registration?.update()
+    const keys = await caches.keys()
+    await Promise.all(keys.map((key) => caches.delete(key)))
+  } catch {
+    // 저장본을 못 지워도 새로 불러오기는 해요.
+  }
+  location.reload()
+  return true
+}
+
 export function watchForAppUpdates() {
   document.addEventListener('visibilitychange', () => void checkForUpdate())
   window.addEventListener('pageshow', () => void checkForUpdate())

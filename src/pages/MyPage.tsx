@@ -14,6 +14,8 @@ import { useSettings } from '../utils/settings'
 import { APP_INFO } from '../constants/app'
 import { ChickBallIcon } from '../components/icons/ChickBallIcon'
 import { useAccount } from '../utils/account'
+import { forceAppUpdate } from '../utils/appUpdate'
+import { useState } from 'react'
 
 function MyPage() {
   const { records } = useRecords()
@@ -24,6 +26,7 @@ function MyPage() {
   const badges = calculateBadges({ records, awards, favoriteTeam: settings.favoriteTeam })
   const earnedBadges = badges.filter((badge) => badge.earned).length
   const account = useAccount()
+  const [updateState, setUpdateState] = useState<'idle' | 'checking' | 'latest'>('idle')
 
   return (
     <section className="page my-page">
@@ -138,6 +141,23 @@ function MyPage() {
           GitHub ↗
         </a>
       </section>
+      <button
+        className="my-app-update"
+        disabled={updateState === 'checking'}
+        onClick={() => {
+          setUpdateState('checking')
+          void forceAppUpdate().then((updated) => {
+            if (!updated) setUpdateState('latest')
+          })
+        }}
+        type="button"
+      >
+        {updateState === 'checking'
+          ? '새 버전 확인 중…'
+          : updateState === 'latest'
+            ? '✓ 지금이 최신 버전이에요'
+            : '🔄 새 버전 받기 (새로고침)'}
+      </button>
       <p className="my-page-credits">
         {MATCH_DATA_ATTRIBUTION} · 단관·펍 정보: 언론 기사·가게 인스타그램 정리(2026년 12월)
         <br />
