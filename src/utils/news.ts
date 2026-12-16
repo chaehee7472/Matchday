@@ -155,8 +155,15 @@ export function getTranslationCache(): Record<string, string> {
 export async function translateTexts(texts: string[]): Promise<Record<string, string>> {
   const cache = loadTranslations()
   const missing = [...new Set(texts.filter((text) => text && !cache[text]))]
-  for (let start = 0; start < missing.length; start += 40) {
-    const batch = missing.slice(start, start + 40)
+  // 한 번에 40개, 9천 자 안쪽으로 나눠 보내요(기사 본문은 문단이 길어요).
+  const batches: string[][] = []
+  for (const text of missing) {
+    const last = batches[batches.length - 1]
+    const size = last ? last.reduce((sum, item) => sum + item.length, 0) : 0
+    if (!last || last.length >= 40 || size + text.length > 9000) batches.push([text])
+    else last.push(text)
+  }
+  for (const batch of batches) {
     const response = await fetch('/api/translate', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -238,4 +245,52 @@ export function parseXHandle(input: string): string | null {
   const fromUrl = /(?:x|twitter)\.com\/(?:#!\/)?@?([A-Za-z0-9_]{1,15})/i.exec(text)
   const handle = fromUrl ? fromUrl[1] : text.replace(/^@/, '')
   return /^[A-Za-z0-9_]{1,15}$/.test(handle) ? handle : null
+}
+
+// ---------------------------------------------------------------------------
+// 기사 본문 (앱 안 읽기)
+// ---------------------------------------------------------------------------
+
+export interface ArticleBody {
+  title: string
+  image: string | null
+  author: string | null
+  /** "## " 로 시작하면 소제목 */
+  paragraphs: string[]
+}
+
+export type ArticleError = 'blocked' | 'no-body' | 'not-allowed' | 'network'
+
+const ARTICLE_CACHE_PREFIX = 'matchday:news-article:'
+
+export async function fetchArticle(url: string): Promise<ArticleBody> {
+  const cached = readJson<ArticleBody | null>(sessionStorage, ARTICLE_CACHE_PREFIX + url, null)
+  if (cached) return cached
+  const response = await fetch(`/api/article?u=${encodeURIComponent(url)}`, {
+    signal: AbortSignal.timeout(15000),
+  })
+  const data = (await response.json().catch(() => null)) as
+    | (Partial<ArticleBody> & { error?: string })
+    | null
+  if (!response.ok || !data || data.error || !Array.isArray(data.paragraphs)) {
+    const reason = data?.error
+    throw new Error(
+      reason === 'blocked' || reason === 'no-body' || reason === 'not-allowed' ? reason : 'network',
+    )
+  }
+  const article: ArticleBody = {
+    title: typeof data.title === 'string' ? data.title : '',
+    image: typeof data.image === 'string' && data.image.startsWith('https://') ? data.image : null,
+    author: typeof data.author === 'string' ? data.author : null,
+    paragraphs: data.paragraphs.filter((text): text is string => typeof text === 'string'),
+  }
+  writeJson(sessionStorage, ARTICLE_CACHE_PREFIX + url, article)
+  return article
+}
+
+export function articleErrorMessage(reason: string): string {
+  if (reason === 'blocked') return '이 매체는 다른 곳에서 본문을 읽지 못하게 막아 두었어요. 요약만 보여 드릴게요.'
+  if (reason === 'no-body') return '이 기사는 본문을 찾지 못했어요(영상·라이브 기사일 수 있어요).'
+  if (reason === 'not-allowed') return '앱 안에서 읽을 수 없는 주소예요.'
+  return '본문을 불러오지 못했어요. 잠시 뒤 다시 시도해 주세요.'
 }

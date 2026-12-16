@@ -107,6 +107,12 @@ export const SCREENS = {
     path: '/lineup',
     headerTitle: '라인업',
   },
+  newsReader: {
+    id: 'SCR-18',
+    title: '기사 읽기',
+    path: '/news/read',
+    headerTitle: '기사 읽기',
+  },
   myPage: {
     id: 'SCR-11',
     title: '마이페이지',
@@ -137,6 +143,7 @@ export const ROUTES = {
   settings: SCREENS.settings.path,
   account: SCREENS.account.path,
   news: SCREENS.news.path,
+  newsReader: SCREENS.newsReader.path,
   lineup: SCREENS.lineup.path,
   notFound: SCREENS.notFound.path,
 } as const

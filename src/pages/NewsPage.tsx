@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react'
+import { Link } from 'react-router-dom'
+import { ROUTES } from '../constants/routes'
 import { EmptyState, ErrorState } from '../components/common'
 import {
   DEFAULT_JOURNALISTS,
   NEWS_LEAGUES,
   findLeagueOfTeam,
-  googleTranslateUrl,
   journalistKey,
   xProfileUrl,
   type Journalist,
@@ -226,7 +227,7 @@ function NewsPage() {
       <div className="news-intro">
         <p className="news-intro-title">📰 현지 뉴스</p>
         <p className="news-intro-text">
-          BBC·가디언과 팀 전문 매체 기사를 리그별·팀별로 모아 봐요. 기사를 누르면 원문이 열려요.
+          BBC·가디언과 팀 전문 매체 기사를 리그별·팀별로 모아 봐요. 기사를 누르면 앱 안에서 본문을 읽어요.
         </p>
       </div>
 
@@ -408,7 +409,11 @@ function NewsPage() {
               : item.summary
             return (
               <li className="news-card" key={item.link}>
-                <a className="news-card-main" href={item.link} rel="noreferrer" target="_blank">
+                <Link
+                  className="news-card-main"
+                  state={item}
+                  to={`${ROUTES.newsReader}?u=${encodeURIComponent(item.link)}`}
+                >
                   <span className="news-card-text">
                     <span className="news-card-title">{title}</span>
                     {summary && <span className="news-card-summary">{summary}</span>}
@@ -425,17 +430,17 @@ function NewsPage() {
                       src={item.image}
                     />
                   )}
-                </a>
+                </Link>
                 <div className="news-card-meta">
                   <span className="news-card-source">{item.source}</span>
                   {item.publishedAt && <span>{formatNewsTime(item.publishedAt)}</span>}
                   <a
                     className="news-card-translate"
-                    href={googleTranslateUrl(item.link)}
+                    href={item.link}
                     rel="noreferrer"
                     target="_blank"
                   >
-                    번역해서 열기 ↗
+                    원문 ↗
                   </a>
                 </div>
               </li>

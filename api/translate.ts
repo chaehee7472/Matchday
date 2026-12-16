@@ -34,8 +34,18 @@ export function deeplEndpoint(key: string): string {
     : 'https://api.deepl.com/v2/translate'
 }
 
-export function GET(): Response {
-  return json({ enabled: true, engine: getKey() ? 'deepl' : 'google' })
+export async function GET(request: Request): Promise<Response> {
+  const engine = getKey() ? 'deepl' : 'google'
+  // 점검용: /api/translate?check=1 이면 짧은 문장을 실제로 번역해 봐요.
+  if (new URL(request.url).searchParams.get('check') === '1' && engine === 'google') {
+    try {
+      const [sample] = await googleTranslate(['Why it matters'])
+      return json({ enabled: true, engine, sample })
+    } catch (error) {
+      return json({ enabled: true, engine, sample: null, problem: String(error).slice(0, 80) })
+    }
+  }
+  return json({ enabled: true, engine })
 }
 
 const GOOGLE_CHUNK_CHARS = 1500

@@ -72,6 +72,8 @@ html[data-theme='dark'] :is(
     .my-app-info,
     .news-journalists,
     .news-card,
+    .news-reader-body,
+    .news-reader-error,
     .news-skeleton-card,
     .home-news,
     .match-summary-card,

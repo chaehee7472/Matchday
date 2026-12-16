@@ -56,7 +56,7 @@ function NewsHeadlinesCard({ team }: { team?: string }) {
         <ul className="home-news-list">
           {top.map((item) => (
             <li key={item.link}>
-              <a href={item.link} rel="noreferrer" target="_blank">
+              <Link state={item} to={`${ROUTES.newsReader}?u=${encodeURIComponent(item.link)}`}>
                 <span className="home-news-title">
                   {(translated && getCachedTranslation(item.title)) || item.title}
                 </span>
@@ -64,7 +64,7 @@ function NewsHeadlinesCard({ team }: { team?: string }) {
                   {item.source}
                   {item.publishedAt ? ` · ${formatNewsTime(item.publishedAt)}` : ''}
                 </span>
-              </a>
+              </Link>
             </li>
           ))}
         </ul>

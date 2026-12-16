@@ -59,6 +59,9 @@ const NOISE = [
   /^(getty images|photograph:|image:|picture:|credit:)/i,
   /(newsletter|cookies?|privacy notice|terms and conditions|whatsapp community|google news|sign up to our)/i,
   /^(more on this story|watch:|listen:|read:|also read|related topics)/i,
+  /(comments? (section|will appear)|akismet|reduce spam)/i,
+  /^latest .{2,40} news, analysis/i,
+  /^ask about .{2,40}what do you want to know/i,
 ]
 
 function isNoise(text: string): boolean {
@@ -190,23 +193,8 @@ function json(body: unknown, status = 200, cacheSeconds = 0): Response {
 
 export async function GET(request: Request): Promise<Response> {
   const params = new URL(request.url).searchParams
-  const encoded = params.get('b')
-  // 점검용: 뉴스 목록에서 n번째 기사를 골라 본문을 꺼내 봐요. (?pick=team:토트넘&n=0&src=가디언)
-  const pick = params.get('pick')
-  if (pick) {
-    const listResponse = await fetch(new URL(`/api/news?scope=${encodeURIComponent(pick)}`, request.url))
-    const list = (await listResponse.json()) as { items?: Array<{ link: string; source: string }> }
-    const source = params.get('only') ?? params.get('src')
-    const pool = (list.items ?? []).filter((item) => !source || item.link.includes(source))
-    const chosen = pool[Number(params.get('n') ?? 0)]
-    if (!chosen) return json({ error: 'pick-empty' })
-    params.set('u', chosen.link)
-  }
-  const target =
-    params.get('u') ??
-    params.get('url') ??
-    (encoded ? Buffer.from(encoded, 'base64url').toString('utf8') : '')
-  if (!isAllowedArticleUrl(target)) return json({ error: 'not-allowed', target: target.slice(0, 200) })
+  const target = params.get('u') ?? params.get('url') ?? ''
+  if (!isAllowedArticleUrl(target)) return json({ error: 'not-allowed' })
   try {
     const response = await fetch(target, {
       headers: {
@@ -220,22 +208,20 @@ export async function GET(request: Request): Promise<Response> {
     })
     if (!response.ok) return json({ error: `http-${response.status}` })
     if (!isAllowedArticleUrl(response.url || target)) {
-      return json({ error: 'not-allowed', finalUrl: response.url })
+      return json({ error: 'not-allowed' })
     }
     const html = await response.text()
+    // football.london·리버풀 에코 등은 서버에서 읽으면 로봇 확인 화면(AWS WAF)을 줘요.
+    if (response.status === 202 || /awswaf|challenge-container|captcha/i.test(html.slice(0, 4000))) {
+      return json({ error: 'blocked' })
+    }
     const article = extractArticle(html, response.url || target)
     if (article.paragraphs.length === 0) {
-      return json({
-        error: 'no-body',
-        ...article,
-        paragraphs: [],
-        status: response.status,
-        sample: html.slice(0, 400),
-      })
+      return json({ error: 'no-body', ...article, paragraphs: [] })
     }
     return json({ url: target, ...article }, 200, 3600)
   } catch (error) {
     console.warn('[article] 본문 가져오기 실패', target, error)
-    return json({ error: 'network', detail: String(error).slice(0, 120) })
+    return json({ error: 'network' })
   }
 }
