@@ -197,7 +197,7 @@ export async function GET(request: Request): Promise<Response> {
     const listResponse = await fetch(new URL(`/api/news?scope=${encodeURIComponent(pick)}`, request.url))
     const list = (await listResponse.json()) as { items?: Array<{ link: string; source: string }> }
     const source = params.get('src')
-    const pool = (list.items ?? []).filter((item) => !source || item.source === source)
+    const pool = (list.items ?? []).filter((item) => !source || item.link.includes(source))
     const chosen = pool[Number(params.get('n') ?? 0)]
     if (!chosen) return json({ error: 'pick-empty' })
     params.set('u', chosen.link)
@@ -225,7 +225,13 @@ export async function GET(request: Request): Promise<Response> {
     const html = await response.text()
     const article = extractArticle(html, response.url || target)
     if (article.paragraphs.length === 0) {
-      return json({ error: 'no-body', ...article, paragraphs: [], htmlLength: html.length })
+      return json({
+        error: 'no-body',
+        ...article,
+        paragraphs: [],
+        status: response.status,
+        sample: html.slice(0, 400),
+      })
     }
     return json({ url: target, ...article }, 200, 3600)
   } catch (error) {
