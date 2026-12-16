@@ -76,8 +76,11 @@ function Layout() {
       const active = nav.querySelector<HTMLElement>('.tab-link--active')
       if (first) pill.classList.add('bottom-nav-pill--no-anim')
       if (active) {
-        pill.style.width = `${active.offsetWidth}px`
-        pill.style.transform = `translateX(${active.offsetLeft}px)`
+        // 탭 칸 폭이 달라도 알약 크기는 비슷하게 맞춰요.
+        const width = Math.min(active.offsetWidth, 68)
+        const left = active.offsetLeft + (active.offsetWidth - width) / 2
+        pill.style.width = `${width}px`
+        pill.style.transform = `translateX(${left}px)`
         pill.style.opacity = '1'
         pill.dataset.placed = '1'
       } else {
@@ -226,7 +229,7 @@ function Layout() {
 
                   return `${tabClass}${active ? ` ${tabClass}--active` : ''}`
                 }}
-                aria-label={isCenter ? label : undefined}
+                aria-label={label}
                 end={!isCenter}
                 to={to}
               >
