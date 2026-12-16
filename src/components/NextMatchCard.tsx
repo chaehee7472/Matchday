@@ -14,6 +14,15 @@ import {
 } from '../utils/matchAlert'
 import { fixtureToLineupMatch, lineupSearch } from '../utils/lineup'
 import { findNextMatch, getKickoffTimestamp } from '../utils/nextMatch'
+import {
+  disablePushAlerts,
+  enablePushAlerts,
+  isPushSupported,
+  loadPushPref,
+  PushError,
+  pushFailureMessage,
+  syncPushAlerts,
+} from '../utils/pushAlerts'
 import { isFavoriteTeam } from '../utils/settings'
 
 interface NextMatchCardProps {
@@ -43,6 +52,8 @@ function NextMatchCard({ team }: NextMatchCardProps) {
   const [now, setNow] = useState(() => Date.now())
   const [alertId, setAlertId] = useState(getAlertEventId)
   const [alertMessage, setAlertMessage] = useState('')
+  const [pushOn, setPushOn] = useState(() => loadPushPref().on)
+  const [busy, setBusy] = useState(false)
 
   useEffect(() => {
     let active = true
@@ -65,11 +76,17 @@ function NextMatchCard({ team }: NextMatchCardProps) {
 
   const fixture = state.status === 'done' ? state.fixture : null
   const kickoff = fixture ? getKickoffTimestamp(fixture) : 0
-  const alertOn = Boolean(fixture && alertId === fixture.eventId)
+  const localAlertOn = Boolean(fixture && alertId === fixture.eventId)
+  const alertOn = pushOn || localAlertOn
 
-  // 알림 예약: 앱(탭)이 열려 있는 동안 킥오프 30분 전에 알려 줘요.
+  // 앱을 닫아도 오는 알림이 켜져 있으면, 다음 경기가 바뀔 때 새 경기로 등록해요.
   useEffect(() => {
-    if (!fixture || !alertOn) return
+    if (fixture && pushOn) void syncPushAlerts(fixture, team)
+  }, [fixture, pushOn, team])
+
+  // 앱 안 알림(로그인 안 했거나 푸시를 못 쓸 때): 앱(탭)이 열려 있는 동안 킥오프 30분 전에 알려 줘요.
+  useEffect(() => {
+    if (!fixture || !localAlertOn || pushOn) return
     const alertAt = kickoff - ALERT_MINUTES_BEFORE * 60 * 1000
     const delay = alertAt - Date.now()
     if (delay < -ALERT_MINUTES_BEFORE * 60 * 1000) return
@@ -80,7 +97,7 @@ function NextMatchCard({ team }: NextMatchCardProps) {
       Math.max(0, Math.min(delay, 2_147_000_000)),
     )
     return () => window.clearTimeout(timer)
-  }, [alertOn, fixture, kickoff])
+  }, [localAlertOn, pushOn, fixture, kickoff])
 
   if (state.status === 'loading') {
     return (
@@ -118,21 +135,36 @@ function NextMatchCard({ team }: NextMatchCardProps) {
   const opponent = toKoreanTeamName(isHome ? fixture.awayTeam : fixture.homeTeam)
 
   async function toggleAlert() {
-    if (!fixture) return
+    if (!fixture || busy) return
     if (alertOn) {
       setAlertEventId(null)
       setAlertId(null)
+      setPushOn(false)
       setAlertMessage('알림을 껐어요.')
+      await disablePushAlerts()
       return
     }
-    const granted = await requestAlertPermission()
-    if (!granted) {
-      setAlertMessage('브라우저에서 알림이 막혀 있어요. 주소창 옆 설정에서 알림을 허용해 주세요.')
-      return
+    setBusy(true)
+    try {
+      await enablePushAlerts(fixture, team)
+      setPushOn(true)
+      setAlertMessage(
+        `앱을 닫아 둬도 라인업이 나오면, 그리고 킥오프 ${ALERT_MINUTES_BEFORE}분 전에 알려 드릴게요. 다음 경기도 저절로 켜져요.`,
+      )
+    } catch (error) {
+      const reason = error instanceof PushError ? error.reason : 'failed'
+      // 푸시를 못 쓰면 예전처럼 앱이 열려 있을 때만 알려 줘요.
+      if (reason !== 'denied' && reason !== 'ios-install') {
+        const granted = await requestAlertPermission()
+        if (granted) {
+          setAlertEventId(fixture.eventId)
+          setAlertId(fixture.eventId)
+        }
+      }
+      setAlertMessage(pushFailureMessage(reason))
+    } finally {
+      setBusy(false)
     }
-    setAlertEventId(fixture.eventId)
-    setAlertId(fixture.eventId)
-    setAlertMessage(`킥오프 ${ALERT_MINUTES_BEFORE}분 전에 알려 드릴게요. 매치데이가 열려 있어야 알림이 와요.`)
   }
 
   return (
@@ -163,14 +195,21 @@ function NextMatchCard({ team }: NextMatchCardProps) {
         <Link className="next-match-link" to={`${ROUTES.lineup}${lineupSearch(fixtureToLineupMatch(fixture))}`}>
           📋 라인업 보기
         </Link>
-        {isNotificationSupported() && !started && (
+        {(isNotificationSupported() || isPushSupported()) && !started && (
           <button
             aria-pressed={alertOn}
             className="next-match-alert"
+            disabled={busy}
             onClick={() => void toggleAlert()}
             type="button"
           >
-            {alertOn ? `🔔 킥오프 ${ALERT_MINUTES_BEFORE}분 전 알림 켜짐` : `🔕 킥오프 ${ALERT_MINUTES_BEFORE}분 전 알림 받기`}
+            {busy
+              ? '알림 등록 중…'
+              : pushOn
+                ? '🔔 라인업·킥오프 알림 켜짐'
+                : localAlertOn
+                  ? `🔔 킥오프 ${ALERT_MINUTES_BEFORE}분 전 알림 켜짐`
+                  : '🔕 라인업·킥오프 알림 받기'}
           </button>
         )}
       </div>
