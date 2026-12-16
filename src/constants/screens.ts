@@ -95,6 +95,12 @@ export const SCREENS = {
     path: '/account',
     headerTitle: '계정·기기 연동',
   },
+  news: {
+    id: 'SCR-17',
+    title: '현지 뉴스',
+    path: '/news',
+    headerTitle: '현지 뉴스',
+  },
   myPage: {
     id: 'SCR-11',
     title: '마이페이지',
@@ -124,5 +130,6 @@ export const ROUTES = {
   teamSettings: SCREENS.teamSettings.path,
   settings: SCREENS.settings.path,
   account: SCREENS.account.path,
+  news: SCREENS.news.path,
   notFound: SCREENS.notFound.path,
 } as const

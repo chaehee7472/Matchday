@@ -30,6 +30,8 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url)
   // 경기 API·외부 이미지는 앱이 따로 캐시하니 건드리지 않아요.
   if (url.origin !== self.location.origin) return
+  // 뉴스·번역 서버 함수는 늘 새로 받아요.
+  if (url.pathname.startsWith('/api/')) return
 
   // 화면 이동: 인터넷 먼저, 안 되면 저장해 둔 index.html
   if (request.mode === 'navigate') {

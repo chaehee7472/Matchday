@@ -71,6 +71,10 @@ function MyPage() {
           </span>
           <span aria-hidden="true">&gt;</span>
         </Link>
+        <Link className="my-page-menu-item" to={ROUTES.news}>
+          <span>📰 현지 뉴스 · 기자 X 모음</span>
+          <span aria-hidden="true">&gt;</span>
+        </Link>
         <Link className="my-page-menu-item" to={ROUTES.badges}>
           <span>🎖️ 배지 모음 · {earnedBadges}/{badges.length}</span>
           <span aria-hidden="true">&gt;</span>

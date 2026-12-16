@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import NextMatchCard from '../components/NextMatchCard'
+import NewsHeadlinesCard from '../components/NewsHeadlinesCard'
 import { getBackupReminder, snoozeBackupReminder } from '../utils/safekeeping'
 import { Link } from 'react-router-dom'
 import FarmChicken from '../components/FarmChicken'
@@ -203,6 +204,8 @@ function HomePage() {
       )}
 
       {favoriteTeam && <NextMatchCard team={favoriteTeam} />}
+
+      <NewsHeadlinesCard team={favoriteTeam} />
 
       <ul className="home-stats" aria-label="기록 요약">
         <li>
