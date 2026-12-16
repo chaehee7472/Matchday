@@ -13,7 +13,7 @@ function localApi(): Plugin {
       if (env.DEEPL_API_KEY) process.env.DEEPL_API_KEY = env.DEEPL_API_KEY
       server.middlewares.use(async (req, res, next) => {
         const url = new URL(req.url ?? '/', 'http://localhost')
-        const match = /^\/api\/(news|translate)\/?$/.exec(url.pathname)
+        const match = /^\/api\/(news|translate|article)\/?$/.exec(url.pathname)
         if (!match) return next()
         try {
           const mod = (await server.ssrLoadModule(`/api/${match[1]}.ts`)) as Record<
