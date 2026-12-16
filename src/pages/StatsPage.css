@@ -12,7 +12,7 @@
   min-width: 0;
   gap: var(--space-3);
   padding: var(--space-4);
-  border: 2px solid #e6e5e0;
+  border: 2px solid #ececec;
   border-radius: 22px;
   background: #ffffff;
 }

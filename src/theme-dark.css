@@ -45,7 +45,7 @@ html[data-theme='dark'] .tab-link:hover {
 }
 
 html[data-theme='dark'] .tab-link--active:hover {
-  color: #8fd16a;
+  color: #ffffff;
 }
 
 html[data-theme='dark'] .tab-link,
@@ -55,7 +55,7 @@ html[data-theme='dark'] .center-tab {
 
 html[data-theme='dark'] .tab-link--active,
 html[data-theme='dark'] .center-tab--active {
-  color: #8fd16a;
+  color: #ffffff;
 }
 
 /* 배경 위 글씨는 밝게 */
@@ -109,7 +109,7 @@ html[data-theme='dark'] :is(
   ) {
   --color-text: #2c2925;
   --color-text-muted: #67625c;
-  --color-border: #e6e5e0;
+  --color-border: #ececec;
 
   color: var(--color-text);
 }
@@ -132,7 +132,7 @@ html[data-theme='dark'] :is(
   ) {
   --color-text: #2c2925;
   --color-text-muted: #67625c;
-  --color-border: #e6e5e0;
+  --color-border: #ececec;
 }
 
 /* 배경 위 초록 링크는 조금 더 밝은 초록으로 */
