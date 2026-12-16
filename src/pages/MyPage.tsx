@@ -27,6 +27,14 @@ function MyPage() {
 
   return (
     <section className="page my-page">
+      <div className="profile-card">
+        <span className="profile-avatar" aria-hidden="true">
+          {stageInfo.emoji}
+        </span>
+        <p className="profile-name">
+          집관러 · {stageInfo.stage} 단계
+        </p>
+      </div>
       <section aria-labelledby="my-records-heading" className="my-records">
         <h2 className="my-records-heading" id="my-records-heading">
           내 기록
@@ -52,54 +60,63 @@ function MyPage() {
           />
         )}
       </section>
-      <div className="profile-card">
-        <span className="profile-avatar" aria-hidden="true">
-          {stageInfo.emoji}
-        </span>
-        <p className="profile-name">
-          집관러 · {stageInfo.stage} 단계
-        </p>
-      </div>
-      <InstallAppCard />
-      <nav className="my-page-menu" aria-label="마이페이지 메뉴">
-        <Link className="my-page-menu-item" to={ROUTES.account}>
-          <span>
-            ☁️ 계정·기기 연동
-            <span className={account.user ? 'my-account-chip my-account-chip--on' : 'my-account-chip'}>
-              {account.user ? '로그인됨' : account.ready ? '로그인 안 함' : '확인 중…'}
+      <section className="my-page-group" aria-labelledby="my-group-activity">
+        <h2 className="my-page-group-title" id="my-group-activity">내 활동</h2>
+        <nav className="my-page-menu">
+          <Link className="my-page-menu-item" to={ROUTES.awards}>
+            <span>🏅 내가 뽑은 이주의·이달의 선수</span>
+            <span aria-hidden="true">&gt;</span>
+          </Link>
+          <Link className="my-page-menu-item" to={ROUTES.stats}>
+            <span>📊 기록 통계 · 시즌 진행도</span>
+            <span aria-hidden="true">&gt;</span>
+          </Link>
+          <Link className="my-page-menu-item" to={ROUTES.badges}>
+            <span>🎖️ 배지 모음 · {earnedBadges}/{badges.length}</span>
+            <span aria-hidden="true">&gt;</span>
+          </Link>
+          <Link className="my-page-menu-item" to={ROUTES.recap}>
+            <span>📜 시즌 결산 카드</span>
+            <span aria-hidden="true">&gt;</span>
+          </Link>
+          <Link className="my-page-menu-item" to={ROUTES.news}>
+            <span>📰 현지 뉴스 · 기자 X 모음</span>
+            <span aria-hidden="true">&gt;</span>
+          </Link>
+        </nav>
+      </section>
+
+      <section className="my-page-group" aria-labelledby="my-group-settings">
+        <h2 className="my-page-group-title" id="my-group-settings">계정·설정</h2>
+        <nav className="my-page-menu">
+          <Link className="my-page-menu-item" to={ROUTES.account}>
+            <span>
+              ☁️ 계정·기기 연동
+              <span className={account.user ? 'my-account-chip my-account-chip--on' : 'my-account-chip'}>
+                {account.user ? '로그인됨' : account.ready ? '로그인 안 함' : '확인 중…'}
+              </span>
             </span>
-          </span>
-          <span aria-hidden="true">&gt;</span>
-        </Link>
-        <Link className="my-page-menu-item" to={ROUTES.news}>
-          <span>📰 현지 뉴스 · 기자 X 모음</span>
-          <span aria-hidden="true">&gt;</span>
-        </Link>
-        <Link className="my-page-menu-item" to={ROUTES.badges}>
-          <span>🎖️ 배지 모음 · {earnedBadges}/{badges.length}</span>
-          <span aria-hidden="true">&gt;</span>
-        </Link>
-        <Link className="my-page-menu-item" to={ROUTES.recap}>
-          <span>📜 시즌 결산 카드</span>
-          <span aria-hidden="true">&gt;</span>
-        </Link>
-        <Link className="my-page-menu-item" to={ROUTES.stats}>
-          <span>📊 기록 통계 · 시즌 진행도</span>
-          <span aria-hidden="true">&gt;</span>
-        </Link>
-        <Link className="my-page-menu-item" to={ROUTES.awards}>
-          <span>🏅 내가 뽑은 이주의·이달의 선수</span>
-          <span aria-hidden="true">&gt;</span>
-        </Link>
-        <Link className="my-page-menu-item" to={ROUTES.teamSettings}>
-          <span>⭐ 응원팀 설정</span>
-          <span aria-hidden="true">&gt;</span>
-        </Link>
-        <Link className="my-page-menu-item" to={ROUTES.settings}>
-          <span>⚙️ 설정·백업</span>
-          <span aria-hidden="true">&gt;</span>
-        </Link>
-      </nav>
+            <span aria-hidden="true">&gt;</span>
+          </Link>
+          <Link className="my-page-menu-item" to={ROUTES.teamSettings}>
+            <span>
+              ⭐ 응원팀
+              {settings.favoriteTeam && (
+                <span className="my-page-menu-value">{settings.favoriteTeam}</span>
+              )}
+            </span>
+            <span aria-hidden="true">&gt;</span>
+          </Link>
+          <Link className="my-page-menu-item" to={ROUTES.settings}>
+            <span>⚙️ 설정·백업</span>
+            <span aria-hidden="true">&gt;</span>
+          </Link>
+        </nav>
+        <InstallAppCard />
+      </section>
+
+      <section className="my-page-group" aria-labelledby="my-group-info">
+        <h2 className="my-page-group-title" id="my-group-info">앱 정보</h2>
       <section className="my-app-info" aria-label="앱 정보">
         <ChickBallIcon className="my-app-info-icon" size={44} />
         <div className="my-app-info-text">
@@ -128,6 +145,7 @@ function MyPage() {
           ? '기록과 사진은 이 기기와 내 계정에 함께 저장돼요.'
           : '기록과 사진은 이 기기 브라우저에만 저장돼요.'}
       </p>
+      </section>
     </section>
   )
 }

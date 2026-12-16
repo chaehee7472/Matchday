@@ -393,8 +393,34 @@ a {
   outline-offset: -2px;
 }
 
+/* 마이페이지 묶음: 얇은 구분선 + 작은 제목 */
+.my-page-group {
+  margin-top: var(--space-5);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
+}
+
+.my-page-group-title {
+  margin: 0 0 var(--space-2) 4px;
+  color: var(--color-text-muted);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+.my-page-group .install-card,
+.my-page-group .my-app-info {
+  margin-top: var(--space-3);
+}
+
+.my-page-menu-value {
+  margin-left: 8px;
+  color: var(--color-text-muted);
+  font-size: 13px;
+}
+
 .my-page-menu {
-  margin-top: var(--space-4);
+  margin-top: 0;
   overflow: hidden;
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
@@ -1069,4 +1095,8 @@ a {
 .my-page-menu-item .my-account-chip--on {
   background: #e3f1d8;
   color: #1f4a12;
+}
+
+.my-page .profile-card + .my-records {
+  margin-top: var(--space-5);
 }

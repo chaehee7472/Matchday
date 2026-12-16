@@ -18,7 +18,7 @@ import { ROUTES } from '../constants/routes'
 import { useRecords } from '../hooks/useRecords'
 import { sortRecordsLatestFirst } from '../utils/recordList'
 import { calculateEplProgress } from '../utils/records'
-import { isFavoriteTeam, useSettings } from '../utils/settings'
+import { useSettings } from '../utils/settings'
 import { getStorageUsage } from '../utils/backup'
 import './HomePage.css'
 
@@ -49,11 +49,6 @@ function HomePage() {
     }
   }, [records.length])
   const favoriteTeam = settings.favoriteTeam
-  const favoriteCount = records.filter(
-    (record) =>
-      isFavoriteTeam(record.homeTeam, favoriteTeam) ||
-      isFavoriteTeam(record.awayTeam, favoriteTeam),
-  ).length
   const progress = useMemo(() => calculateEplProgress(records), [records])
   const recordedRounds = new Set(progress.recordedRounds)
   const stageInfo = getFarmStageInfo(progress.rounds)
@@ -63,8 +58,6 @@ function HomePage() {
   )
   const recentRecords = sortRecordsLatestFirst(records).slice(0, 2)
   const seasonLabel = CURRENT_SEASON.replace(/^20(\d\d)-20(\d\d)$/, '$1/$2')
-  const homeCount = records.filter((record) => record.watchType === 'home')
-    .length
 
   return (
     <section className="page home-page">
@@ -187,46 +180,15 @@ function HomePage() {
         </p>
       </section>
 
-      {favoriteTeam ? (
-        <Link className="home-team" to={ROUTES.teamSettings}>
-          <span className="home-team-star" aria-hidden="true">⭐</span>
-          <span>
-            <b>{favoriteTeam}</b> 경기 {favoriteCount}개 기록
-          </span>
-          <span className="home-team-edit">변경</span>
-        </Link>
-      ) : (
-        <Link className="home-team home-team--empty" to={ROUTES.teamSettings}>
-          <span className="home-team-star" aria-hidden="true">💚</span>
-          <span>응원팀을 정하면 티켓에 ⭐가 붙어요</span>
-          <span className="home-team-edit">설정하기 →</span>
+      {!favoriteTeam && (
+        <Link className="home-team-hint" to={ROUTES.teamSettings}>
+          응원팀을 정하면 다음 경기 카운트다운이 여기에 떠요 →
         </Link>
       )}
 
       {favoriteTeam && <NextMatchCard team={favoriteTeam} />}
 
       <NewsHeadlinesCard team={favoriteTeam} />
-
-      <ul className="home-stats" aria-label="기록 요약">
-        <li>
-          <span aria-hidden="true">🎟️</span>
-          <strong>{records.length}</strong>
-          <small>전체 티켓</small>
-        </li>
-        <li>
-          <span aria-hidden="true">📺</span>
-          <strong>{homeCount}</strong>
-          <small>집관</small>
-        </li>
-        <li>
-          <span aria-hidden="true">🍻</span>
-          <strong>{records.length - homeCount}</strong>
-          <small>단관</small>
-        </li>
-      </ul>
-      <Link className="home-stats-more" to={ROUTES.stats}>
-        📊 달마다 본 경기·시즌 진행도 보기 →
-      </Link>
 
       <section className="home-awards" aria-label="내가 뽑은 선수">
         <Link className="home-award" to={ROUTES.awards}>
@@ -262,10 +224,6 @@ function HomePage() {
           </span>
         </Link>
       </section>
-
-      <Link className="home-cta" to={ROUTES.matches}>
-        <span aria-hidden="true">🐣</span> 모이 주기 · 경기 기록하기
-      </Link>
 
       <section className="home-recent" aria-labelledby="home-recent-title">
         <div className="home-section-head">

@@ -156,3 +156,47 @@
   font: inherit;
   font-size: 14px;
 }
+
+/* 캘린더 위 기록 요약(홈에서 옮겨 옴) */
+.records-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin: 0 0 var(--space-3);
+  padding: 0;
+  list-style: none;
+}
+
+.records-stats li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 6px;
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  background: var(--color-card);
+}
+
+.records-stats span {
+  font-size: 15px;
+}
+
+.records-stats strong {
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.records-stats small {
+  color: var(--color-text-muted);
+  font-size: 12px;
+}
+
+.records-stats-more {
+  display: block;
+  margin-top: var(--space-3);
+  color: var(--color-primary);
+  font-size: 13px;
+  text-align: right;
+  text-decoration: none;
+}

@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import Calendar from '../components/Calendar'
 import TicketCard from '../components/TicketCard'
 import { EmptyState } from '../components/common'
@@ -107,6 +107,7 @@ function RecordsPage() {
       (!dawnOnly || isDawnRecord(record)) &&
       matchesQuery(record, query.trim()),
   )
+  const homeCount = records.filter((record) => record.watchType === 'home').length
   const groupByMonth = sort === 'latest' || sort === 'oldest'
   const monthGroups = groupByMonth
     ? sort === 'latest'
@@ -158,7 +159,29 @@ function RecordsPage() {
       </div>
 
       {view === 'calendar' ? (
-        <Calendar records={records} />
+        <>
+          <ul className="records-stats" aria-label="기록 요약">
+            <li>
+              <span aria-hidden="true">🎟️</span>
+              <strong>{records.length}</strong>
+              <small>전체 티켓</small>
+            </li>
+            <li>
+              <span aria-hidden="true">📺</span>
+              <strong>{homeCount}</strong>
+              <small>집관</small>
+            </li>
+            <li>
+              <span aria-hidden="true">🍻</span>
+              <strong>{records.length - homeCount}</strong>
+              <small>단관</small>
+            </li>
+          </ul>
+          <Calendar records={records} />
+          <Link className="records-stats-more" to={ROUTES.stats}>
+            📊 달마다 본 경기·시즌 진행도 보기 →
+          </Link>
+        </>
       ) : records.length === 0 ? (
         <EmptyState
           action={{ label: '첫 기록 남기기', to: ROUTES.matches }}

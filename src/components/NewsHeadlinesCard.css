@@ -1,9 +1,10 @@
+/* 홈의 작은 뉴스 줄: 눈에 덜 띄게 얇은 목록으로 */
 .home-news {
   display: grid;
-  gap: var(--space-2);
-  padding: var(--space-3) var(--space-4);
+  gap: 2px;
+  padding: 10px 14px 6px;
   border: 1px solid var(--color-border);
-  border-radius: 18px;
+  border-radius: 14px;
   background: var(--color-card);
 }
 
@@ -18,17 +19,17 @@
   min-width: 0;
   margin: 0;
   overflow: hidden;
-  font-size: 16px;
-  font-weight: 500;
+  color: var(--color-text-muted);
+  font-size: 12px;
+  font-weight: 400;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .home-news-head a {
   flex: 0 0 auto;
-  color: var(--color-primary);
-  font-size: 13px;
-  font-weight: 500;
+  color: var(--color-text-muted);
+  font-size: 12px;
   text-decoration: none;
 }
 
@@ -44,26 +45,33 @@
 }
 
 .home-news-list a {
-  display: grid;
-  gap: 2px;
-  padding: 8px 0;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 7px 0;
   color: inherit;
   text-decoration: none;
 }
 
 .home-news-title {
-  display: -webkit-box;
+  min-width: 0;
+  flex: 1;
   overflow: hidden;
-  font-size: 14px;
-  line-height: 1.45;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  overflow-wrap: anywhere;
+  font-size: 13px;
+  line-height: 1.4;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-.home-news-meta,
+.home-news-meta {
+  flex: 0 0 auto;
+  color: var(--color-text-muted);
+  font-size: 11px;
+}
+
 .home-news-empty {
   margin: 0;
+  padding: 6px 0 4px;
   color: var(--color-text-muted);
   font-size: 12px;
 }

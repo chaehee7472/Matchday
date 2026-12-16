@@ -77,9 +77,8 @@ html[data-theme='dark'] :is(
     .badges-summary,
     .farm-card,
     .feed-card,
-    .home-stats li,
+    .records-stats li,
     .home-award,
-    .home-team--empty,
     .next-match,
     .install-card,
     .profile-card,
@@ -137,7 +136,7 @@ html[data-theme='dark'] :is(
 
 /* 배경 위 초록 링크는 조금 더 밝은 초록으로 */
 html[data-theme='dark'] :is(
-    .home-stats-more,
+    .records-stats-more,
     .home-section-head a,
     .my-records-more,
     .record-template-toggle,
