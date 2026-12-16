@@ -608,8 +608,31 @@
 }
 
 @media (max-width: 400px) {
-  .home-awards {
-    grid-template-columns: 1fr;
+  /* 폰에서도 두 칸 나란히, 작게 */
+  .home-award {
+    gap: 8px;
+    padding: 9px 10px;
+    border-width: 1px;
+    border-radius: 14px;
+  }
+
+  .home-award-icon,
+  .home-award > :first-child {
+    width: 32px;
+    height: 32px;
+    flex: 0 0 32px;
+    font-size: 16px;
+  }
+
+  .home-award-text small {
+    margin-bottom: 2px;
+    padding: 0 6px;
+    font-size: 10.5px;
+  }
+
+  .home-award-text b,
+  .home-award-text em {
+    font-size: 14px;
   }
 }
 
