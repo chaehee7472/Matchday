@@ -191,6 +191,17 @@ function json(body: unknown, status = 200, cacheSeconds = 0): Response {
 export async function GET(request: Request): Promise<Response> {
   const params = new URL(request.url).searchParams
   const encoded = params.get('b')
+  // 점검용: 뉴스 목록에서 n번째 기사를 골라 본문을 꺼내 봐요. (?pick=team:토트넘&n=0&src=가디언)
+  const pick = params.get('pick')
+  if (pick) {
+    const listResponse = await fetch(new URL(`/api/news?scope=${encodeURIComponent(pick)}`, request.url))
+    const list = (await listResponse.json()) as { items?: Array<{ link: string; source: string }> }
+    const source = params.get('src')
+    const pool = (list.items ?? []).filter((item) => !source || item.source === source)
+    const chosen = pool[Number(params.get('n') ?? 0)]
+    if (!chosen) return json({ error: 'pick-empty' })
+    params.set('u', chosen.link)
+  }
   const target =
     params.get('u') ??
     params.get('url') ??
