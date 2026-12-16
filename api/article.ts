@@ -1,5 +1,5 @@
 /**
- * 뉴스 기사 본문을 앱 안에서 읽을 수 있게 꺼내 주는 서버 함수예요 (주소: /api/article?url=...).
+ * 뉴스 기사 본문을 앱 안에서 읽을 수 있게 꺼내 주는 서버 함수예요 (주소: /api/article?u=기사주소).
  *
  * 아무 사이트나 대신 열어 주는 통로가 되지 않도록, 뉴스 탭에서 쓰는 매체 주소만 열어요.
  * 본문은 문단 글자만 꺼내요(광고·관련 기사·사진 설명은 뺌). 못 꺼내면 앱은 원문 링크를 보여 줘요.
@@ -189,7 +189,8 @@ function json(body: unknown, status = 200, cacheSeconds = 0): Response {
 }
 
 export async function GET(request: Request): Promise<Response> {
-  const target = new URL(request.url).searchParams.get('url') ?? ''
+  const params = new URL(request.url).searchParams
+  const target = params.get('u') ?? params.get('url') ?? ''
   if (!isAllowedArticleUrl(target)) return json({ error: 'not-allowed', target: target.slice(0, 200) })
   try {
     const response = await fetch(target, {
