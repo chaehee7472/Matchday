@@ -65,13 +65,13 @@
   padding: 12px 8px;
   border: 2px solid #ece4d3;
   border-radius: 18px;
-  background: #faf6ee;
+  background: #f7f7f4;
   text-align: center;
 }
 
 .badge-card.is-earned {
   border-color: #e7dcc4;
-  background: #fffaf0;
+  background: #ffffff;
 }
 
 .badges-page .badge-card p {

@@ -48,30 +48,30 @@ function TicketCard({ record }: TicketCardProps) {
       style={style}
       to={ROUTES.recordDetail.replace(':id', record.id)}
     >
-      <span className="ticket-stub" aria-hidden="true">
-        <span className="ticket-stub-competition">
-          {getCompetitionShortName(record.competition)}
-        </span>
-        {record.round !== undefined && (
-          <span className="ticket-stub-round">R{record.round}</span>
-        )}
-        <span className="ticket-stub-watch">
-          {record.watchType === 'home' ? '📺' : '🍻'}
-        </span>
-        {dawn && <span className="ticket-stub-dawn">🌙</span>}
-      </span>
-
       <span className="ticket-body">
         <span className="ticket-meta">
-          <span>
-            {getCompetitionName(record.competition)} ·{' '}
-            {formatRecordDateTime(record)}
+          <span className="ticket-competition">
+            {getCompetitionName(record.competition)}
           </span>
           {isDemoRecord(record) && <span className="ticket-demo-label">예시</span>}
           <span className="ticket-watch-label">
             {dawn && '새벽 '}
             {record.watchType === 'home' ? '집관' : '단관'}
           </span>
+        </span>
+
+        <span className="ticket-title-row">
+          <strong className="ticket-title">{record.title}</strong>
+          {coverId && (
+            <span className="ticket-photo" aria-hidden="true">
+              {coverUrl ? <img alt="" src={coverUrl} /> : <span />}
+              {record.photoIds.length > 1 && (
+                <span className="ticket-photo-count">
+                  {record.photoIds.length}
+                </span>
+              )}
+            </span>
+          )}
         </span>
 
         <span className="ticket-matchup">
@@ -94,8 +94,11 @@ function TicketCard({ record }: TicketCardProps) {
           </span>
         </span>
 
-        <span className="ticket-title-row">
-          <strong className="ticket-title">{record.title}</strong>
+        <span className="ticket-info">
+          <span className="ticket-info-item">
+            <span className="ticket-info-label">DATE</span>
+            {formatRecordDateTime(record)}
+          </span>
           <span className="ticket-rating" aria-hidden="true">
             {'★'.repeat(record.rating)}
             <span>{'★'.repeat(5 - record.rating)}</span>
@@ -114,16 +117,26 @@ function TicketCard({ record }: TicketCardProps) {
         )}
       </span>
 
-      {coverId && (
-        <span className="ticket-photo" aria-hidden="true">
-          {coverUrl ? <img alt="" src={coverUrl} /> : <span />}
-          {record.photoIds.length > 1 && (
-            <span className="ticket-photo-count">
-              {record.photoIds.length}
-            </span>
-          )}
+      <span className="ticket-stub" aria-hidden="true">
+        <span className="ticket-stub-competition">
+          {getCompetitionShortName(record.competition)}
         </span>
-      )}
+        {record.round !== undefined ? (
+          <span className="ticket-stub-round">
+            <span>ROUND</span>
+            {record.round}
+          </span>
+        ) : (
+          <span className="ticket-stub-round ticket-stub-round--cup">
+            <span>MATCH</span>
+            DAY
+          </span>
+        )}
+        <span className="ticket-stub-watch">
+          {record.watchType === 'home' ? '📺' : '🍻'}
+          {dawn && ' 🌙'}
+        </span>
+      </span>
     </Link>
   )
 }

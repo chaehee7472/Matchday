@@ -5,6 +5,7 @@ import App from './App'
 import { isStandalone } from './utils/pwa'
 import { requestPersistenceQuietly } from './utils/safekeeping'
 import { initTheme } from './utils/theme'
+import { watchForAppUpdates } from './utils/appUpdate'
 import './theme-dark.css'
 
 initTheme()
@@ -21,6 +22,8 @@ if (import.meta.env.PROD && 'serviceWorker' in navigator) {
       console.error('Service worker registration failed.', error)
     })
   })
+  // 홈 화면 앱으로 돌아올 때 새 버전이 있으면 새로 불러와요.
+  watchForAppUpdates()
 }
 
 // 기록이 있으면(또는 설치한 앱이면) 브라우저에 "지우지 마세요"를 조용히 요청해요.

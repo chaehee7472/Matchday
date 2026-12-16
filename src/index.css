@@ -13,16 +13,16 @@
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 
-  --color-background: #fff8e7;
-  --color-text: #3b2a1a;
-  --color-text-muted: #6b5e50;
+  --color-background: #f4f4f1;
+  --color-text: #2c2925;
+  --color-text-muted: #67625c;
   --color-primary: #3a7d22;
   --color-primary-strong: #36771e;
   --color-accent: #ffd66b;
   --color-calendar-saturday: #3b82f6;
   --color-calendar-sunday: #e5484d;
-  --color-card: #fffdf7;
-  --color-border: #e8dfce;
+  --color-card: #ffffff;
+  --color-border: #e6e5e0;
   --radius: 16px;
   --shadow: 0 4px 16px rgb(59 42 26 / 8%);
   --font-size-base: 16px;
@@ -435,7 +435,7 @@ a {
   padding: 5px;
   border: 1px solid rgb(59 42 26 / 9%);
   border-radius: 999px;
-  background: rgb(255 253 247 / 72%);
+  background: rgb(255 255 255 / 72%);
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 70%),
     0 8px 28px rgb(59 42 26 / 14%),
@@ -626,7 +626,7 @@ a {
 /* 흐림 효과를 못 쓰는 브라우저는 거의 불투명한 배경으로 */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .bottom-nav {
-    background: rgb(255 253 247 / 96%);
+    background: rgb(255 255 255 / 96%);
   }
 }
 
@@ -954,7 +954,7 @@ a {
   flex: 0 0 auto;
   padding: 6px 10px;
   border-radius: 999px;
-  background: #efe6d4;
+  background: #ecece8;
   color: var(--color-text);
   font-size: 12px;
   text-decoration: none;
@@ -1058,7 +1058,7 @@ a {
   margin-left: 8px;
   padding: 2px 8px;
   border-radius: 999px;
-  background: #efe6d4;
+  background: #ecece8;
   color: #6b5e50;
   font-size: 11px;
   letter-spacing: 0;

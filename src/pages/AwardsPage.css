@@ -115,7 +115,7 @@
   height: 36px;
   border: 0;
   border-radius: 50%;
-  background: #f1eadb;
+  background: #efefeb;
   color: #3b2a1a;
   cursor: pointer;
   font-size: 11px;
@@ -324,7 +324,7 @@
 
 .notebook-entries button:hover,
 .notebook-months button:hover {
-  background: #faf5ea;
+  background: #f7f7f4;
 }
 
 .notebook-trophies {

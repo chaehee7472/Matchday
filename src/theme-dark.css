@@ -107,9 +107,9 @@ html[data-theme='dark'] :is(
     dialog,
     [role='dialog']
   ) {
-  --color-text: #3b2a1a;
-  --color-text-muted: #6b5e50;
-  --color-border: #e8dfce;
+  --color-text: #2c2925;
+  --color-text-muted: #67625c;
+  --color-border: #e6e5e0;
 
   color: var(--color-text);
 }
@@ -130,9 +130,9 @@ html[data-theme='dark'] :is(
     .record-watch-option,
     .team-settings-option
   ) {
-  --color-text: #3b2a1a;
-  --color-text-muted: #6b5e50;
-  --color-border: #e8dfce;
+  --color-text: #2c2925;
+  --color-text-muted: #67625c;
+  --color-border: #e6e5e0;
 }
 
 /* 배경 위 초록 링크는 조금 더 밝은 초록으로 */

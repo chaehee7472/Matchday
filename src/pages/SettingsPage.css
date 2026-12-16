@@ -13,7 +13,7 @@
   padding: var(--space-4);
   border: 2px solid #e7dcc4;
   border-radius: 22px;
-  background: #fffaf0;
+  background: #ffffff;
 }
 
 .settings-card h2 {
@@ -43,7 +43,7 @@
   height: 10px;
   overflow: hidden;
   border-radius: 999px;
-  background: #efe6d4;
+  background: #ecece8;
 }
 
 .settings-meter-bar span {
@@ -97,7 +97,7 @@
   gap: 6px;
   padding: 4px;
   border-radius: 14px;
-  background: #efe6d4;
+  background: #ecece8;
 }
 
 .settings-theme-option {
@@ -118,7 +118,7 @@
 }
 
 .settings-theme-option[aria-checked='true'] {
-  background: #fffaf0;
+  background: #ffffff;
   color: #3b2a1a;
   box-shadow: 0 1px 4px rgb(59 42 26 / 15%);
 }

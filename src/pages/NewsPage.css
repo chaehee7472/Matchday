@@ -124,7 +124,7 @@
   padding: 0 10px;
   border: 0;
   border-radius: 10px;
-  background: #f1eadb;
+  background: #efefeb;
   color: var(--color-text);
   cursor: pointer;
   font-size: 13px;
@@ -394,7 +394,7 @@
   height: 76px;
   flex: 0 0 76px;
   border-radius: 12px;
-  background: #f1eadb;
+  background: #efefeb;
   object-fit: cover;
 }
 
@@ -450,7 +450,7 @@
   height: 12px;
   width: 70%;
   border-radius: 6px;
-  background: linear-gradient(90deg, #f1eadb 25%, #f8f2e4 50%, #f1eadb 75%);
+  background: linear-gradient(90deg, #efefeb 25%, #f7f7f4 50%, #efefeb 75%);
   background-size: 200% 100%;
   animation: news-shimmer 1.4s ease-in-out infinite;
 }
