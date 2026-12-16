@@ -259,7 +259,7 @@
 }
 
 .notebook-entries button {
-  grid-template-columns: 44px minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: 40px minmax(0, 1.5fr) minmax(0, 1fr);
 }
 
 .notebook-entries span,
@@ -267,6 +267,34 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.notebook-pick,
+.notebook-month-name {
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+  gap: 6px;
+}
+
+.notebook-month-name {
+  justify-self: end;
+}
+
+.notebook-pick > span,
+.notebook-month-name > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.notebook-form .player-picker {
+  --picker-accent: #ffe58a;
+  --picker-accent-strong: #e0b300;
+}
+
+.notebook-paper:has(.notebook-title + .notebook-form .notebook-line select) .player-picker {
+  --picker-accent: #bff0d9;
+  --picker-accent-strong: #3fb987;
 }
 
 .notebook-entries b,

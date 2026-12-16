@@ -124,6 +124,8 @@ function readAwardsRaw(): { weekly: Record<string, unknown>; monthly: Record<str
   try {
     const parsed = JSON.parse(localStorage.getItem(AWARDS_KEY) ?? '{}')
     return {
+      // 선수 사진 같은 다른 칸은 그대로 남겨요.
+      ...(parsed && typeof parsed === 'object' ? parsed : {}),
       weekly: parsed?.weekly && typeof parsed.weekly === 'object' ? parsed.weekly : {},
       monthly: parsed?.monthly && typeof parsed.monthly === 'object' ? parsed.monthly : {},
     }

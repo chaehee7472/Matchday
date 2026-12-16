@@ -6,6 +6,7 @@ import FarmChicken from '../components/FarmChicken'
 import FarmIcon from '../components/FarmIcons'
 import TicketCard from '../components/TicketCard'
 import { useAwards } from '../utils/awards'
+import { PlayerFace } from '../components/PlayerPicker'
 import {
   FARM_STAGES,
   getFarmStageInfo,
@@ -226,9 +227,13 @@ function HomePage() {
 
       <section className="home-awards" aria-label="내가 뽑은 선수">
         <Link className="home-award" to={ROUTES.awards}>
-          <span className="home-award-icon home-award-icon--week" aria-hidden="true">
-            🏅
-          </span>
+          {latestWeekly?.[1].player && awards.photos[latestWeekly[1].player] ? (
+            <PlayerFace name={latestWeekly[1].player} photo={awards.photos[latestWeekly[1].player]} size={40} />
+          ) : (
+            <span className="home-award-icon home-award-icon--week" aria-hidden="true">
+              🏅
+            </span>
+          )}
           <span className="home-award-text">
             <small>
               이주의 선수{latestWeekly ? ` · R${latestWeekly[0]}` : ''}
@@ -241,9 +246,13 @@ function HomePage() {
           </span>
         </Link>
         <Link className="home-award" to={ROUTES.awards}>
-          <span className="home-award-icon home-award-icon--month" aria-hidden="true">
-            🏆
-          </span>
+          {monthlyPick && awards.photos[monthlyPick] ? (
+            <PlayerFace name={monthlyPick} photo={awards.photos[monthlyPick]} size={40} />
+          ) : (
+            <span className="home-award-icon home-award-icon--month" aria-hidden="true">
+              🏆
+            </span>
+          )}
           <span className="home-award-text">
             <small>{Number(monthKey.slice(5))}월 이달의 선수</small>
             {monthlyPick ? <b>{monthlyPick}</b> : <em>+ 뽑기</em>}

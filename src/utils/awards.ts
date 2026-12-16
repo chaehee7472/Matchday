@@ -14,10 +14,12 @@ export interface Awards {
   weekly: Record<string, WeeklyAward>
   /** 'YYYY-MM' → 내가 뽑은 이달의 선수 */
   monthly: Record<string, string>
+  /** 선수 이름 → 얼굴 사진 주소(사진 카드에서 고른 선수만) */
+  photos: Record<string, string>
 }
 
 function emptyAwards(): Awards {
-  return { weekly: {}, monthly: {} }
+  return { weekly: {}, monthly: {}, photos: {} }
 }
 
 function isStringRecord(value: unknown): value is Record<string, string> {
@@ -47,6 +49,7 @@ export function loadAwards(): Awards {
     return {
       weekly,
       monthly: isStringRecord(parsed.monthly) ? parsed.monthly : {},
+      photos: isStringRecord(parsed.photos) ? parsed.photos : {},
     }
   } catch {
     return emptyAwards()
@@ -64,6 +67,10 @@ function saveAwards(awards: Awards): boolean {
   }
 }
 
+function rememberPhoto(awards: Awards, player: string | undefined, photo?: string) {
+  if (player && photo) awards.photos[player] = photo
+}
+
 export function useAwards() {
   const [awards, setAwards] = useState<Awards>(loadAwards)
 
@@ -77,7 +84,7 @@ export function useAwards() {
     }
   }, [])
 
-  const setWeekly = useCallback((round: number, award: WeeklyAward) => {
+  const setWeekly = useCallback((round: number, award: WeeklyAward, photo?: string) => {
     const current = loadAwards()
     const player = award.player?.trim()
     const manager = award.manager?.trim()
@@ -87,13 +94,15 @@ export function useAwards() {
         ...(player ? { player } : {}),
         ...(manager ? { manager } : {}),
       }
+    rememberPhoto(current, player, photo)
     return saveAwards(current)
   }, [])
 
-  const setMonthly = useCallback((month: string, player: string) => {
+  const setMonthly = useCallback((month: string, player: string, photo?: string) => {
     const current = loadAwards()
     if (!player.trim()) delete current.monthly[month]
     else current.monthly[month] = player.trim()
+    rememberPhoto(current, player.trim(), photo)
     return saveAwards(current)
   }, [])
 

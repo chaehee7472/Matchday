@@ -3,6 +3,11 @@ import { useRecords } from '../hooks/useRecords'
 import { CURRENT_SEASON } from '../constants/leagues'
 import { useAwards } from '../utils/awards'
 import PixelTrophies from '../components/PixelTrophies'
+import PlayerPicker, { PlayerFace } from '../components/PlayerPicker'
+import { EPL_TEAM_IDS } from '../constants/players'
+import { toKoreanTeamName } from '../constants/teams'
+import { useSettings } from '../utils/settings'
+import type { MatchRecord } from '../types'
 import './AwardsPage.css'
 
 const ROUNDS = Array.from({ length: 38 }, (_, index) => index + 1)
@@ -22,7 +27,28 @@ function formatMonth(month: string): string {
   return `${Number(month.slice(0, 4))}년 ${Number(month.slice(5, 7))}월`
 }
 
+/** 한글·영어 어느 쪽으로 적힌 팀이든 PL 팀 영어 이름으로 */
+function toEplTeam(name: string | undefined): string | undefined {
+  if (!name) return undefined
+  const korean = toKoreanTeamName(name)
+  return Object.keys(EPL_TEAM_IDS).find((team) => toKoreanTeamName(team) === korean)
+}
+
+function suggestTeams(favoriteTeam: string | undefined, records: MatchRecord[]) {
+  const list: { team: string; label: string }[] = []
+  const favorite = toEplTeam(favoriteTeam)
+  if (favorite) list.push({ team: favorite, label: '⭐' })
+  for (const record of records) {
+    for (const name of [record.homeTeam, record.awayTeam]) {
+      const team = toEplTeam(name)
+      if (team && !list.some((item) => item.team === team)) list.push({ team, label: '내 경기' })
+    }
+  }
+  return list
+}
+
 function AwardsPage() {
+  const { settings } = useSettings()
   const { records } = useRecords()
   const { awards, setWeekly, setMonthly } = useAwards()
   const [tab, setTab] = useState<'weekly' | 'monthly'>('weekly')
@@ -42,7 +68,18 @@ function AwardsPage() {
   const [player, setPlayer] = useState(weekly.player ?? '')
   const [manager, setManager] = useState(weekly.manager ?? '')
   const [monthlyPlayer, setMonthlyPlayer] = useState(awards.monthly[month] ?? '')
+  const [playerPhoto, setPlayerPhoto] = useState<string | undefined>()
+  const [monthlyPhoto, setMonthlyPhoto] = useState<string | undefined>()
   const [saved, setSaved] = useState<string | null>(null)
+  const eplRecords = records.filter((record) => record.competition === 'EPL')
+  const weeklyTeams = suggestTeams(
+    settings.favoriteTeam,
+    eplRecords.filter((record) => record.round === round),
+  )
+  const monthlyTeams = suggestTeams(
+    settings.favoriteTeam,
+    eplRecords.filter((record) => record.matchDate.startsWith(month)),
+  )
 
   const roundBests = records
     .filter(
@@ -56,6 +93,7 @@ function AwardsPage() {
   function changeRound(next: number) {
     setRound(next)
     setPlayer(awards.weekly[String(next)]?.player ?? '')
+    setPlayerPhoto(undefined)
     setManager(awards.weekly[String(next)]?.manager ?? '')
     setSaved(null)
   }
@@ -63,6 +101,7 @@ function AwardsPage() {
   function changeMonth(next: string) {
     setMonth(next)
     setMonthlyPlayer(awards.monthly[next] ?? '')
+    setMonthlyPhoto(undefined)
     setSaved(null)
   }
 
@@ -109,7 +148,7 @@ function AwardsPage() {
                 onSubmit={(event) => {
                   event.preventDefault()
                   setSaved(
-                    setWeekly(round, { player, manager })
+                    setWeekly(round, { player, manager }, playerPhoto)
                       ? `R${round} 적어 뒀어요 ✍️`
                       : '저장하지 못했어요',
                   )
@@ -150,11 +189,23 @@ function AwardsPage() {
                   <span>⚽ 선수</span>
                   <input
                     maxLength={PLAYER_LIMIT}
-                    onChange={(event) => setPlayer(event.currentTarget.value)}
-                    placeholder="여기에 적어 주세요"
+                    onChange={(event) => {
+                      setPlayer(event.currentTarget.value)
+                      setPlayerPhoto(undefined)
+                    }}
+                    placeholder="적거나 아래 얼굴을 눌러요"
                     value={player}
                   />
                 </label>
+                <PlayerPicker
+                  key="weekly"
+                  onPick={(name, photo) => {
+                    setPlayer(name.slice(0, PLAYER_LIMIT))
+                    setPlayerPhoto(photo)
+                  }}
+                  suggestedTeams={weeklyTeams}
+                  value={player}
+                />
                 {roundBests.length > 0 && (
                   <div className="notebook-suggest">
                     <small>R{round} 내 기록의 베스트 →</small>
@@ -200,7 +251,14 @@ function AwardsPage() {
                         type="button"
                       >
                         <b>R{key}</b>
-                        <span>⚽ {award.player ?? '-'}</span>
+                        <span className="notebook-pick">
+                          {award.player && awards.photos[award.player] ? (
+                            <PlayerFace name={award.player} photo={awards.photos[award.player]} size={24} />
+                          ) : (
+                            '⚽'
+                          )}
+                          <span>{award.player ?? '-'}</span>
+                        </span>
                         <span>📋 {award.manager ?? '-'}</span>
                       </button>
                     </li>
@@ -216,7 +274,7 @@ function AwardsPage() {
                 onSubmit={(event) => {
                   event.preventDefault()
                   setSaved(
-                    setMonthly(month, monthlyPlayer)
+                    setMonthly(month, monthlyPlayer, monthlyPhoto)
                       ? `${formatMonth(month)} 적어 뒀어요 ✍️`
                       : '저장하지 못했어요',
                   )
@@ -239,13 +297,23 @@ function AwardsPage() {
                   <span>🏆 선수</span>
                   <input
                     maxLength={PLAYER_LIMIT}
-                    onChange={(event) =>
+                    onChange={(event) => {
                       setMonthlyPlayer(event.currentTarget.value)
-                    }
-                    placeholder="여기에 적어 주세요"
+                      setMonthlyPhoto(undefined)
+                    }}
+                    placeholder="적거나 아래 얼굴을 눌러요"
                     value={monthlyPlayer}
                   />
                 </label>
+                <PlayerPicker
+                  key="monthly"
+                  onPick={(name, photo) => {
+                    setMonthlyPlayer(name.slice(0, PLAYER_LIMIT))
+                    setMonthlyPhoto(photo)
+                  }}
+                  suggestedTeams={monthlyTeams}
+                  value={monthlyPlayer}
+                />
                 <button className="notebook-save" type="submit">
                   ✍️ 적기
                 </button>
@@ -272,7 +340,14 @@ function AwardsPage() {
                             : 'notebook-month-name notebook-month-name--empty'
                         }
                       >
-                        {awards.monthly[item] ?? '아직'}
+                        {awards.monthly[item] && awards.photos[awards.monthly[item]] && (
+                          <PlayerFace
+                            name={awards.monthly[item]}
+                            photo={awards.photos[awards.monthly[item]]}
+                            size={24}
+                          />
+                        )}
+                        <span>{awards.monthly[item] ?? '아직'}</span>
                       </span>
                     </button>
                   </li>
