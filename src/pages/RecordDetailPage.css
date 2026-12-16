@@ -180,7 +180,7 @@
 .record-detail-toast {
   position: fixed;
   z-index: 4;
-  bottom: calc(var(--bottom-nav-height) + env(safe-area-inset-bottom) + 16px);
+  bottom: calc(var(--bottom-nav-height) + var(--bottom-nav-offset) + 12px);
   left: 50%;
   display: flex;
   min-height: 56px;

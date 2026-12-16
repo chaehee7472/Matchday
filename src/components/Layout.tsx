@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { ChickBallIcon } from './icons/ChickBallIcon'
 import {
   Link,
@@ -32,6 +32,8 @@ function Layout() {
   const recordMenuOpen =
     recordMenu.pathname === pathname && recordMenu.open
   const [routeToast, setRouteToast] = useState<string | null>(null)
+  const navRef = useRef<HTMLDivElement>(null)
+  const pillRef = useRef<HTMLSpanElement>(null)
   const recordId = matchPath(
     { path: ROUTES.recordDetail, end: true },
     pathname,
@@ -61,6 +63,41 @@ function Layout() {
     pathname === ROUTES.newRecord ||
     pathname === ROUTES.manualMatch ||
     Boolean(matchPath({ path: ROUTES.recordEdit, end: true }, pathname))
+
+  // 선택된 탭 뒤 둥근 알약을 그 탭 자리로 옮겨요. 처음 그릴 때만 애니메이션 없이 바로 놓아요.
+  useLayoutEffect(() => {
+    const nav = navRef.current
+    const pill = pillRef.current
+    if (!nav || !pill) return
+    let first = !pill.dataset.placed
+
+    function place() {
+      if (!nav || !pill) return
+      const active = nav.querySelector<HTMLElement>('.tab-link--active')
+      if (first) pill.classList.add('bottom-nav-pill--no-anim')
+      if (active) {
+        pill.style.width = `${active.offsetWidth}px`
+        pill.style.transform = `translateX(${active.offsetLeft}px)`
+        pill.style.opacity = '1'
+        pill.dataset.placed = '1'
+      } else {
+        pill.style.opacity = '0'
+      }
+      if (first) {
+        void pill.offsetWidth
+        pill.classList.remove('bottom-nav-pill--no-anim')
+        first = !active
+      }
+    }
+
+    place()
+    function handleResize() {
+      first = true
+      place()
+    }
+    window.addEventListener('resize', handleResize)
+    return () => window.removeEventListener('resize', handleResize)
+  }, [pathname, hideBottomNav])
 
   useEffect(() => {
     document.title = `${currentScreenInfo.title} | 매치데이`
@@ -173,7 +210,12 @@ function Layout() {
       )}
       {!hideBottomNav && (
         <nav className="bottom-nav" aria-label="주요 메뉴">
-          <div className="bottom-nav-inner">
+          <div className="bottom-nav-inner" ref={navRef}>
+            <span
+              aria-hidden="true"
+              className="bottom-nav-pill"
+              ref={pillRef}
+            />
             {navItems.map(({ to, label, Icon, isCenter }) => (
               <NavLink
                 key={to}
@@ -184,6 +226,7 @@ function Layout() {
 
                   return `${tabClass}${active ? ` ${tabClass}--active` : ''}`
                 }}
+                aria-label={isCenter ? label : undefined}
                 end={!isCenter}
                 to={to}
               >

@@ -29,8 +29,23 @@ html[data-theme='dark'] .record-header-menu {
 }
 
 html[data-theme='dark'] .bottom-nav {
-  border-top-color: #22305e;
-  background: #18224a;
+  border-color: rgb(255 255 255 / 10%);
+  background: rgb(24 34 74 / 70%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 8%),
+    0 8px 28px rgb(0 0 0 / 40%);
+}
+
+html[data-theme='dark'] .bottom-nav-pill {
+  background: rgb(255 255 255 / 11%);
+}
+
+html[data-theme='dark'] .tab-link:hover {
+  color: #e6eaf8;
+}
+
+html[data-theme='dark'] .tab-link--active:hover {
+  color: #8fd16a;
 }
 
 html[data-theme='dark'] .tab-link,

@@ -59,7 +59,7 @@
 
 .team-settings-actions {
   position: sticky;
-  bottom: calc(var(--bottom-nav-height) + 12px);
+  bottom: calc(var(--bottom-nav-height) + var(--bottom-nav-offset) + 12px);
 }
 
 .team-settings-save {
