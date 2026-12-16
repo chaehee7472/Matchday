@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { ROUTES } from '../constants/routes'
 import { toKoreanTeamName } from '../constants/teams'
 import type { Fixture } from '../types'
 import { formatKstDateTime } from '../utils/date'
@@ -10,6 +12,7 @@ import {
   setAlertEventId,
   showMatchNotification,
 } from '../utils/matchAlert'
+import { fixtureToLineupMatch, lineupSearch } from '../utils/lineup'
 import { findNextMatch, getKickoffTimestamp } from '../utils/nextMatch'
 import { isFavoriteTeam } from '../utils/settings'
 
@@ -156,16 +159,21 @@ function NextMatchCard({ team }: NextMatchCardProps) {
           <li><span>{pad(left.seconds)}</span><small>초</small></li>
         </ol>
       )}
-      {isNotificationSupported() && !started && (
-        <button
-          aria-pressed={alertOn}
-          className="next-match-alert"
-          onClick={() => void toggleAlert()}
-          type="button"
-        >
-          {alertOn ? `🔔 킥오프 ${ALERT_MINUTES_BEFORE}분 전 알림 켜짐` : `🔕 킥오프 ${ALERT_MINUTES_BEFORE}분 전 알림 받기`}
-        </button>
-      )}
+      <div className="next-match-actions">
+        <Link className="next-match-link" to={`${ROUTES.lineup}${lineupSearch(fixtureToLineupMatch(fixture))}`}>
+          📋 라인업 보기
+        </Link>
+        {isNotificationSupported() && !started && (
+          <button
+            aria-pressed={alertOn}
+            className="next-match-alert"
+            onClick={() => void toggleAlert()}
+            type="button"
+          >
+            {alertOn ? `🔔 킥오프 ${ALERT_MINUTES_BEFORE}분 전 알림 켜짐` : `🔕 킥오프 ${ALERT_MINUTES_BEFORE}분 전 알림 받기`}
+          </button>
+        )}
+      </div>
       {alertMessage && (
         <p className="next-match-note" role="status">
           {alertMessage}
