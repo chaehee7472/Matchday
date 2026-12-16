@@ -1,5 +1,5 @@
 // 매치데이 서비스 워커: 한 번 열었던 화면은 인터넷이 없어도 다시 열려요.
-const CACHE = 'matchday-v3'
+const CACHE = 'matchday-v4'
 const PRECACHE = [
   '/',
   '/index.html',
@@ -33,10 +33,12 @@ self.addEventListener('fetch', (event) => {
   // 뉴스·번역 서버 함수는 늘 새로 받아요.
   if (url.pathname.startsWith('/api/')) return
 
-  // 화면 이동: 인터넷 먼저, 안 되면 저장해 둔 index.html
-  if (request.mode === 'navigate') {
+  // 화면 이동·첫 화면 HTML: 늘 인터넷에서 새로(브라우저 캐시도 건너뜀), 안 되면 저장해 둔 index.html
+  const isPage =
+    request.mode === 'navigate' || url.pathname === '/' || url.pathname === '/index.html'
+  if (isPage) {
     event.respondWith(
-      fetch(request)
+      fetch(request.mode === 'navigate' ? request.url : request, { cache: 'no-store' })
         .then((response) => {
           const copy = response.clone()
           caches.open(CACHE).then((cache) => cache.put('/index.html', copy))

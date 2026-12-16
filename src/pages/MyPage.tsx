@@ -26,7 +26,7 @@ function MyPage() {
   const badges = calculateBadges({ records, awards, favoriteTeam: settings.favoriteTeam })
   const earnedBadges = badges.filter((badge) => badge.earned).length
   const account = useAccount()
-  const [updateState, setUpdateState] = useState<'idle' | 'checking' | 'latest'>('idle')
+  const [updating, setUpdating] = useState(false)
 
   return (
     <section className="page my-page">
@@ -143,20 +143,14 @@ function MyPage() {
       </section>
       <button
         className="my-app-update"
-        disabled={updateState === 'checking'}
+        disabled={updating}
         onClick={() => {
-          setUpdateState('checking')
-          void forceAppUpdate().then((updated) => {
-            if (!updated) setUpdateState('latest')
-          })
+          setUpdating(true)
+          void forceAppUpdate()
         }}
         type="button"
       >
-        {updateState === 'checking'
-          ? '새 버전 확인 중…'
-          : updateState === 'latest'
-            ? '✓ 지금이 최신 버전이에요'
-            : '🔄 새 버전 받기 (새로고침)'}
+        {updating ? '새 버전 받는 중…' : '🔄 새 버전 받기 (새로고침)'}
       </button>
       <p className="my-page-credits">
         {MATCH_DATA_ATTRIBUTION} · 단관·펍 정보: 언론 기사·가게 인스타그램 정리(2026년 12월)

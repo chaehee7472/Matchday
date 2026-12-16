@@ -22,7 +22,7 @@ async function checkForUpdate() {
   const mine = currentBundle()
   if (!mine) return
   try {
-    const response = await fetch('/', { cache: 'no-store' })
+    const response = await fetch(`/?check=${Date.now()}`, { cache: 'no-store' })
     if (!response.ok) return
     const html = await response.text()
     const latest = html.match(/src="(\/assets\/[^"]+\.js)"/)?.[1]
@@ -35,29 +35,26 @@ async function checkForUpdate() {
 }
 
 /**
- * 마이페이지 버튼용: 서비스 워커 저장본까지 비우고 새로 불러와요.
- * 새 버전이 없으면 false를 돌려줘요.
+ * 마이페이지 버튼용: 서비스 워커를 새로 받고 저장본을 모두 비운 뒤 무조건 새로 불러와요.
+ * (새 버전이 없어도 다시 불러오기만 하니 손해 볼 건 없어요.)
  */
-export async function forceAppUpdate(): Promise<boolean> {
-  const mine = currentBundle()
-  let latest: string | undefined
-  try {
-    const response = await fetch('/', { cache: 'no-store' })
-    latest = (await response.text()).match(/src="(\/assets\/[^"]+\.js)"/)?.[1]
-  } catch {
-    // 인터넷이 없으면 아래에서 그냥 새로 불러와요.
-  }
-  if (latest && mine && latest === mine) return false
+export async function forceAppUpdate(): Promise<void> {
   try {
     const registration = await navigator.serviceWorker?.getRegistration()
     await registration?.update()
+  } catch {
+    // 서비스 워커를 못 받아도 계속해요.
+  }
+  try {
     const keys = await caches.keys()
     await Promise.all(keys.map((key) => caches.delete(key)))
   } catch {
     // 저장본을 못 지워도 새로 불러오기는 해요.
   }
-  location.reload()
-  return true
+  // 주소에 시간을 붙여 어떤 저장본도 거치지 않게 해요.
+  const url = new URL(location.href)
+  url.searchParams.set('v', String(Date.now()))
+  location.replace(url.toString())
 }
 
 export function watchForAppUpdates() {
