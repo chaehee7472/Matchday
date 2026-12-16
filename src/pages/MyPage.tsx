@@ -66,7 +66,7 @@ function MyPage() {
           <span>
             ☁️ 계정·기기 연동
             <span className={account.user ? 'my-account-chip my-account-chip--on' : 'my-account-chip'}>
-              {account.user ? '로그인됨' : '로그인 안 함'}
+              {account.user ? '로그인됨' : account.ready ? '로그인 안 함' : '확인 중…'}
             </span>
           </span>
           <span aria-hidden="true">&gt;</span>
