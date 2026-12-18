@@ -1,6 +1,9 @@
 /* 홈의 작은 뉴스 줄: 눈에 덜 띄게 얇은 목록으로 */
 .home-news {
   display: grid;
+  /* 긴 제목이 칸을 넓혀 홈 전체가 옆으로 밀리지 않게 한 칸을 화면 폭에 고정 */
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
   gap: 2px;
   padding: 10px 14px 6px;
   border: 1px solid var(--color-border);
@@ -35,6 +38,8 @@
 
 .home-news-list {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -46,6 +51,7 @@
 
 .home-news-list a {
   display: flex;
+  min-width: 0;
   align-items: baseline;
   gap: 8px;
   padding: 7px 0;
