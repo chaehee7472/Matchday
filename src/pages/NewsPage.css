@@ -132,8 +132,8 @@
 }
 
 .news-journalist-list {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 6px;
   margin: 0;
   padding: 0;
@@ -149,13 +149,54 @@
 
 .news-journalist {
   display: grid;
+  width: 100%;
   min-width: 0;
   max-width: 100%;
+  animation: news-journalist-in 0.22s ease-out;
   padding: 6px 12px;
   border-radius: 12px;
   background: #16181c;
   color: #fff;
   text-decoration: none;
+}
+
+@keyframes news-journalist-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+.news-journalist-more {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 36px;
+  border: 0;
+  border-radius: 12px;
+  background: #efefeb;
+  color: var(--color-text);
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.news-journalist-more-arrow {
+  transition: transform 0.2s ease;
+}
+
+.news-journalist-more[aria-expanded='true'] .news-journalist-more-arrow {
+  transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .news-journalist,
+  .news-journalist-more-arrow {
+    animation: none;
+    transition: none;
+  }
 }
 
 .news-journalist-name {

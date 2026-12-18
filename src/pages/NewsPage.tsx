@@ -6,7 +6,9 @@ import {
   DEFAULT_JOURNALISTS,
   NEWS_LEAGUES,
   findLeagueOfTeam,
+  JOURNALISTS_PREVIEW_COUNT,
   journalistKey,
+  TOP_JOURNALIST_HANDLES,
   xProfileUrl,
   type Journalist,
   type NewsLeagueId,
@@ -66,6 +68,7 @@ function NewsPage() {
   const [translations, setTranslations] = useState<Record<string, string>>({})
   const [translateNotice, setTranslateNotice] = useState<string | null>(null)
   const [editingJournalists, setEditingJournalists] = useState(false)
+  const [journalistsExpanded, setJournalistsExpanded] = useState(false)
 
   const updatePrefs = useCallback((change: (current: NewsPrefs) => NewsPrefs) => {
     setPrefs((current) => {
@@ -84,6 +87,7 @@ function NewsPage() {
     if (sameScope(next, scope)) return
     setScope(next)
     setEditingJournalists(false)
+    setJournalistsExpanded(false)
     const cached = getCachedNews(next)
     setLoad(cached ? { status: 'ready', data: cached } : { status: 'loading' })
     updatePrefs((current) => ({ ...current, lastScope: next }))
@@ -187,6 +191,26 @@ function NewsPage() {
       .map((journalist) => ({ ...journalist, custom: false })),
     ...(prefs.customJournalists[key] ?? []).map((journalist) => ({ ...journalist, custom: true })),
   ]
+    // 같은 계정이 기본·내가 추가에 둘 다 있으면 하나만
+    .filter(
+      (journalist, index, list) =>
+        list.findIndex((item) => item.handle.toLowerCase() === journalist.handle.toLowerCase()) ===
+        index,
+    )
+    .map((journalist, index) => ({ journalist, index }))
+    .sort((a, b) => {
+      const rank = (handle: string) => {
+        const found = TOP_JOURNALIST_HANDLES.indexOf(handle.toLowerCase())
+        return found === -1 ? TOP_JOURNALIST_HANDLES.length : found
+      }
+      return rank(a.journalist.handle) - rank(b.journalist.handle) || a.index - b.index
+    })
+    .map(({ journalist }) => journalist)
+  const showAllJournalists = journalistsExpanded || editingJournalists
+  const visibleJournalists = showAllJournalists
+    ? journalists
+    : journalists.slice(0, JOURNALISTS_PREVIEW_COUNT)
+  const hiddenJournalistCount = journalists.length - JOURNALISTS_PREVIEW_COUNT
 
   const removeJournalist = (journalist: Journalist & { custom: boolean }) => {
     updatePrefs((current) =>
@@ -297,8 +321,8 @@ function NewsPage() {
           </button>
         </div>
         {journalists.length > 0 ? (
-          <ul className="news-journalist-list">
-            {journalists.map((journalist) => (
+          <ul className="news-journalist-list" id="news-journalist-list">
+            {visibleJournalists.map((journalist) => (
               <li key={`${journalist.handle}-${journalist.custom}`}>
                 <a
                   className="news-journalist"
@@ -309,7 +333,7 @@ function NewsPage() {
                   <span className="news-journalist-name">{journalist.name}</span>
                   <span className="news-journalist-note">
                     @{journalist.handle}
-                    {journalist.note ? ` · ${journalist.note}` : ''}
+                    {journalist.note && journalist.note !== '내가 추가' ? ` · ${journalist.note}` : ''}
                   </span>
                 </a>
                 {editingJournalists && (
@@ -329,6 +353,31 @@ function NewsPage() {
           <p className="news-muted">
             아직 모아 둔 기자가 없어요. 편집을 눌러 자주 보는 기자를 더해 보세요.
           </p>
+        )}
+        {!editingJournalists && hiddenJournalistCount > 0 && (
+          <button
+            aria-controls="news-journalist-list"
+            aria-expanded={journalistsExpanded}
+            className="news-journalist-more"
+            onClick={() => setJournalistsExpanded((value) => !value)}
+            type="button"
+          >
+            {journalistsExpanded ? '접기' : `더보기 · ${hiddenJournalistCount}명`}
+            <svg
+              aria-hidden="true"
+              className="news-journalist-more-arrow"
+              fill="none"
+              height="14"
+              stroke="currentColor"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth="2"
+              viewBox="0 0 24 24"
+              width="14"
+            >
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </button>
         )}
         {editingJournalists && (
           <JournalistForm

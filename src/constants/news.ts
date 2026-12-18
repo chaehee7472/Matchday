@@ -36,6 +36,19 @@ export interface Journalist {
  * 기본으로 보여 주는 기자 X 계정이에요. 이적·이동이 잦아서 화면에서 직접 더하거나 뺄 수 있어요.
  * 리그 키에는 그 리그 전체를 다루는 기자, 팀 키에는 그 팀 담당 기자를 넣어요.
  */
+/**
+ * 기자 X 목록에서 맨 위에 먼저 보여 줄 계정 순서예요(공신력 높은 순, 소문자 핸들).
+ * 접힌 상태에서는 이 순서로 정렬한 앞의 2명만 보이고, 더보기를 누르면 전부 펼쳐져요.
+ */
+export const TOP_JOURNALIST_HANDLES: readonly string[] = [
+  'david_ornstein',
+  'spursarmytweets',
+  'fabrizioromano',
+]
+
+/** 접힌 상태에서 보여 줄 기자 수 */
+export const JOURNALISTS_PREVIEW_COUNT = 2
+
 export const DEFAULT_JOURNALISTS: Readonly<Record<string, readonly Journalist[]>> = {
   'league:pl': [
     { name: 'David Ornstein', handle: 'David_Ornstein', note: '디 애슬레틱 · 이적 1티어' },
