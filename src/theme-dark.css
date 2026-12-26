@@ -90,7 +90,6 @@ html[data-theme='dark'] :is(
     .news-reader-body,
     .news-reader-error,
     .news-skeleton-card,
-    .home-news,
     .match-summary-card,
     .notebook,
     .calendar-grid,
@@ -138,8 +137,6 @@ html[data-theme='dark'] :is(
 /* 배경 위 초록 링크는 조금 더 밝은 초록으로 */
 html[data-theme='dark'] :is(
     .records-stats-more,
-    .home-section-head a,
-    .my-records-more,
     .record-template-toggle,
     .match-manual-entry-link
   ) {

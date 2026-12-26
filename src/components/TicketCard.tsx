@@ -19,8 +19,6 @@ import './TicketCard.css'
 
 interface TicketCardProps {
   record: MatchRecord
-  /** 홈처럼 작게 보여 줄 때 */
-  compact?: boolean
 }
 
 /** 티켓 윗줄에 쓰는 영어 대회 이름 */
@@ -40,7 +38,7 @@ function seasonLabel(season: string): string {
   return match ? `${match[1]}/${match[2]} 시즌` : season
 }
 
-function TicketCard({ record, compact = false }: TicketCardProps) {
+function TicketCard({ record }: TicketCardProps) {
   const color = getCompetitionColor(record.competition)
   const { settings } = useSettings()
   const favHome = isFavoriteTeam(record.homeTeam, settings.favoriteTeam)
@@ -68,7 +66,7 @@ function TicketCard({ record, compact = false }: TicketCardProps) {
   return (
     <Link
       aria-label={`${homeName} 대 ${awayName}, ${record.title}, 별점 ${record.rating}점`}
-      className={compact ? 'ticket-card ticket-card--compact' : 'ticket-card'}
+      className="ticket-card"
       style={style}
       to={ROUTES.recordDetail.replace(':id', record.id)}
     >

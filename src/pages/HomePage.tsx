@@ -1,11 +1,9 @@
 import { useEffect, useMemo, useState } from 'react'
 import NextMatchCard from '../components/NextMatchCard'
-import NewsHeadlinesCard from '../components/NewsHeadlinesCard'
 import { getBackupReminder, snoozeBackupReminder } from '../utils/safekeeping'
 import { Link } from 'react-router-dom'
 import FarmChicken from '../components/FarmChicken'
 import FarmIcon from '../components/FarmIcons'
-import TicketCard from '../components/TicketCard'
 import { useAwards } from '../utils/awards'
 import { PlayerFace } from '../components/PlayerPicker'
 import {
@@ -16,7 +14,6 @@ import {
 import { CURRENT_SEASON } from '../constants/leagues'
 import { ROUTES } from '../constants/routes'
 import { useRecords } from '../hooks/useRecords'
-import { sortRecordsLatestFirst } from '../utils/recordList'
 import { calculateEplProgress } from '../utils/records'
 import { useSettings } from '../utils/settings'
 import { getStorageUsage } from '../utils/backup'
@@ -56,7 +53,6 @@ function HomePage() {
   const currentIndex = FARM_STAGES.findIndex(
     (info) => info.stage === stageInfo.stage,
   )
-  const recentRecords = sortRecordsLatestFirst(records).slice(0, 2)
   const seasonLabel = CURRENT_SEASON.replace(/^20(\d\d)-20(\d\d)$/, '$1/$2')
 
   return (
@@ -188,8 +184,6 @@ function HomePage() {
 
       {favoriteTeam && <NextMatchCard team={favoriteTeam} />}
 
-      <NewsHeadlinesCard team={favoriteTeam} />
-
       <section className="home-awards" aria-label="내가 뽑은 선수">
         <Link className="home-award" to={ROUTES.awards}>
           {latestWeekly?.[1].player && awards.photos[latestWeekly[1].player] ? (
@@ -223,28 +217,6 @@ function HomePage() {
             {monthlyPick ? <b>{monthlyPick}</b> : <em>+ 뽑기</em>}
           </span>
         </Link>
-      </section>
-
-      <section className="home-recent" aria-labelledby="home-recent-title">
-        <div className="home-section-head">
-          <h2 id="home-recent-title">최근 티켓</h2>
-          {records.length > 0 && (
-            <Link to={`${ROUTES.records}?view=list`}>모두 보기 →</Link>
-          )}
-        </div>
-        {recentRecords.length > 0 ? (
-          <ul className="ticket-list">
-            {recentRecords.map((record) => (
-              <li key={record.id}>
-                <TicketCard compact record={record} />
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p className="home-recent-empty">
-            아직 기록이 없어요. 첫 경기를 기록하면 여기에 티켓이 생겨요.
-          </p>
-        )}
       </section>
     </section>
   )

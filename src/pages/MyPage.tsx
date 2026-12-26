@@ -1,10 +1,7 @@
 import { Link } from 'react-router-dom'
-import { EmptyState } from '../components/common'
 import { ROUTES } from '../constants/routes'
 import { useRecords } from '../hooks/useRecords'
-import TicketCard from '../components/TicketCard'
 import InstallAppCard from '../components/InstallAppCard'
-import { sortRecordsLatestFirst } from '../utils/recordList'
 import { calculateEplProgress } from '../utils/records'
 import { getFarmStageInfo } from '../constants/farm'
 import { MATCH_DATA_ATTRIBUTION } from '../constants/api'
@@ -19,7 +16,6 @@ import { useState } from 'react'
 
 function MyPage() {
   const { records } = useRecords()
-  const recentRecords = sortRecordsLatestFirst(records)
   const stageInfo = getFarmStageInfo(calculateEplProgress(records).rounds)
   const { awards } = useAwards()
   const { settings } = useSettings()
@@ -38,31 +34,6 @@ function MyPage() {
           집관러 · {stageInfo.stage} 단계
         </p>
       </div>
-      <section aria-labelledby="my-records-heading" className="my-records">
-        <h2 className="my-records-heading" id="my-records-heading">
-          내 기록
-        </h2>
-        {recentRecords.length > 0 ? (
-          <>
-            <ul className="ticket-list">
-              {recentRecords.slice(0, 3).map((record) => (
-                <li key={record.id}>
-                  <TicketCard record={record} />
-                </li>
-              ))}
-            </ul>
-            <Link className="my-records-more" to={`${ROUTES.records}?view=list`}>
-              티켓 {recentRecords.length}장 모두 보기 →
-            </Link>
-          </>
-        ) : (
-          <EmptyState
-            action={{ label: '첫 기록 남기기', to: ROUTES.matches }}
-            description="첫 경기를 기록해 보세요."
-            title="아직 기록이 없어요"
-          />
-        )}
-      </section>
       <section className="my-page-group" aria-labelledby="my-group-activity">
         <h2 className="my-page-group-title" id="my-group-activity">내 활동</h2>
         <nav className="my-page-menu">
