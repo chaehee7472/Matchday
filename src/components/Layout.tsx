@@ -8,6 +8,7 @@ import {
   useLocation,
   useNavigate,
 } from 'react-router-dom'
+import { APP_MOTTO } from '../constants/app'
 import navItems from '../constants/navItems'
 import { ROUTES, SCREEN_LIST, SCREENS } from '../constants/screens'
 import { getRecordById } from '../utils/records'
@@ -124,6 +125,7 @@ function Layout() {
   return (
     <div className="app-shell">
       <header className="site-header">
+        <p className="site-motto">{APP_MOTTO}</p>
         <div className="site-header-inner">
           <div className="site-header-start">
             {showBrand ? (

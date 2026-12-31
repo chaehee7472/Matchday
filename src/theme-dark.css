@@ -19,6 +19,10 @@ html[data-theme='dark'] .site-header {
   color: #e6eaf8;
 }
 
+html[data-theme='dark'] .site-motto {
+  color: #b4bddb;
+}
+
 html[data-theme='dark'] .brand {
   color: #8fd16a;
 }

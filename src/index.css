@@ -91,6 +91,17 @@ a {
   background: var(--color-background);
 }
 
+/* 맨 위 가훈 한 줄 */
+.site-motto {
+  margin: 0;
+  padding: 6px var(--space-4) 0;
+  color: var(--color-text-muted);
+  font-size: 11px;
+  line-height: 16px;
+  text-align: center;
+  white-space: nowrap;
+}
+
 .site-header-inner {
   position: relative;
   display: grid;
@@ -249,7 +260,7 @@ a {
 .main-content {
   width: 100%;
   max-width: 960px;
-  min-height: calc(100dvh - 56px - var(--bottom-nav-height));
+  min-height: calc(100dvh - 78px - var(--bottom-nav-height));
   margin: 0 auto;
   padding: var(--space-5) var(--space-4)
     calc(var(--bottom-nav-height) + var(--bottom-nav-offset) + var(--space-5));
@@ -260,7 +271,7 @@ a {
   min-height: max(
     0px,
     calc(
-      100dvh - 56px - var(--bottom-nav-height) - var(--space-5) -
+      100dvh - 78px - var(--bottom-nav-height) - var(--space-5) -
         var(--bottom-nav-height) - var(--center-tab-protrusion) - var(--space-5)
     )
   );
